@@ -1,0 +1,98 @@
+---
+import type { LanguageAlternates, Locale } from '../../lib/locales';
+
+interface Props {
+  locale: Locale;
+  paths: LanguageAlternates;
+  wide?: boolean;
+}
+
+const { locale, paths, wide = false } = Astro.props;
+const languages = [
+  ['vi', 'Tiếng Việt'],
+  ['en', 'English'],
+] as const;
+---
+
+<div
+  class:list={['language-switcher', { 'language-switcher-wide': wide }]}
+  role="group"
+  aria-label={locale === 'vi' ? 'Ngôn ngữ' : 'Language'}
+>
+  {languages.map(([language, name]) => {
+    const current = language === locale;
+    const Option = current ? 'span' : 'a';
+    return (
+      <Option
+        class="language-option"
+        lang={language}
+        href={current ? undefined : paths[language]}
+        hreflang={current ? undefined : language}
+        aria-current={current ? 'true' : undefined}
+      >
+        <span class="language-code" aria-hidden="true">
+          {language.toUpperCase()}
+        </span>
+        <span class="language-name">{name}</span>
+      </Option>
+    );
+  })}
+</div>
+
+<style>
+  .language-switcher {
+    display: inline-grid;
+    grid-template-columns: repeat(2, minmax(36px, 1fr));
+    gap: 3px;
+    padding: 3px;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    background: var(--paper);
+  }
+  .language-option {
+    display: grid;
+    place-items: center;
+    position: relative;
+    min-height: 36px;
+    padding-inline: 10px;
+    border-radius: 5px;
+    color: var(--muted);
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 1.25;
+    white-space: nowrap;
+  }
+  .language-option[aria-current='true'] {
+    background: var(--sage);
+    color: var(--ink);
+  }
+  a.language-option:hover {
+    background: var(--line);
+    color: var(--ink);
+  }
+  a.language-option:focus-visible {
+    outline-offset: -2px;
+  }
+  .language-code {
+    display: none;
+  }
+  .language-switcher-wide {
+    display: grid;
+  }
+  .language-switcher-wide .language-option {
+    min-height: 44px;
+    font-size: 13px;
+  }
+  @media (max-width: 1050px) {
+    .language-switcher:not(.language-switcher-wide) .language-code {
+      display: inline;
+    }
+    .language-switcher:not(.language-switcher-wide) .language-name {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+    }
+  }
+</style>
