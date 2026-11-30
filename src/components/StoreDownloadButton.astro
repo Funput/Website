@@ -1,21 +1,30 @@
 ---
 import { FUNPUT_CONSTANTS } from '../lib/constants';
+import type { Locale } from '../lib/locales';
+
 interface Props {
   platform?: 'windows' | 'ios' | 'android';
   compact?: boolean;
+  locale?: Locale;
 }
-const { platform = 'windows', compact = false } = Astro.props;
+const { platform = 'windows', compact = false, locale = 'vi' } = Astro.props;
+const english = locale === 'en';
 const store = {
   windows: { name: 'Microsoft Store', href: FUNPUT_CONSTANTS.WINDOWS_STORE_URL },
   ios: { name: 'App Store', href: FUNPUT_CONSTANTS.IOS_APP_STORE_URL },
   android: { name: 'Google Play', href: FUNPUT_CONSTANTS.ANDROID_PLAY_STORE_URL },
 }[platform];
+const englishStoreName = platform === 'android' ? store.name : `the ${store.name}`;
 ---
 
 <a
   class:list={['store-button', { compact }]}
   href={store.href}
-  aria-label={`Tải Funput miễn phí trên ${store.name}`}
+  aria-label={
+    english
+      ? `Download Funput for free from ${englishStoreName}`
+      : `Tải Funput miễn phí trên ${store.name}`
+  }
 >
   {platform === 'windows' ? (
     <svg width="30" height="34" viewBox="0 0 30 34" fill="none" aria-hidden="true">
@@ -42,7 +51,7 @@ const store = {
     </svg>
   )}
   <span>
-    <small>TẢI MIỄN PHÍ TRÊN</small>
+    <small>{english ? 'AVAILABLE ON' : 'TẢI MIỄN PHÍ TRÊN'}</small>
     <strong>{store.name}</strong>
   </span>
   <span class="store-arrow" aria-hidden="true">

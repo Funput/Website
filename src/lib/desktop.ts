@@ -155,3 +155,161 @@ export const DESKTOP = {
     ],
   },
 } as const;
+
+export const DESKTOP_EN = {
+  macos: {
+    title: 'Funput for Mac | Free Vietnamese Input Method for macOS',
+    description:
+      'Type Vietnamese with Telex, Telex+, or VNI on your Mac. Funput is free and open source for Apple silicon and Intel Macs running macOS 26 or later.',
+    headline: 'Type Vietnamese',
+    accent: 'on your Mac.',
+    lead: 'Add Funput to your Mac’s input sources and write in Vietnamese with familiar Telex or VNI keystrokes. Switch input methods with the macOS shortcut you already use.',
+    os: 'macOS 26 (Tahoe) or later',
+    requirements:
+      'Runs on Apple silicon and Intel Macs. The .pkg installer requires administrator access. The .app.zip version can be installed for your user account.',
+    features: [
+      [
+        'Use it like any Mac input source',
+        'Select Funput from the input menu or switch to it with your usual keyboard shortcut.',
+      ],
+      [
+        'Type and convert Vietnamese text',
+        'Choose Telex, Telex+, or VNI and convert text between Unicode, TCVN3, and VNI-Windows.',
+      ],
+      [
+        'Choose how to install',
+        'Use the .pkg installer for a system-wide installation or the .app.zip download for your own account.',
+      ],
+    ],
+    steps: [
+      [
+        'Download Funput for Mac',
+        'Open GitHub Releases and choose the .pkg installer or .app.zip archive for the release you want.',
+      ],
+      [
+        'Add Funput as an input source',
+        'Follow the installation guide, then open System Settings → Keyboard. Under Text Input, edit your input sources and add Funput under Vietnamese.',
+      ],
+      [
+        'Select Funput and start typing',
+        'Switch to Funput from the input menu and choose Telex or VNI. If Funput is missing from the list, sign out of macOS and back in.',
+      ],
+    ],
+    questions: [
+      [
+        'Will Funput run on my Intel Mac?',
+        'Yes. The universal macOS build runs on both Intel and Apple silicon Macs with macOS 26 or later.',
+      ],
+      [
+        'Do I need administrator access?',
+        'You need it for the .pkg installer. With a standard user account, download .app.zip and follow the per-user installation steps.',
+      ],
+    ],
+  },
+  windows: {
+    title: 'Funput for Windows 10 and 11 | Microsoft Store Download',
+    description:
+      'Download Funput for free from the Microsoft Store. Type Vietnamese with Telex, Telex+, or VNI on Windows 10 and 11, or get the portable build from GitHub.',
+    headline: 'Vietnamese typing',
+    accent: 'for Windows.',
+    lead: 'Write messages and documents in Vietnamese with Telex or VNI. Install Funput from the Microsoft Store, or download the portable build from GitHub.',
+    os: 'Windows 10 (version 1809 or later) or Windows 11',
+    requirements:
+      'The Windows release is built for x86-64. Windows on Arm runs it through emulation. You can install from the Microsoft Store or use the portable build.',
+    features: [
+      [
+        'Install and update through the Store',
+        'The Microsoft Store handles installation and updates for the Store version.',
+      ],
+      [
+        'Keep your preferred input method',
+        'Use Telex, Telex+, or VNI. Convert existing Vietnamese text between Unicode, TCVN3, and VNI-Windows.',
+      ],
+      [
+        'Keep Funput ready when you sign in',
+        'Enable startup in Funput’s Windows settings and manage the input method from the system tray.',
+      ],
+    ],
+    steps: [
+      [
+        'Get Funput from the Microsoft Store',
+        'Open the Funput listing, select Get or Install, and wait for Windows to finish installing it.',
+      ],
+      [
+        'Open Funput from Start',
+        'Once Funput is running, use the system tray icon to open settings or control the input method.',
+      ],
+      [
+        'Choose how you type',
+        'Select Telex or VNI and try typing in Vietnamese. You can also have Funput start when you sign in to Windows.',
+      ],
+    ],
+    questions: [
+      [
+        'Which Windows versions are supported?',
+        'Funput runs on Windows 10 version 1809 (build 17763) or later and on Windows 11. The release is built for x86-64.',
+      ],
+      [
+        'Where do I install the Microsoft Store version?',
+        'Use the Microsoft Store button on this page to install Funput for free, then open it from the Start menu.',
+      ],
+      [
+        'How do I update the Store version?',
+        'Open the Microsoft Store to check for updates. The Store handles the update for you.',
+      ],
+      [
+        'Can I still use the portable build?',
+        'Yes. GitHub Releases has the portable .exe. Exit any running copy of Funput before opening a different build.',
+      ],
+    ],
+  },
+  linux: {
+    title: 'Funput for Linux | Vietnamese Input with Fcitx5 or IBus',
+    description:
+      'Type Vietnamese with Telex, Telex+, or VNI on Linux. Find the free, open-source Funput package for your distribution and set it up with Fcitx5 or IBus.',
+    headline: 'Vietnamese input',
+    accent: 'for Linux.',
+    lead: 'Use Telex or VNI on your Linux desktop. Funput comes in Fcitx5 and IBus builds so you can choose the one that fits your setup.',
+    os: 'Linux with Fcitx5 or IBus',
+    requirements:
+      'The installation guide covers Debian and Ubuntu (.deb), Fedora and openSUSE (.rpm), and Arch (pacman). Check the guide for packages for your architecture.',
+    features: [
+      [
+        'Choose your input framework',
+        'Start with Fcitx5 or choose IBus if your desktop already uses it and you want to keep that setup.',
+      ],
+      [
+        'Install for your distribution',
+        'Find packages and setup instructions for Ubuntu, Debian, Fedora, openSUSE, and Arch.',
+      ],
+      [
+        'Type and convert Vietnamese text',
+        'Use Telex, Telex+, or VNI and convert between Unicode, TCVN3, and VNI-Windows in Funput settings.',
+      ],
+    ],
+    steps: [
+      [
+        'Choose a package',
+        'Use the Linux installation guide to select the Fcitx5 or IBus package for your distribution and architecture.',
+      ],
+      [
+        'Configure your desktop session',
+        'Follow the instructions for your desktop and for Wayland or X11. Some Fcitx5 setups require configuring the login session and signing out and back in.',
+      ],
+      [
+        'Enable Funput',
+        'Add Funput in Fcitx5 Configuration or in your IBus input sources, then select your preferred input method.',
+      ],
+    ],
+    questions: [
+      [
+        'Can I use Funput on Ubuntu or Fedora?',
+        'Yes. The Linux guide covers both. Choose the package for your distribution, input framework, and architecture.',
+      ],
+      [
+        'Should I use Fcitx5 or IBus?',
+        'Fcitx5 is the recommended starting point. Choose IBus if your desktop already uses it, as Ubuntu with GNOME commonly does.',
+      ],
+    ],
+  },
+} as const;

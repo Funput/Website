@@ -4,7 +4,7 @@ import Header from '../components/layout/Header.astro';
 import Footer from '../components/layout/Footer.astro';
 import SeoHead from '../components/seo/SeoHead.astro';
 import { GA_MEASUREMENT_ID, UMAMI_SCRIPT_URL, UMAMI_WEBSITE_ID } from '../lib/analytics';
-import { DEFAULT_DESCRIPTION, pageJsonLd } from '../lib/seo';
+import { pageJsonLd } from '../lib/seo';
 import type { SeoInput } from '../lib/seo';
 
 interface Props extends SeoInput {
@@ -13,8 +13,10 @@ interface Props extends SeoInput {
 
 const {
   title,
-  description = DEFAULT_DESCRIPTION,
-  canonicalPath = '/',
+  description,
+  canonicalPath,
+  locale = 'vi',
+  languageAlternates,
   ogImage,
   ogType,
   jsonLd,
@@ -26,7 +28,7 @@ const {
 ---
 
 <!doctype html>
-<html lang="vi" class="scroll-smooth">
+<html lang={locale} class="scroll-smooth">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -36,10 +38,14 @@ const {
       title={title}
       description={description}
       canonicalPath={canonicalPath}
+      locale={locale}
+      languageAlternates={languageAlternates}
       ogImage={ogImage}
       ogType={ogType}
       jsonLd={
-        noindex ? null : (jsonLd ?? pageJsonLd({ title, description, canonicalPath, ogImage }))
+        noindex
+          ? null
+          : (jsonLd ?? pageJsonLd({ title, description, canonicalPath, ogImage, locale }))
       }
       noindex={noindex}
       publishedTime={publishedTime}
@@ -66,10 +72,10 @@ const {
     <script is:inline defer src={UMAMI_SCRIPT_URL} data-website-id={UMAMI_WEBSITE_ID}></script>
   </head>
   <body>
-    <Header />
+    <Header locale={locale} languageAlternates={languageAlternates} />
     <main id="main-content" tabindex="-1">
       <slot />
     </main>
-    <Footer />
+    <Footer locale={locale} />
   </body>
 </html>

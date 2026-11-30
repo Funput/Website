@@ -1,39 +1,73 @@
 ---
-import { FUNPUT_CONSTANTS as links } from '../../lib/constants';
+import { localizedDocsHome, localizedLandingPath } from '../../lib/locales';
+import type { LanguageAlternates, Locale } from '../../lib/locales';
+
+interface Props {
+  locale?: Locale;
+  languageAlternates?: LanguageAlternates;
+}
+
+const { locale = 'vi', languageAlternates } = Astro.props;
+const english = locale === 'en';
 const isBlog = Astro.url.pathname.startsWith('/blog');
+const home = localizedLandingPath(locale);
+const alternateLocale = english ? 'vi' : 'en';
+const alternatePath = languageAlternates?.[alternateLocale];
+const alternateLabel = english ? 'Tiếng Việt' : 'English';
+const navigation = [
+  { href: `${home}#experience`, label: english ? 'Explore' : 'Khám phá' },
+  { href: `${home}#platforms`, label: english ? 'Platforms' : 'Nền tảng' },
+  {
+    href: '/blog/',
+    label: english ? 'Blog (Vietnamese)' : 'Blog',
+    current: isBlog ? ('page' as const) : undefined,
+    hreflang: english ? 'vi' : undefined,
+  },
+  { href: localizedDocsHome(locale), label: english ? 'Docs ↗' : 'Tài liệu ↗' },
+];
 ---
 
 <a class="skip-link" href="#main-content">
-  Đến nội dung chính
+  {english ? 'Skip to main content' : 'Đến nội dung chính'}
 </a>
 <header class="site-header site-wrap">
-  <a class="site-brand" href="/" aria-label="Funput: Trang chủ">
+  <a class="site-brand" href={home} aria-label={english ? 'Funput home' : 'Funput: Trang chủ'}>
     <img src="/brand/horizontal-lockup-gradient.png" width="2172" height="724" alt="Funput" />
   </a>
-  <nav class="desktop-nav" aria-label="Điều hướng chính">
-    <a href="/#experience">Khám phá</a>
-    <a href="/#platforms">Nền tảng</a>
-    <a href="/blog/" aria-current={isBlog ? 'page' : undefined}>
-      Blog
-    </a>
-    <a href={links.DOCS_URL}>Tài liệu ↗</a>
+  <nav class="desktop-nav" aria-label={english ? 'Main navigation' : 'Điều hướng chính'}>
+    {navigation.map(({ href, label, current, hreflang }) => (
+      <a href={href} aria-current={current} hreflang={hreflang}>
+        {label}
+      </a>
+    ))}
   </nav>
   <div class="nav-actions">
-    <a class="download-link" href="/#platforms">
-      Tải Funput <span>↓</span>
+    {alternatePath && (
+      <a class="locale-link" href={alternatePath} lang={alternateLocale} hreflang={alternateLocale}>
+        {alternateLabel}
+      </a>
+    )}
+    <a class="download-link" href={`${home}#platforms`}>
+      {english ? 'Download Funput' : 'Tải Funput'} <span aria-hidden="true">↓</span>
     </a>
     <details class="mobile-menu">
-      <summary aria-label="Mở menu điều hướng">
+      <summary aria-label={english ? 'Navigation menu' : 'Mở menu điều hướng'}>
         <span aria-hidden="true">☰</span>
       </summary>
-      <nav aria-label="Điều hướng trên điện thoại">
-        <a href="/#experience">Khám phá</a>
-        <a href="/#platforms">Nền tảng</a>
-        <a href="/blog/" aria-current={isBlog ? 'page' : undefined}>
-          Blog
+      <nav aria-label={english ? 'Mobile navigation' : 'Điều hướng trên điện thoại'}>
+        {navigation.map(({ href, label, current, hreflang }) => (
+          <a href={href} aria-current={current} hreflang={hreflang}>
+            {label}
+          </a>
+        ))}
+        <a href="/privacy/" hreflang={english ? 'vi' : undefined}>
+          {english ? 'Privacy policy (Vietnamese)' : 'Quyền riêng tư'}
         </a>
-        <a href={links.DOCS_URL}>Tài liệu ↗</a>
-        <a href="/privacy/">Quyền riêng tư</a>
+        {alternatePath && (
+          <a href={alternatePath} lang={alternateLocale} hreflang={alternateLocale}>
+            {alternateLabel}
+          </a>
+        )}
       </nav>
     </details>
   </div>
@@ -99,11 +133,25 @@ const isBlog = Astro.url.pathname.startsWith('/blog');
     align-items: center;
     gap: 12px;
   }
+  .locale-link {
+    display: inline-flex;
+    min-height: 44px;
+    align-items: center;
+    padding-inline: 6px;
+    font-size: 12px;
+    white-space: nowrap;
+  }
+  .locale-link:hover {
+    color: var(--orange);
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
   .download-link {
     font-size: 12px;
     padding: 12px 19px;
     border: 1px solid var(--ink);
     border-radius: 6px;
+    white-space: nowrap;
   }
   .download-link:hover {
     background: var(--ink);
@@ -148,12 +196,19 @@ const isBlog = Astro.url.pathname.startsWith('/blog');
   .mobile-menu nav a:hover {
     background: #e8eddb;
   }
+  @media (width > 760px) and (width <= 900px) {
+    .site-header,
+    .desktop-nav {
+      gap: 18px;
+    }
+  }
   @media (max-width: 760px) {
     .site-header {
       height: 82px;
       gap: 12px;
     }
-    .desktop-nav {
+    .desktop-nav,
+    .locale-link {
       display: none;
     }
     .mobile-menu {

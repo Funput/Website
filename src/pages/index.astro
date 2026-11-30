@@ -1,13 +1,17 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import HomeExperience from '../components/HomeExperience.astro';
+import { localizedLandingAlternates } from '../lib/locales';
 import { DEFAULT_DESCRIPTION, HOME_TITLE, homeJsonLd } from '../lib/seo';
+
+const languageAlternates = localizedLandingAlternates();
 ---
 
 <BaseLayout
   title={HOME_TITLE}
   description={DEFAULT_DESCRIPTION}
-  canonicalPath="/"
+  canonicalPath={languageAlternates.vi}
+  languageAlternates={languageAlternates}
   jsonLd={homeJsonLd()}
 >
   <HomeExperience />

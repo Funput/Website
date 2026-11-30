@@ -1,21 +1,27 @@
 ---
 import { PLATFORMS, type PlatformId } from '../lib/platforms';
+import { localizedLandingPath, type Locale } from '../lib/locales';
 interface Props {
   current: PlatformId;
+  locale?: Locale;
 }
-const { current } = Astro.props;
+const { current, locale = 'vi' } = Astro.props;
+const en = locale === 'en';
 ---
 
-<nav class="platform-links" aria-label="Funput trên các nền tảng khác">
+<nav
+  class="platform-links"
+  aria-label={en ? 'Funput on other platforms' : 'Funput trên các nền tảng khác'}
+>
   <div>
-    <p class="page-eyebrow">MỘT FUNPUT. MỌI THIẾT BỊ.</p>
-    <h2>Bạn còn dùng thiết bị nào?</h2>
+    <p class="page-eyebrow">{en ? 'OTHER PLATFORMS' : 'MỘT FUNPUT. MỌI THIẾT BỊ.'}</p>
+    <h2>{en ? 'Get Funput for another device' : 'Bạn còn dùng thiết bị nào?'}</h2>
   </div>
   <div class="platform-list">
     {PLATFORMS.filter((p) => p.id !== current).map((p) => (
-      <a href={`/${p.id}/`}>
+      <a href={localizedLandingPath(locale, p.id)}>
         <img src={p.iconSrc} width="22" height="22" alt="" />
-        Funput cho {p.name}
+        {en ? `Funput for ${p.id === 'ios' ? 'iPhone and iPad' : p.name}` : `Funput cho ${p.name}`}
         <span aria-hidden="true">↗</span>
       </a>
     ))}
