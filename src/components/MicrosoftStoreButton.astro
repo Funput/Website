@@ -1,5 +1,12 @@
 ---
 import StoreDownloadButton from './StoreDownloadButton.astro';
+import type { Locale } from '../lib/locales';
+
+interface Props {
+  locale?: Locale;
+}
+
+const { locale = 'vi' } = Astro.props;
 ---
 
-<StoreDownloadButton platform="windows" />
+<StoreDownloadButton platform="windows" locale={locale} />

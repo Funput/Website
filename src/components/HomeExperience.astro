@@ -1,45 +1,43 @@
 ---
 import { FUNPUT_CONSTANTS as links } from '../lib/constants';
+import { ENGLISH_DESKTOP_CARDS, HOME_COPY } from '../lib/home-copy';
+import { localizedInstallDocs, localizedLandingPath, type Locale } from '../lib/locales';
 import { PLATFORMS } from '../lib/platforms';
 import StoreDownloadButton from './StoreDownloadButton.astro';
+
+interface Props {
+  locale?: Locale;
+}
+
+const { locale = 'vi' } = Astro.props;
+const copy = HOME_COPY[locale];
 const stores = [
   {
     id: 'windows',
     name: 'Windows',
     storeName: 'Microsoft Store',
     word: 'xin chào',
-    description:
-      'Từ tin nhắn đến tài liệu. Cài dễ dàng, gõ quen tay và cập nhật qua Microsoft Store.',
-    requirements: 'Windows 10 từ 1809 | Windows 11',
-    badge: 'MỚI TRÊN STORE',
   },
   {
     id: 'ios',
     name: 'iPhone & iPad',
     storeName: 'App Store',
     word: 'chào bạn',
-    description: 'Một bàn phím, trọn từng dấu. Mang Telex và VNI quen thuộc vào iPhone và iPad.',
-    requirements: 'iOS / iPadOS 18.6 trở lên',
-    badge: 'SẴN SÀNG TẢI',
   },
   {
     id: 'android',
     name: 'Android',
     storeName: 'Google Play',
     word: 'gõ vui nhé',
-    description:
-      'Gõ vui trên mọi hành trình. Bàn phím tiếng Việt cho điện thoại và máy tính bảng Android.',
-    requirements: 'Android 8.0 trở lên',
-    badge: 'SẴN SÀNG TẢI',
   },
 ] as const;
 const accents = [
-  { name: 'Ngang', mark: 'a', letter: 'a', word: 'ma' },
-  { name: 'Sắc', mark: '´', letter: 'á', word: 'má' },
-  { name: 'Huyền', mark: '`', letter: 'à', word: 'mà' },
-  { name: 'Hỏi', mark: '̉', letter: 'ả', word: 'mả' },
-  { name: 'Ngã', mark: '~', letter: 'ã', word: 'mã' },
-  { name: 'Nặng', mark: '.', letter: 'ạ', word: 'mạ' },
+  { name: 'Ngang', mark: 'a', letter: 'a', word: 'ma', englishLabel: 'no tone mark' },
+  { name: 'Sắc', mark: '´', letter: 'á', word: 'má', englishLabel: 'acute accent' },
+  { name: 'Huyền', mark: '`', letter: 'à', word: 'mà', englishLabel: 'grave accent' },
+  { name: 'Hỏi', mark: '̉', letter: 'ả', word: 'mả', englishLabel: 'hook above' },
+  { name: 'Ngã', mark: '~', letter: 'ã', word: 'mã', englishLabel: 'tilde' },
+  { name: 'Nặng', mark: '.', letter: 'ạ', word: 'mạ', englishLabel: 'dot below' },
 ];
 ---
 
@@ -47,39 +45,46 @@ const accents = [
   <section class="hero wrap" id="home-content" aria-labelledby="hero-heading">
     <div class="hero-copy">
       <p class="eyebrow">
-        <span class="status-dot"></span> FUNPUT | BỘ GÕ TIẾNG VIỆT MÃ NGUỒN MỞ
+        <span class="status-dot"></span> {copy.hero.eyebrow}
       </p>
       <h1 id="hero-heading">
-        Gõ là <em>Fun,</em>
-        <br />
-        Input là chuẩn
+        {copy.hero.headline.first} <em>{copy.hero.headline.emphasis}</em>
+        <br /> {copy.hero.headline.second}
       </h1>
       <p class="intro">
-        Gõ vui theo cách của bạn. Tiếng Việt trọn từng dấu.
-        <br />
-        Telex hay VNI, Funput đồng hành cùng bạn
-        <br class="desktop-break" /> từ máy tính đến điện thoại.
+        {copy.hero.lead[0]}
+        {copy.hero.lead[1] && (
+          <>
+            <br />
+            {copy.hero.lead[1]}
+          </>
+        )}
+        {copy.hero.lead[2] && (
+          <>
+            <br class="desktop-break" /> {copy.hero.lead[2]}
+          </>
+        )}
       </p>
       <div class="hero-actions">
         <a class="button primary" href="#platforms">
-          Tải Funput miễn phí <span>↗</span>
+          {copy.hero.download} <span>↗</span>
         </a>
         <a class="text-link" href="#experience">
-          Chơi với dấu <span>↓</span>
+          {copy.hero.explore} <span>↓</span>
         </a>
       </div>
       <div class="hero-note">
         <span>Telex & VNI</span>
         <i></i>
-        <span>Xử lý nhập liệu trên thiết bị</span>
+        <span>{copy.hero.onDevice}</span>
         <i></i>
-        <span>100% miễn phí</span>
+        <span>{copy.hero.free}</span>
       </div>
       <a class="store-news" href={links.WINDOWS_STORE_URL}>
-        <span>MỚI</span> Funput đã có trên Microsoft Store <span aria-hidden="true">↗</span>
+        <span>{copy.hero.newsBadge}</span> {copy.hero.storeNews} <span aria-hidden="true">↗</span>
       </a>
     </div>
-    <div class="key-art" aria-label="Phím chữ ấ và những dấu tiếng Việt">
+    <div class="key-art" aria-label={copy.hero.keyArtLabel}>
       <div class="art-orbit orbit-one"></div>
       <div class="art-orbit orbit-two"></div>
       <span class="art-coordinate">VI / 01</span>
@@ -91,38 +96,40 @@ const accents = [
       </div>
       <div class="floating-key key-main" aria-hidden="true">
         <span class="key-corner">funput</span>
-        <span class="key-letter">ấ</span>
-        <span class="key-bottom">GÕ VUI. CHUẨN TIẾNG VIỆT.</span>
+        <span class="key-letter" lang="vi">
+          ấ
+        </span>
+        <span class="key-bottom">{copy.keyboardMotto}</span>
       </div>
       <div class="floating-key key-small key-acute" aria-hidden="true">
         ´
       </div>
       <div class="art-sticker">
         <span>made for</span>
-        <strong>tiếng Việt</strong>
+        <strong lang="vi">tiếng Việt</strong>
         <span>♥</span>
       </div>
       <p class="art-caption">
-        <span>↖</span> Vui từng phím. Chuẩn từng dấu.
+        <span>↖</span> {copy.hero.artCaption}
       </p>
     </div>
     <div class="hero-bottom">
-      <span>THÊM VUI KHI GÕ. TRỌN VẸN TỪNG CHỮ.</span>
+      <span>{copy.hero.footer}</span>
       <a href="#experience">
-        CUỘN ĐỂ KHÁM PHÁ <span>↓</span>
+        {copy.hero.scroll} <span>↓</span>
       </a>
     </div>
   </section>
 
-  <div class="platform-ribbon" aria-label="Hỗ trợ năm hệ điều hành">
+  <div class="platform-ribbon" aria-label={copy.platformRibbon.label}>
     <div class="wrap">
       <span>
-        MỘT BỘ GÕ.
+        {copy.platformRibbon.first}
         <br />
-        <strong>MỌI NƠI BẠN ĐẾN.</strong>
+        <strong>{copy.platformRibbon.second}</strong>
       </span>
       {PLATFORMS.map((platform) => (
-        <a href={`/${platform.id}/`}>
+        <a href={localizedLandingPath(locale, platform.id)}>
           <img src={platform.iconSrc} alt="" width="22" height="22" />
           {platform.name}
         </a>
@@ -132,50 +139,59 @@ const accents = [
 
   <section class="playground wrap section-space" id="experience" aria-labelledby="play-title">
     <div class="section-heading">
-      <p class="eyebrow">01 / NHỎ MÀ CÓ VÕ</p>
+      <p class="eyebrow">{copy.playground.eyebrow}</p>
       <div>
         <h2 id="play-title">
-          Một dấu nhỏ.
+          {copy.playground.headline[0]}
           <br />
-          <span>Một nghĩa khác.</span>
+          <span>{copy.playground.headline[1]}</span>
         </h2>
         <p>
-          Tiếng Việt đẹp từ những điều rất nhỏ.
+          {copy.playground.lead[0]}
           <br />
-          Chạm vào một dấu, xem điều gì xảy ra.
+          {copy.playground.lead[1]}
         </p>
       </div>
     </div>
     <div class="accent-playground">
       <div class="letter-display" aria-hidden="true">
-        <span data-big-letter>a</span>
-        <span class="letter-label">CHỮ QUEN. CẢM HỨNG MỚI.</span>
+        <span data-big-letter lang="vi">
+          a
+        </span>
+        <span class="letter-label">{copy.playground.letterLabel}</span>
       </div>
       <div class="accent-controls">
-        <p class="mini-label">THỬ THÊM MỘT CHÚT CÁ TÍNH</p>
-        <div class="accent-buttons" role="group" aria-label="Chọn dấu tiếng Việt">
+        <p class="mini-label">{copy.playground.controlLabel}</p>
+        <div class="accent-buttons" role="group" aria-label={copy.playground.groupLabel}>
           {accents.map((accent, index) => (
             <button
               type="button"
               data-accent={accent.letter}
               data-word={accent.word}
               aria-pressed={index === 0 ? 'true' : 'false'}
-              aria-label={`Dấu ${accent.name.toLowerCase()}`}
+              aria-label={
+                locale === 'vi'
+                  ? `Dấu ${accent.name.toLowerCase()}`
+                  : `${accent.name} (${accent.englishLabel})`
+              }
             >
               <span aria-hidden="true">{accent.mark}</span>
-              <small>{accent.name}</small>
+              <small lang="vi">{accent.name}</small>
             </button>
           ))}
         </div>
         <p class="word-result" aria-live="polite" aria-atomic="true">
-          ma <span>→</span> <strong data-word-result>ma</strong>
+          <span lang="vi">ma</span> <span class="word-arrow">→</span>{' '}
+          <strong data-word-result lang="vi">
+            ma
+          </strong>
         </p>
         <p class="play-note">
-          Sáu thanh điệu. Vô vàn điều muốn nói.
+          {copy.playground.note[0]}
           <br />
-          Funput đồng hành cùng từng phím gõ của bạn.
+          {copy.playground.note[1]}
         </p>
-        <p class="demo-note">Minh họa dấu tiếng Việt, không phải bộ gõ trực tuyến</p>
+        <p class="demo-note">{copy.playground.demoNote}</p>
       </div>
     </div>
   </section>
@@ -183,122 +199,114 @@ const accents = [
   <section class="manifesto">
     <div class="wrap manifesto-grid">
       <div>
-        <p class="eyebrow">02 / CỨ GÕ. CỨ LÀ BẠN.</p>
+        <p class="eyebrow">{copy.principles.eyebrow}</p>
         <h2>
-          Ý tưởng của bạn.
+          {copy.principles.headline[0]}
           <br />
-          Tiếng nói của bạn.
+          {copy.principles.headline[1]}
           <br />
-          <em>Dữ liệu cũng vậy.</em>
+          <em>{copy.principles.headline[2]}</em>
         </h2>
         <a class="text-link" href={links.GITHUB_URL}>
-          Khám phá mã nguồn <span>↗</span>
+          {copy.principles.source} <span>↗</span>
         </a>
       </div>
       <div class="principles">
-        <article>
-          <span>01</span>
-          <div>
-            <h3>Riêng tư là mặc định.</h3>
-            <p>Nhập liệu được xử lý trên thiết bị. Những gì bạn gõ thuộc về bạn.</p>
-          </div>
-          <span aria-hidden="true">↗</span>
-        </article>
-        <article>
-          <span>02</span>
-          <div>
-            <h3>Quen tay, ngay từ đầu.</h3>
-            <p>
-              Telex hay VNI, chọn cách bạn vẫn gõ. Giữ nguyên thói quen, tiếp tục dòng suy nghĩ.
-            </p>
-          </div>
-          <span aria-hidden="true">↗</span>
-        </article>
-        <article>
-          <span>03</span>
-          <div>
-            <h3>Mở mã nguồn. Mở khả năng.</h3>
-            <p>Tự do tìm hiểu, kiểm tra và đóng góp. Một bộ gõ được xây dựng cùng cộng đồng.</p>
-          </div>
-          <span aria-hidden="true">↗</span>
-        </article>
+        {copy.principles.items.map(({ title, body }, index) => (
+          <article>
+            <span>0{index + 1}</span>
+            <div>
+              <h3>{title}</h3>
+              <p>{body}</p>
+            </div>
+            <span aria-hidden="true">↗</span>
+          </article>
+        ))}
       </div>
     </div>
   </section>
 
   <section class="downloads wrap section-space" id="platforms" aria-labelledby="platform-title">
     <div class="section-heading">
-      <p class="eyebrow">03 / MANG FUNPUT THEO BẠN</p>
+      <p class="eyebrow">{copy.downloads.eyebrow}</p>
       <div>
         <h2 id="platform-title">
-          Máy tính hay điện thoại,
+          {copy.downloads.headline[0]}
           <br />
-          <span>đều có Funput.</span>
+          <span>{copy.downloads.headline[1]}</span>
         </h2>
         <p>
-          Một cảm giác gõ quen thuộc.
+          {copy.downloads.lead[0]}
           <br />
-          Từ bàn làm việc đến lòng bàn tay.
+          {copy.downloads.lead[1]}
         </p>
       </div>
     </div>
     <div class="store-grid">
       {stores.map((store) => {
         const platform = PLATFORMS.find((p) => p.id === store.id)!;
+        const storeCopy = copy.downloads.stores[store.id];
         return (
           <article class:list={['store-card', store.id]}>
             <div class="store-card-top">
               <span>{store.storeName}</span>
-              <span class="store-status">{store.badge}</span>
+              <span class="store-status">{storeCopy.badge}</span>
             </div>
             <div class="store-art" aria-hidden="true">
               <div class="store-art-top">
                 <img src="/brand/logo.png" width="44" height="44" alt="" loading="lazy" />
                 <img src={platform.iconSrc} width="24" height="24" alt="" />
               </div>
-              <span>
+              <span lang="vi">
                 {store.word}
                 <span class="typing-cursor">|</span>
               </span>
-              <small>GÕ VUI. CHUẨN TIẾNG VIỆT.</small>
+              <small>{copy.keyboardMotto}</small>
             </div>
             <h3>{store.name}</h3>
-            <p class="store-description">{store.description}</p>
+            <p class="store-description">{storeCopy.description}</p>
             <div class="store-actions">
-              <StoreDownloadButton platform={store.id} compact />
-              <a href={`/${store.id}/`}>
-                Khám phá bản {store.name} <span aria-hidden="true">→</span>
+              <StoreDownloadButton locale={locale} platform={store.id} compact />
+              <a href={localizedLandingPath(locale, store.id)}>
+                {copy.downloads.storeDetails(store.name)} <span aria-hidden="true">→</span>
               </a>
             </div>
-            <small class="store-requirements">{store.requirements} | Miễn phí</small>
+            <small class="store-requirements">
+              {storeCopy.requirements} | {copy.downloads.free}
+            </small>
           </article>
         );
       })}
     </div>
     <p class="other-platforms">
-      Cũng có trên máy tính bạn yêu thích <span aria-hidden="true">↘</span>
+      {copy.downloads.otherPlatforms} <span aria-hidden="true">↘</span>
     </p>
     <div class="download-grid">
       {PLATFORMS.filter((platform) => platform.id === 'macos' || platform.id === 'linux').map(
-        (platform) => (
-          <article class="download-card">
-            <div class="card-top">
-              <img src={platform.iconSrc} alt="" width="32" height="32" />
-              <span>{platform.id === 'macos' ? 'MAC' : 'LINUX'}</span>
-            </div>
-            <h3>{platform.name}</h3>
-            <p>{platform.blurb}</p>
-            <a href={platform.ctaHref}>
-              {platform.id === 'linux' ? 'Hướng dẫn cài' : 'Xem bản tải trên GitHub'}
-              <span aria-hidden="true">↗</span>
-              <span class="sr-only"> cho {platform.name}</span>
-            </a>
-            <a class="platform-details" href={`/${platform.id}/`}>
-              Tìm hiểu Funput cho {platform.name} <span aria-hidden="true">→</span>
-            </a>
-            <small>{platform.bullets[0]}</small>
-          </article>
-        ),
+        (platform) => {
+          const linux = platform.id === 'linux';
+          const desktopCopy =
+            locale === 'en' ? ENGLISH_DESKTOP_CARDS[linux ? 'linux' : 'macos'] : undefined;
+          return (
+            <article class="download-card">
+              <div class="card-top">
+                <img src={platform.iconSrc} alt="" width="32" height="32" />
+                <span>{linux ? 'LINUX' : 'MAC'}</span>
+              </div>
+              <h3>{platform.name}</h3>
+              <p>{desktopCopy?.description ?? platform.blurb}</p>
+              <a href={linux ? localizedInstallDocs(locale, 'linux') : platform.ctaHref}>
+                {linux ? copy.downloads.linuxInstall : copy.downloads.macDownload}
+                <span aria-hidden="true">↗</span>
+                <span class="sr-only">{copy.downloads.actionSuffix(platform.name)}</span>
+              </a>
+              <a class="platform-details" href={localizedLandingPath(locale, platform.id)}>
+                {copy.downloads.desktopDetails(platform.name)} <span aria-hidden="true">→</span>
+              </a>
+              <small>{desktopCopy?.requirements ?? platform.bullets[0]}</small>
+            </article>
+          );
+        },
       )}
     </div>
   </section>
@@ -306,18 +314,15 @@ const accents = [
   <section class="getting-started wrap section-space" aria-labelledby="getting-started-title">
     <div class="product-intro">
       <div>
-        <p class="eyebrow">04 / BẮT ĐẦU VỚI FUNPUT</p>
+        <p class="eyebrow">{copy.gettingStarted.eyebrow}</p>
         <h2 id="getting-started-title">
-          Quen từ cách gõ.
+          {copy.gettingStarted.headline[0]}
           <br />
-          <span>Rõ từng lựa chọn.</span>
+          <span>{copy.gettingStarted.headline[1]}</span>
         </h2>
-        <p>
-          Chọn Telex, Telex nâng cao hoặc VNI trong giao diện dành riêng cho thiết bị của bạn. Xem
-          hướng dẫn để cài đặt và gõ câu tiếng Việt đầu tiên.
-        </p>
-        <a href="/blog/funput-la-gi/">
-          Tìm hiểu Funput <span aria-hidden="true">→</span>
+        <p>{copy.gettingStarted.lead}</p>
+        <a href={copy.gettingStarted.learnMore.href}>
+          {copy.gettingStarted.learnMore.label} <span aria-hidden="true">→</span>
         </a>
       </div>
       <figure>
@@ -325,52 +330,40 @@ const accents = [
           src="/brand/screenshots/windows.png"
           width="960"
           height="756"
-          alt="Cài đặt Funput trên Windows với các lựa chọn Telex, Telex+ và VNI"
+          alt={copy.gettingStarted.screenshotAlt}
           loading="lazy"
         />
-        <figcaption>Giao diện Funput trên Windows</figcaption>
+        <figcaption>{copy.gettingStarted.screenshotCaption}</figcaption>
       </figure>
     </div>
     <div class="starter-guides">
-      <a href="/blog/telex-vni-va-telex-nang-cao/">
-        <span>CHỌN KIỂU GÕ</span>
-        <h3>Telex, VNI hay Telex nâng cao?</h3>
-        <p>Bảng phím và ví dụ để chọn cách gõ hợp tay.</p>
-        <span class="guide-arrow" aria-hidden="true">
-          ↗
-        </span>
-      </a>
-      <a href="/blog/cach-bat-ban-phim-funput-iphone-ipad/">
-        <span>IPHONE & IPAD</span>
-        <h3>Bật bàn phím Funput</h3>
-        <p>Từng bước thêm bàn phím, cấp quyền và bắt đầu gõ.</p>
-        <span class="guide-arrow" aria-hidden="true">
-          ↗
-        </span>
-      </a>
-      <a href="/blog/cai-funput-windows-10-11/">
-        <span>WINDOWS 10 & 11</span>
-        <h3>Cài Funput trên Windows</h3>
-        <p>Cài từ Microsoft Store, chọn kiểu gõ và bắt đầu gõ tiếng Việt.</p>
-        <span class="guide-arrow" aria-hidden="true">
-          ↗
-        </span>
-      </a>
+      {copy.gettingStarted.guides.map(({ label, title, description, href }) => (
+        <a href={href}>
+          <span>{label}</span>
+          <h3>{title}</h3>
+          <p>{description}</p>
+          <span class="guide-arrow" aria-hidden="true">
+            ↗
+          </span>
+        </a>
+      ))}
     </div>
   </section>
   <section class="closing">
     <div class="wrap">
-      <p class="eyebrow">THÊM DẤU CHO CHỮ. THÊM VUI CHO NGÀY.</p>
+      <p class="eyebrow">{copy.closing.eyebrow}</p>
       <h2>
-        Gõ điều <span>bạn muốn.</span>
+        {copy.closing.headline[0]} <span>{copy.closing.headline[1]}</span>
         <span class="closing-star" aria-hidden="true">
           ✳
         </span>
       </h2>
       <div>
-        <p>Bắt đầu bằng một lời chào. Xin chào, Funput.</p>
+        <p>
+          {copy.closing.lead} <span lang="vi">{copy.closing.greeting}</span>
+        </p>
         <a class="button" href="#platforms">
-          Cùng gõ thôi <span>↗</span>
+          {copy.closing.action} <span>↗</span>
         </a>
       </div>
     </div>
@@ -1127,7 +1120,7 @@ const accents = [
     font-size: 32px;
     color: #9b9e90;
   }
-  .word-result > span {
+  .word-result > .word-arrow {
     font-size: 22px;
     margin-inline: 18px;
   }

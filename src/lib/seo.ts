@@ -1,10 +1,14 @@
 import { FUNPUT_CONSTANTS as links } from './constants';
 import { PLATFORMS, type PlatformId } from './platforms';
 import { DESKTOP } from './desktop';
+import { localizedLandingPath, type LanguageAlternates, type Locale } from './locales';
 
 export const DEFAULT_DESCRIPTION =
   'Funput là bộ gõ tiếng Việt miễn phí, mã nguồn mở cho điện thoại và máy tính. Gõ Telex, VNI. Tải từ Microsoft Store, App Store, Google Play hoặc GitHub.';
 export const HOME_TITLE = 'Funput: Bộ gõ tiếng Việt cho iOS, Android, macOS, Windows và Linux';
+export const EN_HOME_TITLE = 'Funput: Vietnamese Keyboard and Input Method';
+export const EN_HOME_DESCRIPTION =
+  'Type Vietnamese with Telex or VNI on macOS, Windows, Linux, iPhone, iPad, and Android. Funput is free and open source, with on-device input processing.';
 
 /** Page URLs match Astro's directory output and sitemap. Asset URLs are left intact. */
 export function absoluteUrl(path = '/'): string {
@@ -24,6 +28,8 @@ export type SeoInput = {
   title: string;
   description?: string;
   canonicalPath?: string;
+  locale?: Locale;
+  languageAlternates?: LanguageAlternates;
   ogImage?: string;
   ogType?: 'website' | 'article';
   noindex?: boolean;
@@ -32,10 +38,12 @@ export type SeoInput = {
   iosBanner?: boolean;
 };
 export function buildSeo(input: SeoInput) {
-  const url = canonicalUrl(input.canonicalPath ?? '/');
+  const locale = input.locale ?? 'vi';
+  const url = canonicalUrl(input.canonicalPath ?? localizedLandingPath(locale));
   return {
     ...input,
-    description: input.description ?? DEFAULT_DESCRIPTION,
+    locale,
+    description: input.description ?? (locale === 'en' ? EN_HOME_DESCRIPTION : DEFAULT_DESCRIPTION),
     canonical: url,
     ogType: input.ogType ?? 'website',
     ogImage: ogImageUrl(input.ogImage),
@@ -62,7 +70,7 @@ const identity = () => [
     name: 'Funput',
     alternateName: 'Funput IME',
     url: canonicalUrl(),
-    inLanguage: 'vi',
+    inLanguage: ['vi', 'en'],
     publisher: { '@id': organizationId },
   },
 ];
@@ -78,7 +86,7 @@ export function pageJsonLd(input: SeoInput) {
         url: seo.url,
         name: seo.title,
         description: seo.description,
-        inLanguage: 'vi',
+        inLanguage: seo.locale,
         isPartOf: { '@id': websiteId },
         primaryImageOfPage: { '@type': 'ImageObject', url: seo.ogImage },
       },
@@ -146,8 +154,12 @@ export function platformAppJsonLd(id: PlatformId) {
     },
   };
 }
-export function homeJsonLd() {
-  const page = pageJsonLd({ title: HOME_TITLE, description: DEFAULT_DESCRIPTION });
+export function homeJsonLd(locale: Locale = 'vi') {
+  const page = pageJsonLd({
+    title: locale === 'en' ? EN_HOME_TITLE : HOME_TITLE,
+    canonicalPath: localizedLandingPath(locale),
+    locale,
+  });
   return {
     ...page,
     '@graph': [
@@ -175,24 +187,37 @@ export function homeJsonLd() {
     ],
   };
 }
-export function platformPageJsonLd(platform: PlatformId, title: string, description: string) {
-  const page = pageJsonLd({ title, description, canonicalPath: `/${platform}` });
-  const url = canonicalUrl(`/${platform}`);
+export function platformPageJsonLd(
+  platform: PlatformId,
+  title: string,
+  description: string,
+  locale: Locale = 'vi',
+) {
+  const canonicalPath = localizedLandingPath(locale, platform);
+  const page = pageJsonLd({ title, description, canonicalPath, locale });
+  const url = canonicalUrl(canonicalPath);
+  const app = platformAppJsonLd(platform);
+  const platformName = PLATFORMS.find((p) => p.id === platform)!.name;
   return {
     ...page,
     '@graph': [
       ...page['@graph'].map((node) =>
-        node['@type'] === 'WebPage' ? { ...node, mainEntity: { '@id': `${url}#app` } } : node,
+        node['@type'] === 'WebPage' ? { ...node, mainEntity: { '@id': app['@id'] } } : node,
       ),
-      platformAppJsonLd(platform),
+      app,
       {
         '@type': 'BreadcrumbList',
         itemListElement: [
-          { '@type': 'ListItem', position: 1, name: 'Funput', item: canonicalUrl() },
+          {
+            '@type': 'ListItem',
+            position: 1,
+            name: 'Funput',
+            item: canonicalUrl(localizedLandingPath(locale)),
+          },
           {
             '@type': 'ListItem',
             position: 2,
-            name: `Funput cho ${PLATFORMS.find((p) => p.id === platform)!.name}`,
+            name: locale === 'en' ? `Funput for ${platformName}` : `Funput cho ${platformName}`,
             item: url,
           },
         ],

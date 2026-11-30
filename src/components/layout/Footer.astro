@@ -1,43 +1,46 @@
 ---
 import { FUNPUT_CONSTANTS as links } from '../../lib/constants';
+import { localizedDocsHome, localizedLandingPath, type Locale } from '../../lib/locales';
+import { PLATFORMS } from '../../lib/platforms';
+
+interface Props {
+  locale?: Locale;
+}
+
+const { locale = 'vi' } = Astro.props;
+const english = locale === 'en';
 ---
 
 <footer class="site-footer site-wrap">
   <div class="footer-main">
     <div class="footer-intro">
-      <a class="site-brand" href="/" aria-label="Funput: Trang chủ">
+      <a
+        class="site-brand"
+        href={localizedLandingPath(locale)}
+        aria-label={english ? 'Funput home' : 'Funput: Trang chủ'}
+      >
         <img src="/brand/horizontal-lockup-gradient.png" width="2172" height="724" alt="Funput" />
       </a>
-      <p>Bộ gõ tiếng Việt mã nguồn mở.</p>
+      <p>{english ? 'An open-source Vietnamese input method.' : 'Bộ gõ tiếng Việt mã nguồn mở.'}</p>
     </div>
-    <nav class="footer-menu" aria-label="Liên kết cuối trang">
+    <nav class="footer-menu" aria-label={english ? 'Footer navigation' : 'Liên kết cuối trang'}>
       <div class="footer-group footer-downloads">
-        <h2>Tải Funput</h2>
+        <h2>{english ? 'Download Funput' : 'Tải Funput'}</h2>
         <ul role="list">
-          <li>
-            <a href="/macos/">macOS</a>
-          </li>
-          <li>
-            <a href="/windows/">Windows</a>
-          </li>
-          <li>
-            <a href="/linux/">Linux</a>
-          </li>
-          <li>
-            <a href="/ios/">iPhone & iPad</a>
-          </li>
-          <li>
-            <a href="/android/">Android</a>
-          </li>
+          {PLATFORMS.map(({ id, name }) => (
+            <li>
+              <a href={localizedLandingPath(locale, id)}>{id === 'ios' ? 'iPhone & iPad' : name}</a>
+            </li>
+          ))}
         </ul>
       </div>
       <div class="footer-group">
-        <h2>Tài nguyên</h2>
+        <h2>{english ? 'Resources' : 'Tài nguyên'}</h2>
         <ul role="list">
           <li>
-            <a href={links.DOCS_URL}>
+            <a href={localizedDocsHome(locale)}>
               <span>
-                Tài liệu&nbsp;
+                {english ? 'Documentation' : 'Tài liệu'}&nbsp;
                 <span class="footer-external-mark" aria-hidden="true">
                   ↗
                 </span>
@@ -45,17 +48,19 @@ import { FUNPUT_CONSTANTS as links } from '../../lib/constants';
             </a>
           </li>
           <li>
-            <a href="/blog/">Blog</a>
+            <a href="/blog/" hreflang={english ? 'vi' : undefined}>
+              {english ? 'Blog (Vietnamese)' : 'Blog'}
+            </a>
           </li>
         </ul>
       </div>
       <div class="footer-group">
-        <h2>Dự án</h2>
+        <h2>{english ? 'Project' : 'Dự án'}</h2>
         <ul role="list">
           <li>
             <a href={links.GITHUB_URL}>
               <span>
-                Mã nguồn trên GitHub&nbsp;
+                {english ? 'Source code on GitHub' : 'Mã nguồn trên GitHub'}&nbsp;
                 <span class="footer-external-mark" aria-hidden="true">
                   ↗
                 </span>
@@ -63,7 +68,7 @@ import { FUNPUT_CONSTANTS as links } from '../../lib/constants';
             </a>
           </li>
           <li>
-            <a href={`mailto:${links.CONTACT_EMAIL}`}>Liên hệ</a>
+            <a href={`mailto:${links.CONTACT_EMAIL}`}>{english ? 'Contact' : 'Liên hệ'}</a>
           </li>
         </ul>
       </div>
@@ -71,13 +76,15 @@ import { FUNPUT_CONSTANTS as links } from '../../lib/constants';
   </div>
   <div class="footer-bottom">
     <span>© {new Date().getFullYear()} Funput</span>
-    <nav aria-label="Thông tin pháp lý">
+    <nav aria-label={english ? 'Legal information' : 'Thông tin pháp lý'}>
       <ul class="footer-legal" role="list">
         <li>
-          <a href="/privacy/">Quyền riêng tư</a>
+          <a href="/privacy/" hreflang={english ? 'vi' : undefined}>
+            {english ? 'Privacy policy (Vietnamese)' : 'Quyền riêng tư'}
+          </a>
         </li>
         <li>
-          <a href={links.LICENSE_URL}>Giấy phép MIT</a>
+          <a href={links.LICENSE_URL}>{english ? 'MIT License' : 'Giấy phép MIT'}</a>
         </li>
       </ul>
     </nav>

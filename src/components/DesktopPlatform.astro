@@ -3,61 +3,84 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import PlatformLinks from './PlatformLinks.astro';
 import MicrosoftStoreButton from './MicrosoftStoreButton.astro';
 import { PLATFORMS } from '../lib/platforms';
-import { DESKTOP } from '../lib/desktop';
+import { DESKTOP, DESKTOP_EN } from '../lib/desktop';
 import { platformPageJsonLd } from '../lib/seo';
 import { FUNPUT_CONSTANTS as links } from '../lib/constants';
+import {
+  localizedInstallDocs,
+  localizedLandingAlternates,
+  localizedLandingPath,
+  type Locale,
+} from '../lib/locales';
 interface Props {
   id: keyof typeof DESKTOP;
+  locale?: Locale;
 }
-const { id } = Astro.props;
-const content = DESKTOP[id];
+const { id, locale = 'vi' } = Astro.props;
+const en = locale === 'en';
+const content = (en ? DESKTOP_EN : DESKTOP)[id];
 const platform = PLATFORMS.find((p) => p.id === id)!;
-const docs = `${links.INSTALL_DOCS_URL}${id}/`;
+const docs = localizedInstallDocs(locale, id);
+const downloadHref = id === 'linux' ? docs : platform.ctaHref;
+const downloadLabel = en
+  ? id === 'linux'
+    ? 'View the Linux installation guide'
+    : 'Download for Mac on GitHub'
+  : platform.ctaLabel;
 ---
 
 <BaseLayout
   title={content.title}
   description={content.description}
-  canonicalPath={`/${id}/`}
-  jsonLd={platformPageJsonLd(id, content.title, content.description)}
+  locale={locale}
+  canonicalPath={localizedLandingPath(locale, id)}
+  languageAlternates={localizedLandingAlternates(id)}
+  jsonLd={platformPageJsonLd(id, content.title, content.description, locale)}
 >
   <article class:list={['site-wrap', 'desktop-page', id]}>
-    <a class="breadcrumb" href="/#platforms">
-      ← Tất cả nền tảng
+    <a class="breadcrumb" href={`${localizedLandingPath(locale)}#platforms`}>
+      {en ? '← All platforms' : '← Tất cả nền tảng'}
     </a>
-    <section class="desktop-hero" aria-label={`Funput cho ${platform.name}`}>
+    <section
+      class="desktop-hero"
+      aria-label={en ? `Funput for ${platform.name}` : `Funput cho ${platform.name}`}
+    >
       <div class="hero-copy">
         <p class="page-eyebrow">FUNPUT / {platform.name}</p>
         {id === 'windows' && (
           <p class="store-status">
-            <span aria-hidden="true">✦</span> Đã có trên Microsoft Store
+            <span aria-hidden="true">✦</span>{' '}
+            {en ? 'Available on the Microsoft Store' : 'Đã có trên Microsoft Store'}
           </p>
         )}
         <h1 class="page-title">
           {content.headline}
           <br />
           <em>{content.accent}</em>
-          <span class="sr-only"> Bộ gõ tiếng Việt cho {platform.name}</span>
+          {!en && <span class="sr-only"> Bộ gõ tiếng Việt cho {platform.name}</span>}
         </h1>
         <p class="page-lead">{content.lead}</p>
         {id === 'windows' ? (
           <div class="windows-actions">
-            <MicrosoftStoreButton />
+            <MicrosoftStoreButton locale={locale} />
             <a class="portable-link" href={links.RELEASES_URL}>
-              Bản portable trên GitHub <span aria-hidden="true">↗</span>
+              {en ? 'Get the portable build on GitHub' : 'Bản portable trên GitHub'}
+              <span aria-hidden="true">↗</span>
             </a>
           </div>
         ) : (
-          <a class="site-button" href={platform.ctaHref}>
-            {platform.ctaLabel}
+          <a class="site-button" href={downloadHref}>
+            {downloadLabel}
             <span aria-hidden="true">↗</span>
           </a>
         )}
-        <p class="free-note">Miễn phí | Mã nguồn mở | Telex & VNI</p>
+        <p class="free-note">
+          {en ? 'Free | Open source | Telex & VNI' : 'Miễn phí | Mã nguồn mở | Telex & VNI'}
+        </p>
       </div>
       <figure>
         <div class="preview-label">
-          <span>GÕ LÀ FUN, INPUT LÀ CHUẨN</span>
+          <span>{en ? 'FUNPUT SETTINGS' : 'GÕ LÀ FUN, INPUT LÀ CHUẨN'}</span>
           <img src={platform.iconSrc} alt="" width="24" height="24" />
         </div>
         <img
@@ -65,24 +88,31 @@ const docs = `${links.INSTALL_DOCS_URL}${id}/`;
           src={platform.screenshotSrc}
           width={platform.screenshotWidth}
           height={platform.screenshotHeight}
-          alt={platform.screenshotAlt}
+          alt={en ? `Funput input method settings on ${platform.name}` : platform.screenshotAlt}
           fetchpriority="high"
         />
         <figcaption>
-          {id === 'windows'
-            ? 'Thiết kế riêng cho Windows. Tải miễn phí trên Microsoft Store.'
-            : `Thiết kế riêng cho ${platform.name}. Quen ngay từ lần gõ đầu.`}
+          {en
+            ? `Funput on ${platform.name}, with the interface shown in Vietnamese.`
+            : id === 'windows'
+              ? 'Thiết kế riêng cho Windows. Tải miễn phí trên Microsoft Store.'
+              : `Thiết kế riêng cho ${platform.name}. Quen ngay từ lần gõ đầu.`}
         </figcaption>
       </figure>
     </section>
-    <section class="requirements" aria-label="Yêu cầu hệ thống">
-      <p class="page-eyebrow">DÀNH CHO MÁY CỦA BẠN</p>
+    <section class="requirements" aria-label={en ? 'System requirements' : 'Yêu cầu hệ thống'}>
+      <p class="page-eyebrow">{en ? 'SYSTEM REQUIREMENTS' : 'DÀNH CHO MÁY CỦA BẠN'}</p>
       <div>
         <h2>{content.os}</h2>
         <p>{content.requirements}</p>
       </div>
     </section>
-    <section class="features" aria-label={`Tính năng Funput trên ${platform.name}`}>
+    <section
+      class="features"
+      aria-label={
+        en ? `Funput features on ${platform.name}` : `Tính năng Funput trên ${platform.name}`
+      }
+    >
       {content.features.map(([title, body], i) => (
         <div>
           <span>0{i + 1}</span>
@@ -93,16 +123,26 @@ const docs = `${links.INSTALL_DOCS_URL}${id}/`;
     </section>
     <section class="installation">
       <div>
-        <p class="page-eyebrow">BẮT ĐẦU CÙNG FUNPUT</p>
+        <p class="page-eyebrow">{en ? 'GETTING STARTED' : 'BẮT ĐẦU CÙNG FUNPUT'}</p>
         <h2>
-          Cài một lần.
-          <br />
-          Gõ vui mỗi ngày.
+          {en ? (
+            'Install and start typing.'
+          ) : (
+            <>
+              Cài một lần.
+              <br />
+              Gõ vui mỗi ngày.
+            </>
+          )}
         </h2>
-        <a href={docs}>Hướng dẫn cài đặt {platform.name} ↗</a>
+        <a href={docs}>
+          {en ? `${platform.name} installation guide` : `Hướng dẫn cài đặt ${platform.name}`} ↗
+        </a>
         {id === 'windows' && (
           <p class="install-store-link">
-            <a href={links.WINDOWS_STORE_URL}>Mở Funput trên Microsoft Store ↗</a>
+            <a href={links.WINDOWS_STORE_URL}>
+              {en ? 'View Funput on the Microsoft Store' : 'Mở Funput trên Microsoft Store'} ↗
+            </a>
           </p>
         )}
       </div>
@@ -116,7 +156,9 @@ const docs = `${links.INSTALL_DOCS_URL}${id}/`;
       </ol>
     </section>
     <section class="questions">
-      <h2>Về Funput cho {platform.name}</h2>
+      <h2>
+        {en ? `Questions about Funput for ${platform.name}` : `Về Funput cho ${platform.name}`}
+      </h2>
       {content.questions.map(([q, a]) => (
         <details>
           <summary>
@@ -126,26 +168,45 @@ const docs = `${links.INSTALL_DOCS_URL}${id}/`;
           <p>{a}</p>
         </details>
       ))}
-      <p class="source-note">
-        Funput là bộ gõ tiếng Việt miễn phí, phát hành theo giấy phép MIT.{' '}
-        {id === 'windows' && (
-          <>
-            <a href={links.WINDOWS_STORE_URL}>Tải trên Microsoft Store</a>,{' '}
-          </>
-        )}
-        <a href={links.RELEASES_URL}>Các bản phát hành</a>,{' '}
-        <a href={links.GITHUB_URL}>xem mã nguồn</a> hoặc đọc{' '}
-        <a href="/privacy/">chính sách quyền riêng tư</a>.
-      </p>
+      {en ? (
+        <p class="source-note">
+          Funput is free and open source under the MIT license. Find it on{' '}
+          {id === 'windows' && (
+            <>
+              <a href={links.WINDOWS_STORE_URL}>the Microsoft Store</a> or{' '}
+            </>
+          )}
+          <a href={links.RELEASES_URL}>GitHub Releases</a>. You can also{' '}
+          <a href={links.GITHUB_URL}>browse the source code</a> or read the{' '}
+          <a href="/privacy/" hreflang="vi">
+            privacy policy (Vietnamese)
+          </a>
+          .
+        </p>
+      ) : (
+        <p class="source-note">
+          Funput là bộ gõ tiếng Việt miễn phí, phát hành theo giấy phép MIT.{' '}
+          {id === 'windows' && (
+            <>
+              <a href={links.WINDOWS_STORE_URL}>Tải trên Microsoft Store</a>,{' '}
+            </>
+          )}
+          <a href={links.RELEASES_URL}>Các bản phát hành</a>,{' '}
+          <a href={links.GITHUB_URL}>xem mã nguồn</a> hoặc đọc{' '}
+          <a href="/privacy/">chính sách quyền riêng tư</a>.
+        </p>
+      )}
     </section>
     {id === 'windows' && (
       <p class="windows-guide">
-        <a href="/blog/cai-funput-windows-10-11/">
-          Đọc hướng dẫn cài Funput trên Windows 10/11 và xử lý lỗi thường gặp →
+        <a href={en ? `${docs}#troubleshooting` : '/blog/cai-funput-windows-10-11/'}>
+          {en
+            ? 'Troubleshoot Funput on Windows →'
+            : 'Đọc hướng dẫn cài Funput trên Windows 10/11 và xử lý lỗi thường gặp →'}
         </a>
       </p>
     )}
-    <PlatformLinks current={id} />
+    <PlatformLinks current={id} locale={locale} />
   </article>
 </BaseLayout>
 <style>

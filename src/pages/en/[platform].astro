@@ -1,0 +1,20 @@
+---
+import type { GetStaticPaths } from 'astro';
+import MobilePlatform from '../../components/MobilePlatform.astro';
+import DesktopPlatform from '../../components/DesktopPlatform.astro';
+import { PLATFORMS } from '../../lib/platforms';
+
+export const getStaticPaths = (() =>
+  PLATFORMS.map(({ id }) => ({
+    params: { platform: id },
+    props: { id },
+  }))) satisfies GetStaticPaths;
+
+const { id } = Astro.props;
+---
+
+{id === 'ios' || id === 'android' ? (
+  <MobilePlatform id={id} locale="en" />
+) : (
+  <DesktopPlatform id={id} locale="en" />
+)}

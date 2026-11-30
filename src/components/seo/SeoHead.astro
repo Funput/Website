@@ -1,6 +1,6 @@
 ---
 import type { SeoInput } from '../../lib/seo';
-import { buildSeo } from '../../lib/seo';
+import { buildSeo, canonicalUrl } from '../../lib/seo';
 
 interface Props extends SeoInput {
   jsonLd?: Record<string, unknown> | null;
@@ -9,6 +9,11 @@ interface Props extends SeoInput {
 const props = Astro.props;
 const seo = buildSeo(props);
 const jsonLd = props.jsonLd ?? null;
+const { languageAlternates } = seo;
+const imageAlt =
+  seo.locale === 'en'
+    ? 'Funput, an open-source Vietnamese keyboard and input method'
+    : 'Funput: bộ gõ và bàn phím tiếng Việt mã nguồn mở';
 ---
 
 <meta name="title" content={seo.title} />
@@ -23,6 +28,13 @@ const jsonLd = props.jsonLd ?? null;
   }
 />
 {!seo.noindex && <link rel="canonical" href={seo.canonical} />}
+{!seo.noindex && languageAlternates && (
+  <>
+    <link rel="alternate" hreflang="vi" href={canonicalUrl(languageAlternates.vi)} />
+    <link rel="alternate" hreflang="en" href={canonicalUrl(languageAlternates.en)} />
+    <link rel="alternate" hreflang="x-default" href={canonicalUrl(languageAlternates.vi)} />
+  </>
+)}
 <link
   rel="help"
   type="text/plain"
@@ -31,13 +43,16 @@ const jsonLd = props.jsonLd ?? null;
 />
 
 <meta property="og:type" content={seo.ogType} />
-<meta property="og:locale" content="vi_VN" />
+<meta property="og:locale" content={seo.locale === 'en' ? 'en_US' : 'vi_VN'} />
+{languageAlternates && (
+  <meta property="og:locale:alternate" content={seo.locale === 'en' ? 'vi_VN' : 'en_US'} />
+)}
 <meta property="og:site_name" content="Funput" />
 <meta property="og:url" content={seo.url} />
 <meta property="og:title" content={seo.title} />
 <meta property="og:description" content={seo.description} />
 <meta property="og:image" content={seo.ogImage} />
-<meta property="og:image:alt" content="Funput: bộ gõ và bàn phím tiếng Việt mã nguồn mở" />
+<meta property="og:image:alt" content={imageAlt} />
 {!props.ogImage && (
   <>
     <meta property="og:image:width" content="1200" />
@@ -54,7 +69,7 @@ const jsonLd = props.jsonLd ?? null;
 <meta name="twitter:title" content={seo.title} />
 <meta name="twitter:description" content={seo.description} />
 <meta name="twitter:image" content={seo.ogImage} />
-<meta name="twitter:image:alt" content="Funput: bộ gõ và bàn phím tiếng Việt mã nguồn mở" />
+<meta name="twitter:image:alt" content={imageAlt} />
 
 {jsonLd && (
   <script type="application/ld+json" set:html={JSON.stringify(jsonLd).replace(/</g, '\\u003c')} />
