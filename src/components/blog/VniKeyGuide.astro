@@ -1,0 +1,150 @@
+<figure class="vni-guide" aria-label="Ví dụ gõ từ đá bằng VNI">
+  <div class="guide-example">
+    <div>
+      <span class="guide-label">Phím bạn gõ</span>
+      <div class="guide-keys">
+        <kbd>d</kbd>
+        <kbd class="number-key">9</kbd>
+        <kbd>a</kbd>
+        <kbd class="number-key">1</kbd>
+      </div>
+    </div>
+    <span class="guide-arrow" aria-hidden="true">
+      →
+    </span>
+    <div class="guide-result">
+      <span class="guide-label">Chữ hiện ra</span>
+      <span class="guide-word">đá</span>
+    </div>
+  </div>
+  <figcaption class="guide-caption">
+    <span>
+      <kbd>9</kbd> tạo chữ <strong>đ</strong>
+    </span>
+    <span>
+      <kbd>1</kbd> đặt dấu sắc
+    </span>
+  </figcaption>
+</figure>
+
+<style>
+  .vni-guide {
+    margin-block: 26px 36px;
+    overflow: hidden;
+    border: 1px solid #dfc5b1;
+    border-radius: 18px;
+    background: #f8eade;
+  }
+
+  .guide-example {
+    display: grid;
+    grid-template-columns: minmax(0, 1.55fr) auto minmax(0, 1fr);
+    align-items: center;
+    gap: clamp(8px, 3vw, 30px);
+    padding: clamp(14px, 4vw, 30px);
+  }
+
+  .guide-label {
+    display: block;
+    margin-bottom: 8px;
+    color: #5c493e;
+    font-size: 13px;
+    font-weight: 700;
+    line-height: 1.4;
+  }
+
+  .guide-keys {
+    display: flex;
+    gap: clamp(4px, 1vw, 8px);
+  }
+
+  .guide-keys kbd {
+    display: grid;
+    width: clamp(26px, 7vw, 53px);
+    height: clamp(37px, 8vw, 59px);
+    place-items: center;
+    border: 1px solid #d2b8a4;
+    border-bottom-width: 3px;
+    border-radius: clamp(5px, 1.5vw, 10px);
+    background: #fffcf5;
+    color: var(--ink);
+    font-size: clamp(16px, 4.7vw, 25px);
+    font-weight: 700;
+    line-height: 1;
+  }
+
+  .guide-keys .number-key {
+    border-color: #bd5d3f;
+    background: #ffccac;
+    color: #672915;
+  }
+
+  .guide-arrow {
+    align-self: end;
+    padding-bottom: 8px;
+    color: #9e3c23;
+    font-size: clamp(23px, 5vw, 35px);
+    line-height: 1;
+  }
+
+  .guide-result {
+    min-width: 0;
+  }
+
+  .guide-word {
+    display: block;
+    color: #672915;
+    font-family: var(--font-display);
+    font-size: clamp(34px, 8vw, 65px);
+    font-weight: 800;
+    letter-spacing: -0.06em;
+    line-height: 0.92;
+  }
+
+  .vni-guide .guide-caption {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px 20px;
+    margin: 0;
+    padding: 10px clamp(14px, 4vw, 30px);
+    border-top: 1px solid #dfc5b1;
+    background: #fffbf4;
+    color: #5c493e;
+    font-size: 13px;
+    line-height: 1.5;
+  }
+
+  .guide-caption kbd {
+    margin-right: 2px;
+    color: #8b321c;
+    font-weight: 700;
+  }
+
+  :global(.article-prose .vni-key-table table) {
+    display: table;
+    width: 100%;
+    table-layout: fixed;
+    background: #fffbf4;
+    font-size: 14px;
+    line-height: 1.55;
+  }
+
+  :global(.article-prose .vni-key-table th),
+  :global(.article-prose .vni-key-table td) {
+    min-width: 0;
+    padding: 8px clamp(6px, 2vw, 12px);
+  }
+
+  :global(.article-prose .vni-key-table th) {
+    background: #f5e6d8;
+    color: var(--ink);
+  }
+
+  :global(.article-prose .vni-key-table th:first-child) {
+    width: 3.6rem;
+  }
+
+  :global(.article-prose .vni-key-table th:nth-child(2)) {
+    width: 34%;
+  }
+</style>
