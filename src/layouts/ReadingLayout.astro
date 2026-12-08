@@ -6,6 +6,7 @@ interface Props {
   title: string;
   seoTitle: string;
   description: string;
+  articleImage?: string;
   canonicalPath: string;
   category: string;
   headings: { depth: number; slug: string; text: string }[];
@@ -20,6 +21,7 @@ const {
   title,
   seoTitle,
   description,
+  articleImage,
   canonicalPath,
   category,
   headings,
@@ -45,6 +47,7 @@ const contents = headings.filter((heading) => heading.depth === 2);
       ? articleJsonLd({
           title,
           description,
+          ogImage: articleImage,
           canonicalPath,
           publishedTime: dateTime,
           modifiedTime: updatedTime,
