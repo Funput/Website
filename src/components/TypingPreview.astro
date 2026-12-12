@@ -1,0 +1,415 @@
+---
+import type { PlatformId } from '../lib/platforms';
+import type { Locale } from '../lib/locales';
+
+interface Props {
+  id: PlatformId;
+  locale: Locale;
+}
+
+const { id, locale } = Astro.props;
+const phone = id === 'ios' || id === 'android';
+const palettes = {
+  windows: ['#1639a2', '#4b9df9', '#ffdfac', '#12367d'],
+  macos: ['#34208e', '#9870ed', '#ffbe94', '#20175a'],
+  linux: ['#94285b', '#f46c61', '#ffe293', '#581e49'],
+  ios: ['#521184', '#e458ac', '#ffca93', '#32105a'],
+  android: ['#023987', '#12b4da', '#ffeba8', '#083065'],
+};
+const [sky, glow, horizon, ink] = palettes[id];
+const keys = 'vieetj nam';
+const label =
+  locale === 'vi' ? 'Minh họa gõ “Việt Nam” bằng Telex' : 'Typing “Việt Nam” with Telex';
+---
+
+<div
+  class:list={['typing-preview', id, { phone }]}
+  data-keys={keys}
+  role="img"
+  aria-label={label}
+  style={`--sea:${ink};--sky:${sky}`}
+>
+  <div class="device" aria-hidden="true">
+    <div class="scene">
+      <svg viewBox={phone ? '120 0 360 400' : '0 0 600 400'} preserveAspectRatio="none" fill="none">
+        <defs>
+          <linearGradient id={id + '-sky'} x2="0" y2="1">
+            <stop stop-color={sky} />
+            <stop offset=".47" stop-color={glow} />
+            <stop offset=".72" stop-color={horizon} />
+            <stop offset=".73" stop-color={glow} />
+            <stop offset="1" stop-color={ink} />
+          </linearGradient>
+          <radialGradient id={id + '-sun'}>
+            <stop stop-color={horizon} />
+            <stop offset="1" stop-color={horizon} stop-opacity="0" />
+          </radialGradient>
+        </defs>
+        <path fill={`url(#${id}-sky)`} d="M0 0H600V400H0z" />
+        <circle cx="338" cy="262" r="128" fill={`url(#${id}-sun)`} />
+        <circle cx="338" cy="261" r="32" fill="#fff9d9" />
+        <g fill="white">
+          {Array.from({ length: 36 }, (_, i) => (
+            <circle
+              cx={(i * 137) % 600}
+              cy={12 + ((i * i * 31) % 165)}
+              r={i % 3 === 0 ? 1.3 : 0.8}
+              opacity={0.25 + (i % 5) * 0.13}
+            />
+          ))}
+          <path
+            opacity=".35"
+            d="M0 197Q72 184 126 189L236 197ZM600 171Q502 162 455 172L382 178H600ZM153 225L259 223L219 220Z"
+          />
+          <path
+            opacity=".65"
+            d="M326 295h28l-18 3 23 3-41 2 25 4-12 3 18 3-28 5 15-6-22-3 18-4-25-5z"
+          />
+        </g>
+        <g fill={ink}>
+          <path
+            opacity=".25"
+            d="M0 292V210L175 260Q212 249 232 262T285 273Q319 262 338 278Q356 273 392 265L600 220V292Z"
+          />
+          <path
+            opacity=".5"
+            d="M0 303V150L144 226Q208 212 223 247T251 265L281 284L292 293ZM600 300V180L445 221Q396 216 388 248T368 273L355 292Z"
+          />
+          <path
+            opacity=".82"
+            d="M0 319V168Q45 142 75 183T126 208Q155 204 167 238T204 264Q224 263 229 282T256 300ZM600 311V176Q548 158 516 204T484 233Q464 232 458 251T416 276L392 298Z"
+          />
+          <path d="M0 400V207Q34 210 56 244T90 259Q139 249 151 285T186 315Q215 311 258 339L369 400ZM600 400V223L521 275Q493 270 473 300T416 321Q392 333 357 345L275 400Z" />
+          <path d="M280 311h42l-8 5h-27zM300 278v31h-14q10-13 14-31Z" />
+        </g>
+        <path fill="#fff3cb" d="M302 272v37h18q-11-11-18-37Z" />
+        <path
+          stroke="white"
+          stroke-linecap="round"
+          opacity=".55"
+          d="M214 314h49m9 6h31m52-12h38m-65 17h40m-93 9h26m8-4h18"
+        />
+        <path
+          stroke={ink}
+          stroke-width="2"
+          stroke-linecap="round"
+          d="M235 215q7-1 10 4 4-7 11-8m6-9q6-1 9 3 3-5 8-5"
+        />
+      </svg>
+      <div class="chrome">
+        {phone ? (
+          <>
+            <span>9:41</span>
+            <i></i>
+            <svg class="status" viewBox="0 0 38 12" fill="currentColor">
+              <path d="M0 11V8h2v3zm3 0V6h2v5zm3 0V4h2v7zm3 0V2h2v9zM13 4q5-5 10 0l-5 7z" />
+              <rect x="25" y="3" width="11" height="7" rx="2" fill="none" stroke="currentColor" />
+              <rect x="26" y="4" width="9" height="5" rx="1" />
+            </svg>
+          </>
+        ) : id === 'macos' ? (
+          <i></i>
+        ) : (
+          <span>−　□　×</span>
+        )}
+      </div>
+      <div class="word" lang="vi">
+        <span>Việt Nam</span>
+      </div>
+    </div>
+    <div class="input">
+      <div class="method">
+        <img src="/brand/logo.png" alt="" width="24" height="24" />
+        Telex
+      </div>
+      {phone ? (
+        <div class="keyboard">
+          {['qwertyuiop', 'asdfghjkl', '⇧zxcvbnm⌫'].map((row) => (
+            <div>
+              {[...row].map((k) => (
+                <b data-letter={k}>{k}</b>
+              ))}
+            </div>
+          ))}
+          <div>
+            <b>123</b>
+            <b data-letter=" ">Tiếng Việt</b>
+            <b>↵</b>
+          </div>
+        </div>
+      ) : (
+        <div class="sequence">
+          {[...keys].map((k) => (
+            <b>{k === ' ' ? '␣' : k.toUpperCase()}</b>
+          ))}
+        </div>
+      )}
+    </div>
+  </div>
+</div>
+<script>
+  // Play once when the preview comes into view, then leave the complete phrase visible.
+  const motion = matchMedia('(prefers-reduced-motion: no-preference)');
+  document.querySelectorAll('.typing-preview').forEach((target) => {
+    const word = target.querySelector('.word span')!;
+    const keys = target.querySelectorAll('.sequence b');
+    const frames = [
+      'V',
+      'Vi',
+      'Vie',
+      'Viê',
+      'Viêt',
+      'Việt',
+      'Việt ',
+      'Việt N',
+      'Việt Na',
+      'Việt Nam',
+    ];
+    let step = 0;
+    let timer: number;
+    function type() {
+      const letter = target.getAttribute('data-keys')![step];
+      const key = keys[step] ?? target.querySelector(`[data-letter="${letter}"]`);
+      key?.animate(
+        [{ transform: 'translateY(7%)', background: '#7654ee', color: 'white' }, {}],
+        230,
+      );
+      word.textContent = frames[step++];
+      if (step < frames.length) timer = window.setTimeout(type, 170);
+    }
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        clearTimeout(timer);
+        word.textContent = 'Việt Nam';
+        if (entry.intersectionRatio >= 0.5 && motion.matches) {
+          step = 0;
+          type();
+        }
+      },
+      { threshold: 0.5 },
+    );
+    observer.observe(target);
+  });
+</script>
+<style>
+  .typing-preview {
+    width: 100%;
+    min-width: 0;
+    container-type: inline-size;
+    flex: 1;
+    max-width: var(--preview-width, 560px);
+    margin-inline: auto;
+    user-select: none;
+  }
+  .device {
+    position: relative;
+    margin: 0 auto 5%;
+    width: 94%;
+    border-radius: 4cqw;
+    box-shadow:
+      0 6cqw 10cqw -4cqw color-mix(in srgb, var(--sea) 45%, transparent),
+      0 1cqw 2cqw #1413301c;
+  }
+  .scene {
+    position: relative;
+    overflow: hidden;
+    border-radius: inherit;
+    aspect-ratio: 1.5;
+    color: white;
+    box-shadow: inset 0 0 0 1px #ffffff66;
+  }
+  .scene > svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+  .chrome {
+    position: absolute;
+    inset: 0 0 auto;
+    height: 13%;
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    padding-inline: 4%;
+    font: 500 3.2cqw system-ui;
+  }
+  .macos .chrome {
+    justify-content: flex-start;
+  }
+  .macos i {
+    width: 2.4cqw;
+    aspect-ratio: 1;
+    border-radius: 100%;
+    background: #ff605b;
+    box-shadow:
+      3.8cqw 0 #ffbf32,
+      7.6cqw 0 #32cc50;
+  }
+  .linux .chrome span {
+    background: #ffffff24;
+    border-radius: 8cqw;
+    padding: 0 2cqw;
+  }
+  .word {
+    position: absolute;
+    top: 23%;
+    width: 100%;
+    text-align: center;
+    font: 800 12cqw/1.4 var(--font-display);
+    letter-spacing: -0.055em;
+    white-space: pre;
+    text-shadow: 0 0.5cqw 3cqw #24144736;
+  }
+  .word::after {
+    content: '';
+    position: absolute;
+    top: 16%;
+    height: 77%;
+    width: 0.5cqw;
+    border-radius: 2cqw;
+    margin-left: 1.1cqw;
+    background: white;
+  }
+  .input {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: absolute;
+    bottom: -8%;
+    left: -3%;
+    width: 106%;
+    padding: 3.2cqw;
+    background: color-mix(in srgb, var(--raised) 91%, transparent);
+    backdrop-filter: blur(16px);
+    color: var(--ink);
+    border-radius: 3.6cqw;
+    border: 1px solid #ffffff40;
+    box-shadow:
+      0 3cqw 6cqw -2cqw #12163642,
+      inset 0 1px #ffffff52;
+  }
+  .method {
+    display: flex;
+    align-items: center;
+    gap: 1.6cqw;
+    font: 700 3.1cqw var(--font-sans);
+  }
+  .method img {
+    width: 4.8cqw;
+  }
+  .sequence,
+  .keyboard div {
+    display: flex;
+    gap: 0.8cqw;
+    justify-content: center;
+  }
+  b {
+    display: grid;
+    place-items: center;
+    width: 6.6cqw;
+    height: 7.2cqw;
+    font: 600 3cqw var(--font-sans);
+    background: var(--key-face, linear-gradient(white, #f3f4fb));
+    border-radius: 1.4cqw;
+    box-shadow:
+      0 0.5cqw var(--key-edge),
+      0 1cqw 1.3cqw #17173518;
+  }
+  .phone {
+    max-width: var(--phone-width, 236px);
+  }
+  .phone .device {
+    width: 100%;
+    margin: 0;
+    background: linear-gradient(120deg, #aaa9b2, #494852 30%, #cecfdb 70%, #383743);
+    border-radius: 16cqw;
+    padding: 3.4cqw;
+    box-shadow:
+      0 7cqw 12cqw -4cqw #10163161,
+      inset 0 0 0 0.5cqw #777783,
+      inset 0 0 0 2.9cqw #101017;
+  }
+  .phone .scene {
+    aspect-ratio: 0.9;
+    border-radius: 13cqw 13cqw 0 0;
+  }
+  .status {
+    width: 18cqw;
+  }
+  .phone .chrome {
+    justify-content: space-between;
+    padding-inline: 9%;
+    height: 16%;
+    font-size: 4.5cqw;
+  }
+  .phone i {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    background: #08080c;
+    border-radius: 10cqw;
+    width: 27cqw;
+    height: 7cqw;
+  }
+  .android i {
+    width: 4.6cqw;
+    height: 4.6cqw;
+  }
+  .phone .word {
+    font-size: 16cqw;
+    top: 24%;
+  }
+  .phone .input {
+    position: relative;
+    display: block;
+    width: 100%;
+    left: auto;
+    bottom: auto;
+    padding: 0 2cqw 8cqw;
+    border: none;
+    border-radius: 0 0 13cqw 13cqw;
+    background: color-mix(in srgb, var(--card) 88%, var(--sky));
+    box-shadow: none;
+  }
+  .phone .input::after {
+    content: '';
+    position: absolute;
+    bottom: 2.8cqw;
+    left: 33%;
+    width: 34%;
+    height: 1.4cqw;
+    background: currentColor;
+    border-radius: 2cqw;
+  }
+  .phone .method {
+    height: 13cqw;
+    font-size: 4.5cqw;
+    padding-inline: 2cqw;
+    gap: 3cqw;
+  }
+  .phone .method img {
+    width: 7cqw;
+  }
+  .keyboard div {
+    gap: 1.25cqw;
+    margin-bottom: 2cqw;
+  }
+  .keyboard b {
+    font-size: 5.2cqw;
+    font-weight: 400;
+    width: 7.8cqw;
+    height: 11cqw;
+    border-radius: 1.9cqw;
+  }
+  .ios b {
+    border-radius: 3.5cqw;
+  }
+  .keyboard div:nth-child(n + 3) b:is(:first-child, :last-child) {
+    flex: 1;
+  }
+  .keyboard div:last-child b:nth-child(2) {
+    width: 46cqw;
+    font-size: 4.2cqw;
+  }
+</style>

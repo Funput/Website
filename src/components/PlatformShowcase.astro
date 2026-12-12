@@ -1,5 +1,5 @@
 ---
-import { Image } from 'astro:assets';
+import TypingPreview from './TypingPreview.astro';
 import { DESKTOP, DESKTOP_EN } from '../lib/desktop';
 import { MOBILE } from '../lib/mobile';
 import { PLATFORMS } from '../lib/platforms';
@@ -24,10 +24,6 @@ const colors = {
   ios: ['#ff1f8a', '#b504ff'],
   android: ['#1dd2ff', '#1358e7'],
 };
-const images = import.meta.glob<{ default: ImageMetadata }>(
-  '../../public/brand/screenshots/*.png',
-  { eager: true },
-);
 const platforms = await Promise.all(
   (['windows', 'macos', 'linux', 'ios', 'android'] as const).map(async (id) => {
     const platform = PLATFORMS.find((p) => p.id === id)!;
@@ -37,7 +33,6 @@ const platforms = await Promise.all(
       id,
       name: id === 'ios' ? 'iPhone & iPad' : platform.name,
       os: mobile ? MOBILE[locale][id].compatibility : desktop[id].os,
-      image: images['../../public' + platform.screenshotSrc].default,
       qr: mobile ? await storeQRCode(platform.ctaHref) : null,
     };
   }),
@@ -48,7 +43,7 @@ const platforms = await Promise.all(
   <h2 id="platform-title">{copy.title}</h2>
   <ShowcaseTabs vertical group="device" label={copy.label} tabs={platforms} />
   <div class="showroom">
-    {platforms.map(({ id, name, os, qr, iconSrc, image, screenshotAlt, ctaHref }) => (
+    {platforms.map(({ id, name, os, qr, iconSrc, ctaHref }) => (
       <article id={'device-' + id} style={`--tint:${colors[id][0]};--accent:${colors[id][1]}`}>
         <div class="info">
           <img class="system" src={iconSrc} width="38" height="38" alt="" />
@@ -107,28 +102,7 @@ const platforms = await Promise.all(
               />
             ))}
           </svg>
-          <template>
-            <Image
-              class="screen"
-              src={image}
-              alt={en ? `Funput on ${name} (Vietnamese interface)` : screenshotAlt}
-              widths={qr ? [320, 420] : [480, image.width]}
-              sizes={qr ? '220px' : '(max-width: 760px) 86vw, (max-width: 1320px) 42vw, 550px'}
-              loading="lazy"
-              quality={92}
-              format="webp"
-            />
-          </template>
-          <noscript>
-            <img
-              class="screen"
-              src={image.src}
-              width={image.width}
-              height={image.height}
-              alt={en ? `Funput on ${name} (Vietnamese interface)` : screenshotAlt}
-              loading="lazy"
-            />
-          </noscript>
+          <TypingPreview {id} {locale} />
           {qr && (
             <figure>
               <img
@@ -165,9 +139,6 @@ const platforms = await Promise.all(
   if (initial === 'ios' || initial === 'android') section.classList.add('handheld');
   setupTabs(section, 'device-' + initial, (panel) => {
     showroom.style.setProperty('--tint', panel.style.getPropertyValue('--tint'));
-    // Materialize the optimized screenshot only on the panel's first visit.
-    const template = panel.querySelector('template');
-    if (template) template.replaceWith(template.content);
   });
 </script>
 <style>
@@ -222,7 +193,7 @@ const platforms = await Promise.all(
   article[inert] {
     visibility: hidden;
   }
-  article[inert] .screen {
+  article[inert] .visual {
     display: none;
   }
   .info {
@@ -317,27 +288,11 @@ const platforms = await Promise.all(
     z-index: -1;
     mask-image: linear-gradient(90deg, transparent, #000 32%);
   }
-  noscript {
-    display: contents;
-  }
-  .screen {
-    width: auto;
-    max-height: 100%;
-    max-width: 100%;
-    filter: drop-shadow(0 22px 20px #26365b26);
-  }
-  .windows .screen,
-  .linux .screen {
-    border-radius: 10px;
-  }
-  .ios .screen {
-    border: 5px solid #242521;
-    border-radius: 12% / 6%;
-  }
-  .phone .screen {
-    max-width: 53%;
+  .phone {
+    --phone-width: 226px;
   }
   figure {
+    flex: none;
     width: clamp(108px, 10vw, 136px);
     text-align: center;
     font-size: 12px;
@@ -358,7 +313,7 @@ const platforms = await Promise.all(
     .enhanced article:not([inert]) .info {
       animation: rise 0.32s ease-out;
     }
-    .enhanced article:not([inert]) .screen {
+    .enhanced article:not([inert]) .visual {
       animation: arrive 0.42s ease-out;
     }
     .enhanced article:not([inert]) figure {
@@ -426,6 +381,7 @@ const platforms = await Promise.all(
       font-size: 13px;
     }
     .visual {
+      --preview-width: 470px;
       height: clamp(275px, 79vw, 380px);
       padding: 24px 6% 32px;
     }
@@ -434,6 +390,7 @@ const platforms = await Promise.all(
     }
     .visual.phone {
       padding-block: 14px 22px;
+      --phone-width: clamp(120px, 37vw, 171px);
     }
     small {
       font-size: 11px;

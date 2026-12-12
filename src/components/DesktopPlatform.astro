@@ -1,4 +1,5 @@
 ---
+import TypingPreview from './TypingPreview.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PlatformLinks from './PlatformLinks.astro';
 import MicrosoftStoreButton from './MicrosoftStoreButton.astro';
@@ -75,22 +76,11 @@ const downloadLabel = en
         </p>
       </div>
       <figure>
-        <div class="preview-label">
-          <span>{en ? 'FUNPUT SETTINGS' : 'CÀI ĐẶT FUNPUT'}</span>
-          <img src={platform.iconSrc} alt="" width="24" height="24" />
-        </div>
-        <img
-          class="app-preview"
-          src={platform.screenshotSrc}
-          width={platform.screenshotWidth}
-          height={platform.screenshotHeight}
-          alt={en ? `Funput input method settings on ${platform.name}` : platform.screenshotAlt}
-          fetchpriority="high"
-        />
+        <TypingPreview {id} {locale} />
         <figcaption>
-          {en
-            ? `Funput settings on ${platform.name} (shown in Vietnamese)`
-            : `Cửa sổ cài đặt Funput trên ${platform.name}`}
+          <a href={platform.screenshotSrc}>
+            {en ? 'View app screenshot' : 'Xem ảnh chụp ứng dụng'} <span aria-hidden="true">↗</span>
+          </a>
         </figcaption>
       </figure>
     </section>
@@ -212,37 +202,31 @@ const downloadLabel = en
     color: var(--muted);
   }
   figure {
-    background: var(--sage);
-    padding: 25px;
-    border-radius: 18px;
     min-width: 0;
-  }
-  .windows figure {
-    background: linear-gradient(140deg, #e5eaf0, #edf0e2);
-  }
-  .linux figure {
-    background: #eee6da;
-  }
-  .preview-label {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    font-size: 8px;
-    letter-spacing: 1.3px;
-    margin-bottom: 28px;
-  }
-  .app-preview {
-    width: 100%;
-    height: auto;
-    border-radius: 10px;
-    box-shadow: 0 18px 35px #24251f20;
+    padding: clamp(16px, 3vw, 42px) 5% 12px;
+    border-radius: 28px;
+    text-align: center;
+    background:
+      radial-gradient(
+        ellipse at 50% 36%,
+        color-mix(in srgb, var(--tone) 28%, var(--card)),
+        transparent 72%
+      ),
+      color-mix(in srgb, var(--tone) 7%, var(--card));
+    --tone: #798af8;
   }
   figcaption {
-    text-align: center;
-    font-size: 10px;
-    color: var(--muted);
-    margin-top: 25px;
-    line-height: 1.8;
+    margin-top: 24px;
+  }
+  figcaption a {
+    display: inline-block;
+    font-size: 13px;
+    padding: 10px;
+    color: var(--ink);
+  }
+  figcaption a:hover {
+    text-decoration: underline;
+    text-underline-offset: 4px;
   }
   .requirements {
     display: grid;
@@ -407,10 +391,10 @@ const downloadLabel = en
   :global([data-theme='dark']) .desktop-page {
     --install-bg: var(--card);
   }
-  :global([data-theme='dark']) .windows figure {
-    background: linear-gradient(140deg, #1d2b43, #222632);
+  .linux figure {
+    --tone: #ff8053;
   }
-  :global([data-theme='dark']) .linux figure {
-    background: var(--warm-panel);
+  .macos figure {
+    --tone: #b080fc;
   }
 </style>
