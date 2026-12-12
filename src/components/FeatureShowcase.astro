@@ -58,13 +58,13 @@ const features = ['mixed', 'shortcut', 'fix', 'suggest', 'local', 'open'] as con
             <>
               <div class="result swap">
                 <span>
-                  c<b>m</b>
+                  v<b>n</b>
                 </span>
-                <span>Cảm ơn bạn!</span>
+                <span>Việt Nam</span>
               </div>
               <div class="keys">
-                <kbd>c</kbd>
-                <kbd>m</kbd>
+                <kbd>v</kbd>
+                <kbd>n</kbd>
                 <kbd class="space">␣</kbd>
               </div>
             </>
@@ -614,10 +614,10 @@ const features = ['mixed', 'shortcut', 'fix', 'suggest', 'local', 'open'] as con
     animation-name: feature-reply;
   }
   .animate .shortcut kbd:first-child {
-    animation-name: feature-press-c;
+    animation-name: feature-press-first;
   }
   .animate .shortcut kbd:nth-child(2) {
-    animation-name: feature-press-m;
+    animation-name: feature-press-second;
   }
   .animate .space,
   .animate .fix kbd:nth-child(3) {
@@ -683,7 +683,7 @@ const features = ['mixed', 'shortcut', 'fix', 'suggest', 'local', 'open'] as con
       transform: translateY(8px);
     }
   }
-  @keyframes feature-press-c {
+  @keyframes feature-press-first {
     0%,
     9%,
     20%,
@@ -695,7 +695,7 @@ const features = ['mixed', 'shortcut', 'fix', 'suggest', 'local', 'open'] as con
       background: var(--pressed, #ffbf95);
     }
   }
-  @keyframes feature-press-m {
+  @keyframes feature-press-second {
     0%,
     19%,
     30%,

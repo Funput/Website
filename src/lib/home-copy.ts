@@ -51,7 +51,7 @@ const vi = {
     },
     shortcut: {
       title: 'Gõ tắt trên mọi nền tảng',
-      body: 'Lưu “Cảm ơn bạn!” vào bảng gõ tắt với từ khóa “cm”. Lần sau, bạn chỉ cần gõ “cm” rồi nhấn phím cách.',
+      body: 'Sau khi thiết lập gõ tắt, bạn chỉ cần gõ “vn” rồi nhấn phím cách để nhập “Việt Nam”.',
     },
     fix: {
       title: 'Tự sửa khi chạm nhầm phím',
@@ -162,7 +162,7 @@ const en: typeof vi = {
     },
     shortcut: {
       title: 'Text shortcuts on every platform',
-      body: 'Save “cm” as a shortcut for “Cảm ơn bạn!” Then type “cm” and press Space to insert the whole phrase.',
+      body: 'Once you’ve set up the shortcut, type “vn” and press Space to insert “Việt Nam”.',
     },
     fix: {
       title: 'Autocorrect for mistyped keys',
