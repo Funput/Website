@@ -29,7 +29,7 @@
   .restore-example {
     margin-block: 28px 36px;
     padding: clamp(16px, 4vw, 28px);
-    border: 1px solid #cdd5bf;
+    border: 1px solid var(--demo-border, #cdd5bf);
     border-radius: 18px;
     color: var(--ink);
     background: var(--sage);
@@ -57,16 +57,16 @@
     min-height: 32px;
     place-items: center;
     padding-inline: 7px;
-    border: 1px solid #b8c2ac;
+    border: 1px solid var(--demo-edge, #b8c2ac);
     border-bottom-width: 2px;
     border-radius: 6px;
-    background: #fcfbf7;
+    background: var(--code-bg, #fcfbf7);
   }
 
   .key-row .tone-key {
-    border-color: #c38b72;
-    color: #71351f;
-    background: #f8dfcd;
+    border-color: var(--field-border, #c38b72);
+    color: var(--demo-accent, #71351f);
+    background: var(--warm-key, #f8dfcd);
   }
 
   .key-row .space {
@@ -91,8 +91,8 @@
   }
 
   .original {
-    border: 1px solid #d4d3c3;
-    background: #fcfbf7;
+    border: 1px solid var(--demo-border, #d4d3c3);
+    background: var(--code-bg, #fcfbf7);
   }
 
   .restored {
@@ -110,6 +110,6 @@
 
   .restore-example figcaption {
     margin: 14px 0 0;
-    color: #4b584b;
+    color: var(--demo-ink, #4b584b);
   }
 </style>

@@ -189,7 +189,7 @@ const features = ['mixed', 'shortcut', 'fix', 'suggest', 'local', 'open'] as con
     cursor: pointer;
   }
   button:hover {
-    background: white;
+    background: var(--raised);
   }
   .features:not(.paused) button path:last-child,
   .paused button path:first-child {
@@ -206,7 +206,7 @@ const features = ['mixed', 'shortcut', 'fix', 'suggest', 'local', 'open'] as con
     flex-direction: column;
     overflow: hidden;
     border-radius: 30px;
-    background: linear-gradient(125deg, #ffffff90, transparent), var(--base);
+    background: linear-gradient(125deg, var(--sheen, #ffffff90), transparent), var(--base);
     color: var(--ink);
   }
   .mixed,
@@ -238,6 +238,49 @@ const features = ['mixed', 'shortcut', 'fix', 'suggest', 'local', 'open'] as con
   .open {
     --base: #ffe6dc;
   }
+  :global([data-theme='dark']) .features {
+    --sheen: #ffffff05;
+    --feature-copy: var(--body-copy);
+    --rim: #ffffff26;
+    --phone: #262334;
+    --device: #141a2b88;
+    --pressed: #814525;
+    --typo: #e6a4c0;
+    --correct: #8ebdff;
+  }
+  :global([data-theme='dark']) .mixed {
+    --base: #18283e;
+  }
+  :global([data-theme='dark']) .shortcut {
+    --base: #33241f;
+    --accent: #ffab78;
+  }
+  :global([data-theme='dark']) .fix {
+    --base: #341e2d;
+    --accent: #ff8abd;
+  }
+  :global([data-theme='dark']) .suggest {
+    --base: #261f3c;
+    --accent: #c2a2ff;
+  }
+  :global([data-theme='dark']) .local {
+    --base: #192439;
+  }
+  :global([data-theme='dark']) .open {
+    --base: #322226;
+  }
+  :global([data-theme='dark']) .chat > div:first-child {
+    background: #333e54;
+  }
+  :global([data-theme='dark']) .phone kbd {
+    background: #454150;
+  }
+  :global([data-theme='dark']) .device i {
+    background: #71a9ff66;
+  }
+  :global([data-theme='dark']) .device i::after {
+    background: var(--correct);
+  }
   .description {
     padding: clamp(24px, 3vw, 42px) clamp(24px, 3vw, 42px) 0;
   }
@@ -249,7 +292,7 @@ const features = ['mixed', 'shortcut', 'fix', 'suggest', 'local', 'open'] as con
   p {
     font-size: clamp(14px, 1.18vw, 16px);
     line-height: 1.65;
-    color: #454550;
+    color: var(--feature-copy, #454550);
     margin-top: 12px;
     max-width: 54ch;
     text-wrap: pretty;
@@ -276,7 +319,7 @@ const features = ['mixed', 'shortcut', 'fix', 'suggest', 'local', 'open'] as con
   }
   .chat > div {
     justify-self: start;
-    background: white;
+    background: var(--raised);
     box-shadow: 0 8px 18px #2469ad12;
     border-radius: 22px 22px 22px 5px;
     padding: 0.85em 1.1em;
@@ -317,8 +360,8 @@ const features = ['mixed', 'shortcut', 'fix', 'suggest', 'local', 'open'] as con
   }
   kbd,
   .engine img {
-    background: linear-gradient(165deg, white, #ffffffd4);
-    border: 1px solid #fff;
+    background: var(--key-face, linear-gradient(165deg, white, #ffffffd4));
+    border: 1px solid var(--rim, #fff);
     border-radius: 14px;
     box-shadow:
       0 5px 0 #35234c20,
@@ -342,7 +385,7 @@ const features = ['mixed', 'shortcut', 'fix', 'suggest', 'local', 'open'] as con
     gap: 0.5em;
   }
   s {
-    color: #8d546b;
+    color: var(--typo, #8d546b);
     text-decoration-thickness: 2px;
   }
   .fix .result span {
@@ -369,9 +412,9 @@ const features = ['mixed', 'shortcut', 'fix', 'suggest', 'local', 'open'] as con
     padding-top: 30px;
   }
   .phone {
-    background: #eae9f3;
+    background: var(--phone, #eae9f3);
     width: min(86%, 460px);
-    border: 6px solid white;
+    border: 6px solid var(--rim, white);
     border-bottom: none;
     border-radius: 32px 32px 0 0;
     padding: 14px 10px 0;
@@ -380,7 +423,7 @@ const features = ['mixed', 'shortcut', 'fix', 'suggest', 'local', 'open'] as con
   }
   .input {
     padding: 10px 18px;
-    background: white;
+    background: var(--raised);
     border-radius: 22px;
     font-weight: 500;
     font-size: 18px;
@@ -399,7 +442,7 @@ const features = ['mixed', 'shortcut', 'fix', 'suggest', 'local', 'open'] as con
     align-items: center;
   }
   .choices b {
-    background: #fff;
+    background: var(--raised);
     border-radius: 10px;
     padding: 6px 0;
     color: var(--accent);
@@ -425,9 +468,9 @@ const features = ['mixed', 'shortcut', 'fix', 'suggest', 'local', 'open'] as con
     width: min(84%, 410px);
     padding: 26px 4%;
     gap: 2%;
-    border: 3px solid white;
+    border: 3px solid var(--rim, white);
     border-radius: 26px;
-    background: #ffffff52;
+    background: var(--device, #ffffff52);
     box-shadow: 0 12px 24px #1e509412;
   }
   .device kbd {
@@ -439,7 +482,7 @@ const features = ['mixed', 'shortcut', 'fix', 'suggest', 'local', 'open'] as con
   }
   .device strong {
     font: 800 clamp(30px, 8cqw, 44px) var(--font-display);
-    color: #214bb6;
+    color: var(--correct, #214bb6);
     width: 14%;
     text-align: center;
   }
@@ -649,7 +692,7 @@ const features = ['mixed', 'shortcut', 'fix', 'suggest', 'local', 'open'] as con
     }
     14% {
       transform: translateY(4px);
-      background: #ffbf95;
+      background: var(--pressed, #ffbf95);
     }
   }
   @keyframes feature-press-m {
@@ -661,7 +704,7 @@ const features = ['mixed', 'shortcut', 'fix', 'suggest', 'local', 'open'] as con
     }
     24% {
       transform: translateY(4px);
-      background: #ffbf95;
+      background: var(--pressed, #ffbf95);
     }
   }
   @keyframes feature-press {
@@ -673,7 +716,7 @@ const features = ['mixed', 'shortcut', 'fix', 'suggest', 'local', 'open'] as con
     }
     35% {
       transform: translateY(4px);
-      color: white;
+      color: var(--on-accent);
       background: var(--accent);
     }
   }
@@ -705,7 +748,7 @@ const features = ['mixed', 'shortcut', 'fix', 'suggest', 'local', 'open'] as con
     38% {
       transform: scale(0.94);
       background: var(--accent);
-      color: white;
+      color: var(--on-accent);
     }
   }
   @keyframes feature-flow {

@@ -60,7 +60,7 @@ const { vertical = false, group, label, tabs } = Astro.props;
     justify-content: center;
     gap: 9px;
     padding: 16px clamp(14px, 2.1vw, 32px);
-    color: #66685e;
+    color: var(--tab-text, #66685e);
     font-weight: 600;
     font-size: 15px;
     cursor: pointer;
@@ -154,5 +154,8 @@ const { vertical = false, group, label, tabs } = Astro.props;
     .vertical button {
       width: 44px;
     }
+  }
+  :global([data-theme='dark']) .rail {
+    --tab-text: var(--muted);
   }
 </style>

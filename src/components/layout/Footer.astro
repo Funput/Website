@@ -136,8 +136,8 @@ const groups = [
   .site-footer {
     overflow: clip;
     border-top: 1px solid var(--line);
-    background: linear-gradient(180deg, transparent 40%, #fffaf8 100%);
-    color: #565850;
+    background: linear-gradient(180deg, transparent 40%, var(--footer-end, #fffaf8) 100%);
+    color: var(--footer-copy, #565850);
     font-size: 14px;
     line-height: 1.55;
   }
@@ -233,10 +233,10 @@ const groups = [
     margin-left: auto;
     border-radius: 12px;
     color: var(--ink);
-    background: linear-gradient(165deg, white, #faf8f5);
-    border: 1px solid #dedbd5;
+    background: var(--key-face, linear-gradient(165deg, white, #faf8f5));
+    border: 1px solid var(--key-edge);
     box-shadow:
-      0 4px #dedbd5,
+      0 4px var(--key-edge),
       0 8px 12px #3323150e;
     transition:
       transform 0.16s,
@@ -245,12 +245,12 @@ const groups = [
   .key:hover {
     transform: translateY(-2px);
     box-shadow:
-      0 6px #dedbd5,
+      0 6px var(--key-edge),
       0 10px 16px #33231514;
   }
   .key:active {
     transform: translateY(3px);
-    box-shadow: 0 1px #dedbd5;
+    box-shadow: 0 1px var(--key-edge);
   }
   @media (max-width: 900px) {
     .footer-main {
@@ -301,5 +301,13 @@ const groups = [
       height: 126px;
       top: 42px;
     }
+  }
+
+  :global([data-theme='dark']) .site-footer {
+    --footer-end: #171620;
+    --footer-copy: var(--muted);
+  }
+  :global([data-theme='dark']) .ribbon {
+    opacity: 0.76;
   }
 </style>

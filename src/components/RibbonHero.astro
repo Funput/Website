@@ -267,7 +267,7 @@ const ribbons = [
     bottom: -0.21em;
   }
   p {
-    color: #535849;
+    color: var(--body-copy);
     font-size: clamp(15px, 2.9cqi, 18px);
     max-width: 45ch;
     line-height: 1.75;
@@ -277,8 +277,8 @@ const ribbons = [
     display: inline-flex;
     align-items: center;
     gap: 22px;
-    background: var(--ink);
-    color: white;
+    background: var(--action);
+    color: var(--on-action);
     border-radius: 60px;
     margin-top: 32px;
     padding: 17px 26px;
@@ -558,5 +558,27 @@ const ribbons = [
       left: -74%;
       mask-image: linear-gradient(transparent, black 10% 65%, transparent);
     }
+  }
+
+  :global([data-theme='dark']) .brand-key {
+    background: linear-gradient(155deg, #393546, #252331 65%, #302940);
+    border-color: #51495e;
+    box-shadow:
+      inset 0 0.025em 0.035em #ffffff24,
+      0 0.055em #30293e,
+      0 0.09em #1f192a,
+      0 0.16em 0.24em #0006;
+  }
+  :global([data-theme='dark']) .brand-key span {
+    background-image: linear-gradient(125deg, #ffac63, #ff69a5 35%, #cb83ff 65%, #5ac8ff);
+  }
+  :global([data-theme='dark']) a:hover {
+    background: var(--action-hover);
+  }
+  :global([data-theme='dark']) .stage::before {
+    filter: blur(26px) saturate(1.4);
+  }
+  :global([data-theme='dark']) .streams {
+    opacity: 0.4;
   }
 </style>

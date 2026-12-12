@@ -69,7 +69,7 @@ const englishStoreName = platform === 'android' ? store.name : `the ${store.name
     padding: 14px 20px;
     border: 1px solid #24251f;
     border-radius: 10px;
-    background: var(--ink);
+    background: #24251f;
     color: #fff;
     text-decoration: none;
     box-shadow: 0 4px 0 #24251f18;
@@ -127,5 +127,14 @@ const englishStoreName = platform === 'android' ? store.name : `the ${store.name
     strong {
       font-size: 17px;
     }
+  }
+
+  :global([data-theme='dark']) .store-button {
+    background: #111116;
+    border-color: #9291a6;
+  }
+  :global([data-theme='dark']) .store-button:hover {
+    background: var(--raised);
+    border-color: var(--ink);
   }
 </style>

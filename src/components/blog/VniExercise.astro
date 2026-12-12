@@ -112,13 +112,13 @@ const hintId = `vni-exercise-${number}-hint`;
   }
 
   .exercise-card {
-    border: 1px solid #ded4c5;
+    border: 1px solid var(--demo-border, #ded4c5);
     border-radius: 13px;
-    background: #fffbf3;
+    background: var(--code-bg, #fffbf3);
   }
 
   .exercise-card[open] {
-    border-color: #bf8a71;
+    border-color: var(--field-border, #bf8a71);
   }
 
   .exercise-summary {
@@ -138,7 +138,7 @@ const hintId = `vni-exercise-${number}-hint`;
 
   .exercise-summary:hover,
   .exercise-card[open] > .exercise-summary {
-    background: #f7ebde;
+    background: var(--warm-panel, #f7ebde);
   }
 
   .exercise-card[open] > .exercise-summary {
@@ -155,10 +155,10 @@ const hintId = `vni-exercise-${number}-hint`;
     width: 36px;
     height: 36px;
     place-items: center;
-    border: 1px solid #e6bca5;
+    border: 1px solid var(--demo-edge, #e6bca5);
     border-radius: 8px;
-    background: #f8dfd0;
-    color: #87341f;
+    background: var(--warm-key, #f8dfd0);
+    color: var(--demo-accent, #87341f);
     font-size: 14px;
     font-weight: 800;
     font-variant-numeric: tabular-nums;
@@ -171,7 +171,7 @@ const hintId = `vni-exercise-${number}-hint`;
   }
 
   .exercise-title {
-    color: #68534a;
+    color: var(--demo-ink, #68534a);
     font-size: 12px;
     font-weight: 700;
     line-height: 1.35;
@@ -190,8 +190,8 @@ const hintId = `vni-exercise-${number}-hint`;
     height: 9px;
     margin-inline: 4px;
     transform: rotate(45deg);
-    border-right: 2px solid #8b442d;
-    border-bottom: 2px solid #8b442d;
+    border-right: 2px solid var(--demo-accent, #8b442d);
+    border-bottom: 2px solid var(--demo-accent, #8b442d);
   }
 
   .exercise-card[open] .exercise-chevron {
@@ -200,12 +200,12 @@ const hintId = `vni-exercise-${number}-hint`;
 
   .exercise-body {
     padding: 13px clamp(12px, 3vw, 20px) 15px;
-    border-top: 1px solid #ead9c8;
+    border-top: 1px solid var(--demo-border, #ead9c8);
   }
 
   .exercise-body .exercise-hint {
     margin: 0 0 12px;
-    color: #544941;
+    color: var(--demo-ink, #544941);
     font-size: 14px;
     line-height: 1.55;
   }
@@ -238,8 +238,8 @@ const hintId = `vni-exercise-${number}-hint`;
     min-width: 0;
     width: 100%;
     padding: 8px 10px;
-    border-color: #9f8471;
-    background: #fffdf8;
+    border-color: var(--field-border, #9f8471);
+    background: var(--code-bg, #fffdf8);
     font-family: ui-monospace, monospace;
     font-size: 16px;
     line-height: 1.4;
@@ -268,17 +268,17 @@ const hintId = `vni-exercise-${number}-hint`;
   }
 
   .exercise-shell[data-result='retry'] .exercise-status {
-    color: #883720;
+    color: var(--demo-accent, #883720);
   }
 
   .exercise-shell[data-result='correct'] .exercise-status {
-    color: #36512d;
+    color: var(--success, #36512d);
   }
 
   .exercise-answer summary {
     width: fit-content;
     padding-block: 5px;
-    color: #83321d;
+    color: var(--demo-accent, #83321d);
     font-size: 13px;
     font-weight: 700;
     cursor: pointer;
@@ -294,6 +294,14 @@ const hintId = `vni-exercise-${number}-hint`;
     display: inline;
     padding: 2px 5px;
     border-radius: 4px;
-    background: #edeadc;
+    background: var(--code-bg, #edeadc);
+  }
+  :global([data-theme='dark']) .exercise-controls button {
+    background: var(--orange);
+    color: var(--on-accent);
+    border-color: transparent;
+  }
+  :global([data-theme='dark']) .exercise-controls button:hover {
+    background: var(--accent-hover);
   }
 </style>

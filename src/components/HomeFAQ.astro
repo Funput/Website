@@ -84,7 +84,7 @@ const copy = HOME_COPY[locale].faq;
     transform: none;
   }
   p {
-    color: #535849;
+    color: var(--body-copy);
     font-size: 16px;
     line-height: 1.8;
     max-width: 62ch;
@@ -103,7 +103,7 @@ const copy = HOME_COPY[locale].faq;
     text-underline-offset: 4px;
   }
   .links a:hover {
-    color: #ad3c1d;
+    color: var(--faq-link, #ad3c1d);
   }
   @media (max-width: 760px) {
     .faq {
@@ -120,5 +120,12 @@ const copy = HOME_COPY[locale].faq;
     p {
       font-size: 15px;
     }
+  }
+  :global([data-theme='dark']) .faq {
+    --faq-link: var(--link);
+  }
+  :global([data-theme='dark']) summary:hover,
+  :global([data-theme='dark']) details[open] summary {
+    color: var(--orange);
   }
 </style>

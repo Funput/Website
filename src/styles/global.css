@@ -17,6 +17,98 @@
   --line: #deded4;
   --muted: #676b5e;
   --sage: #e8eddb;
+  color-scheme: light;
+  --card: white;
+  --raised: white;
+  --menu: color-mix(in srgb, var(--paper) 65%, white);
+  --body-copy: #535849;
+  --article-copy: #505449;
+  --link: #ba3919;
+  --on-accent: white;
+  --action: #24251f;
+  --on-action: white;
+  --action-hover: #3c4034;
+  --accent-hover: #cf3c18;
+  --key-edge: #dedbd5;
+  --example-border: #cbd4bd;
+  --example-key: #fffcf4;
+  --example-label: #535d46;
+  --example-edge: #c5cbb9;
+}
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --paper: #111116;
+  --ink: #f5f4f8;
+  --orange: #ff8965;
+  --line: #343440;
+  --muted: #b4b3c2;
+  --sage: #20242b;
+  --card: #1b1b24;
+  --raised: #24242f;
+  --menu: var(--raised);
+  --body-copy: #ceccd9;
+  --article-copy: #d8d6df;
+  --link: #ff9c80;
+  --on-accent: #221711;
+  --action: #f5f4f8;
+  --on-action: #15151d;
+  --action-hover: #dfdcec;
+  --accent-hover: #ffab8f;
+  --key-edge: #515163;
+  --example-border: #404653;
+  --example-key: #30313e;
+  --example-label: #c4c6d1;
+  --example-edge: #535568;
+  --quote-bg: var(--card);
+  --code-bg: var(--raised);
+  --on-chip: var(--paper);
+  --selected-option: #395f49;
+  --demo-ink: var(--example-label);
+  --demo-accent: var(--link);
+  --demo-border: var(--example-border);
+  --demo-edge: var(--example-edge);
+  --success: #a7e8ad;
+  --warm-panel: #302329;
+  --warm-key: #59322b;
+  --field-border: #9191a5;
+  --key-face: linear-gradient(165deg, #41414f, #2b2b38);
+}
+
+/* Only swap monochrome marks. Screenshots, the logo and store badges keep their own colors. */
+:root[data-theme='dark'] img[src='/windows.svg'] {
+  content: url('/windows-dark.svg');
+}
+:root[data-theme='dark'] img[src='/linux.svg'] {
+  content: url('/linux-dark.svg');
+}
+:root[data-theme='dark'] img[src='/apple.svg'] {
+  content: url('/apple-dark.svg');
+}
+:root[data-theme='dark'] img[src='/ios.svg'] {
+  content: url('/ios-dark.svg');
+}
+:root[data-theme='dark'] img[src='/android.svg'] {
+  content: url('/android-dark.svg');
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  :where(
+    html,
+    .ribbon-hero,
+    .site-footer,
+    .features article,
+    .download-options,
+    .installation,
+    .sidebar-note,
+    .article-prose,
+    .platform-list a,
+    .theme-switch
+  ) {
+    transition:
+      background-color 250ms ease,
+      color 250ms ease,
+      border-color 250ms ease;
+  }
 }
 @layer base {
   html {
@@ -105,7 +197,7 @@
   gap: 25px;
   padding: 16px 23px;
   background: var(--orange);
-  color: white;
+  color: var(--on-accent);
   border-radius: 6px;
   font-size: 13px;
   font-weight: 500;
@@ -115,7 +207,7 @@
 }
 .site-button:hover {
   transform: translateY(-2px);
-  background: #cf3c18;
+  background: var(--accent-hover);
 }
 .editorial-hero {
   padding-block: 70px 54px;
@@ -196,7 +288,7 @@
 .article-prose {
   font-size: 16px;
   line-height: 1.95;
-  color: #505449;
+  color: var(--article-copy);
   overflow-wrap: anywhere;
 }
 .article-prose > :first-child {
@@ -245,7 +337,7 @@
   color: var(--orange);
 }
 .article-prose a {
-  color: #ba3919;
+  color: var(--link);
   text-decoration: underline;
   text-underline-offset: 3px;
 }
@@ -259,7 +351,7 @@
 .article-prose blockquote {
   border-left: 3px solid var(--orange);
   padding: 5px 24px;
-  background: #eeeede;
+  background: var(--quote-bg, #eeeede);
 }
 .article-prose pre {
   padding: 22px;
@@ -267,8 +359,12 @@
   overflow-x: auto;
   font-size: 13px;
 }
+/* Astro's syntax highlighter assigns this low-contrast comment color inline. */
+:root[data-theme='dark'] .article-prose pre.astro-code span[style*='#6a737d' i] {
+  color: var(--muted) !important;
+}
 .article-prose :not(pre) > code {
-  background: #e8e8de;
+  background: var(--code-bg, #e8e8de);
   border-radius: 4px;
   padding: 2px 5px;
   font-size: 0.9em;
@@ -395,6 +491,6 @@
   *::after {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
+    transition: none !important;
   }
 }

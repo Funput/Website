@@ -175,12 +175,12 @@ const downloadLabel = en
     text-underline-offset: 4px;
   }
   .portable-link:hover {
-    color: #ba3919;
+    color: var(--link);
   }
   .windows-guide {
     margin-top: 32px;
     font-size: 14px;
-    color: #ba3919;
+    color: var(--link);
     text-decoration: underline;
     text-underline-offset: 4px;
   }
@@ -289,7 +289,7 @@ const downloadLabel = en
     gap: 65px;
     padding: 40px;
     border-radius: 16px;
-    background: #eeede5;
+    background: var(--install-bg, #eeede5);
   }
   .installation h2 {
     font-size: 36px;
@@ -299,7 +299,7 @@ const downloadLabel = en
   }
   .installation a,
   .questions a {
-    color: #ba3919;
+    color: var(--link);
     text-decoration: underline;
     text-underline-offset: 4px;
     font-size: 12px;
@@ -402,5 +402,15 @@ const downloadLabel = en
     .questions h2 {
       font-size: 24px;
     }
+  }
+
+  :global([data-theme='dark']) .desktop-page {
+    --install-bg: var(--card);
+  }
+  :global([data-theme='dark']) .windows figure {
+    background: linear-gradient(140deg, #1d2b43, #222632);
+  }
+  :global([data-theme='dark']) .linux figure {
+    background: var(--warm-panel);
   }
 </style>

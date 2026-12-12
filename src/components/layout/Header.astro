@@ -2,6 +2,7 @@
 import { FUNPUT_CONSTANTS as links } from '../../lib/constants';
 import { localizedDocsHome, localizedLandingPath } from '../../lib/locales';
 import type { LanguageAlternates, Locale } from '../../lib/locales';
+import ThemeSwitcher from './ThemeSwitcher.astro';
 import LanguageSwitcher from './LanguageSwitcher.astro';
 
 interface Props {
@@ -50,6 +51,7 @@ const navigation = [
         <LanguageSwitcher locale={locale} paths={languageAlternates} />
       </div>
     )}
+    <ThemeSwitcher locale={locale} />
     {isHome ? (
       <a
         class="source-link"
@@ -100,6 +102,7 @@ const navigation = [
             )}
           </a>
         ))}
+        <ThemeSwitcher locale={locale} inMenu />
         {languageAlternates && (
           <div class="mobile-language">
             <LanguageSwitcher locale={locale} paths={languageAlternates} inMenu />
@@ -223,16 +226,16 @@ const navigation = [
     min-height: 44px;
     padding-inline: 15px;
     border-radius: 8px;
-    background: color-mix(in srgb, var(--orange) 84%, var(--ink));
+    background: var(--header-cta, color-mix(in srgb, var(--orange) 84%, var(--ink)));
     box-shadow: 0 2px 4px #24251f18;
-    color: white;
+    color: var(--on-accent);
     font-size: 12px;
     font-weight: 600;
     line-height: 1.25;
     white-space: nowrap;
   }
   .download-link:hover {
-    background: color-mix(in srgb, var(--orange) 75%, var(--ink));
+    background: var(--header-hover, color-mix(in srgb, var(--orange) 75%, var(--ink)));
   }
   .download-link svg {
     width: 14px;
@@ -272,7 +275,7 @@ const navigation = [
     inset-inline-end: 0;
     width: min(248px, calc(100vw - 48px));
     padding: 8px;
-    background: color-mix(in srgb, var(--paper) 65%, white);
+    background: var(--menu);
     border: 1px solid var(--line);
     border-radius: 10px;
     box-shadow:
@@ -312,6 +315,23 @@ const navigation = [
     }
     .nav-actions {
       gap: 8px;
+    }
+  }
+
+  :global([data-theme='dark']) .site-header {
+    --header-cta: var(--orange);
+    --header-hover: var(--accent-hover);
+  }
+  :global([data-theme='dark']) .source-link img {
+    filter: brightness(0) invert(1);
+  }
+  @media (min-width: 761px) and (max-width: 960px) {
+    .site-header,
+    .nav-actions {
+      gap: 6px;
+    }
+    .nav-link {
+      padding-inline: 6px;
     }
   }
 </style>

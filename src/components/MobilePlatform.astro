@@ -213,7 +213,7 @@ const qrCode = await storeQRCode(platform.ctaHref);
     padding: 24px;
     border: 1px solid var(--line);
     border-radius: 14px;
-    background: #fff;
+    background: var(--card);
   }
   .download-copy h2 {
     font-size: 21px;
@@ -237,6 +237,7 @@ const qrCode = await storeQRCode(platform.ctaHref);
     text-align: center;
   }
   .store-qr img {
+    background: white;
     display: block;
     width: 168px;
     height: 168px;
@@ -336,7 +337,7 @@ const qrCode = await storeQRCode(platform.ctaHref);
     margin-top: 18px;
   }
   .app-install a {
-    color: #ba3919;
+    color: var(--link);
     text-decoration: underline;
     text-underline-offset: 3px;
   }

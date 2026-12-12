@@ -196,7 +196,7 @@ const platforms = await Promise.all(
   }
   .enhanced .showroom,
   article {
-    background-color: color-mix(in srgb, var(--tint) 13%, white);
+    background-color: color-mix(in srgb, var(--tint) 13%, var(--card));
   }
   article {
     display: grid;
@@ -212,7 +212,7 @@ const platforms = await Promise.all(
         color-mix(in srgb, var(--accent) 17%, transparent),
         transparent
       ),
-      linear-gradient(115deg, #ffffff65, transparent 70%);
+      linear-gradient(115deg, var(--gloss, #ffffff65), transparent 70%);
   }
   /* Inert panels reserve space for the tallest translation, including on mobile. */
   .enhanced article {
@@ -243,7 +243,7 @@ const platforms = await Promise.all(
     font-size: clamp(15px, 1.2vw, 17px);
     line-height: 1.7;
     max-width: 42ch;
-    color: #41434a;
+    color: var(--platform-copy, #41434a);
     text-wrap: pretty;
   }
   ul {
@@ -277,20 +277,20 @@ const platforms = await Promise.all(
     min-height: 66px;
     font-size: 16px;
     font-weight: 600;
-    color: white;
-    background: var(--ink);
+    color: var(--on-action);
+    background: var(--action);
     border-radius: 11px;
   }
   .primary span {
     font-size: 20px;
   }
   .primary:hover {
-    background: #3c4034;
+    background: var(--action-hover);
   }
   small {
     display: block;
     font-size: 12px;
-    color: #55575c;
+    color: var(--platform-note, #55575c);
     margin-top: 16px;
   }
   .visual {
@@ -344,6 +344,7 @@ const platforms = await Promise.all(
     font-weight: 600;
   }
   figure img {
+    background: white;
     width: 100%;
     border-radius: 12px;
   }
@@ -452,5 +453,21 @@ const platforms = await Promise.all(
     .actions :global(.store-arrow) {
       display: none;
     }
+  }
+
+  :global([data-theme='dark']) .platforms {
+    --gloss: #ffffff05;
+    --platform-copy: #dedde8;
+    --platform-note: #ceccda;
+  }
+  :global([data-theme='dark']) .visual::before {
+    background: radial-gradient(
+      ellipse,
+      color-mix(in srgb, var(--accent) 16%, transparent),
+      transparent 72%
+    );
+  }
+  :global([data-theme='dark']) .waves {
+    opacity: 0.15;
   }
 </style>
