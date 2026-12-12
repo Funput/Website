@@ -1,11 +1,13 @@
 ---
+import TypingPreview from './TypingPreview.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
-import QRCode from 'qrcode';
+import { storeQRCode } from '../lib/store-qr';
 import { PLATFORMS } from '../lib/platforms';
 import { FUNPUT_CONSTANTS as links } from '../lib/constants';
 import { platformPageJsonLd } from '../lib/seo';
 import { MOBILE } from '../lib/mobile';
 import {
+  privacyPaths,
   localizedInstallDocs,
   localizedLandingAlternates,
   localizedLandingPath,
@@ -20,19 +22,14 @@ const { id, locale = 'vi' } = Astro.props;
 const en = locale === 'en';
 const ios = id === 'ios';
 const platform = PLATFORMS.find((platform) => platform.id === id)!;
-const { title, description, lead, compatibility, features } = MOBILE[locale][id];
+const { title, description, lead, compatibility, features, setup } = MOBILE[locale][id];
 // Generate at build time from the same URL as the download button.
 const storeName = ios ? 'App Store' : 'Google Play';
 const englishStoreName = ios ? 'the App Store' : 'Google Play';
 const qrAlt = en
   ? `QR code to download Funput from ${englishStoreName}`
   : `Mã QR tải Funput trên ${storeName}`;
-const qrCode = await QRCode.toDataURL(platform.ctaHref, {
-  errorCorrectionLevel: 'M',
-  margin: 4,
-  scale: 8,
-  color: { dark: '#000000', light: '#ffffff' },
-});
+const qrCode = await storeQRCode(platform.ctaHref);
 ---
 
 <BaseLayout
@@ -54,17 +51,16 @@ const qrCode = await QRCode.toDataURL(platform.ctaHref, {
         <h1 class="page-title">
           {en ? 'Vietnamese keyboard' : 'Bàn phím tiếng Việt'}
           <br />
-          {en ? 'for' : 'cho'} <em>{ios ? 'iPhone & iPad.' : 'Android.'}</em>
+          {en ? 'for' : 'cho'} <em>{ios ? 'iPhone & iPad' : 'Android'}</em>
         </h1>
         <p class="page-lead">{lead}</p>
         <div class="download-options">
           <div class="download-copy">
-            <p class="download-label">{en ? 'OFFICIAL DOWNLOAD' : 'MỘT CHẠM, BẮT ĐẦU GÕ.'}</p>
             <h2>{en ? 'Get Funput for free' : 'Tải Funput miễn phí'}</h2>
             <p class="download-hint">
               {en
-                ? 'Open Funput after installing it and follow the setup steps.'
-                : `Tải từ ${storeName} và làm theo hướng dẫn trong ứng dụng.`}
+                ? 'After installation, open Funput to set up the keyboard.'
+                : 'Sau khi cài đặt, mở ứng dụng Funput để bật bàn phím.'}
             </p>
             <a class="site-button" href={platform.ctaHref}>
               {en ? `Download on ${englishStoreName}` : platform.ctaLabel}
@@ -83,8 +79,8 @@ const qrCode = await QRCode.toDataURL(platform.ctaHref, {
               <img src={qrCode} width="168" height="168" alt={qrAlt} />
               <p>
                 {en
-                  ? 'Scan with the camera on the device you want to install Funput on.'
-                  : 'Dùng camera trên thiết bị bạn muốn cài Funput.'}
+                  ? 'Use the other device’s camera to scan this code.'
+                  : 'Mở camera trên thiết bị cần cài Funput rồi quét mã này.'}
               </p>
             </div>
           </details>
@@ -93,20 +89,12 @@ const qrCode = await QRCode.toDataURL(platform.ctaHref, {
           {compatibility} | {en ? 'Open source' : 'Mã nguồn mở'}
         </p>
       </div>
-      <figure>
-        <img
-          src={platform.screenshotSrc}
-          width={platform.screenshotWidth}
-          height={platform.screenshotHeight}
-          alt={
-            en
-              ? `Funput keyboard on ${platform.name} with Vietnamese selected`
-              : platform.screenshotAlt
-          }
-          fetchpriority="high"
-        />
+      <figure class:list={{ ios }}>
+        <TypingPreview {id} {locale} />
         <figcaption>
-          {en ? `Typing with Funput on ${platform.name}` : `Funput trên ${platform.name}`}
+          <a href={platform.screenshotSrc}>
+            {en ? 'View app screenshot' : 'Xem ảnh chụp ứng dụng'} <span aria-hidden="true">↗</span>
+          </a>
         </figcaption>
       </figure>
     </div>
@@ -121,95 +109,44 @@ const qrCode = await QRCode.toDataURL(platform.ctaHref, {
     </section>
     <section class="app-install">
       <div>
-        <p class="page-eyebrow">{en ? 'KEYBOARD SETUP' : 'BẮT ĐẦU GÕ CÙNG FUNPUT'}</p>
-        <h2>
-          {en ? (
-            'Set up your Vietnamese keyboard.'
-          ) : (
-            <>
-              Tải đúng ứng dụng.
-              <br />
-              Gõ theo cách của bạn.
-            </>
-          )}
-        </h2>
+        <p class="page-eyebrow">{en ? 'SETUP' : 'THIẾT LẬP'}</p>
+        <h2>{en ? 'Enable the Funput keyboard' : 'Cách bật bàn phím Funput'}</h2>
       </div>
       <div>
-        {en ? (
-          <>
-            <p>
-              {ios
-                ? 'Add Funput in keyboard settings and turn on Allow Full Access so the app and keyboard can share your preferences on the device. Open a text field, touch and hold the globe key, and select Funput.'
-                : 'Open Funput and tap Enable Funput to add it to your Android keyboards. Open an app with a text field, switch to Funput using your device’s keyboard picker, and try typing a sentence.'}
-            </p>
-            <p>
-              <a href={localizedInstallDocs(locale, id)}>
-                {ios ? 'Read the iPhone and iPad setup guide' : 'Read the Android setup guide'}
+        <ol>
+          {setup.map((step) => (
+            <li>{step}</li>
+          ))}
+        </ol>
+        <p>
+          <a href={localizedInstallDocs(locale, id)}>
+            {en ? 'Full setup guide' : 'Hướng dẫn chi tiết'}
+          </a>
+          {!en && (
+            <>
+              {' '}
+              ·{' '}
+              <a
+                href={
+                  ios
+                    ? '/blog/cach-bat-ban-phim-funput-iphone-ipad/'
+                    : '/blog/cai-ban-phim-tieng-viet-android/'
+                }
+              >
+                {ios ? 'Xem từng bước bằng hình ảnh' : 'Cách chọn bàn phím trên Android'}
               </a>
-            </p>
-            <p>
-              Learn how{' '}
-              <a href="/blog/goi-y-tu-tieng-viet/" hreflang="vi">
-                Funput’s word suggestions work (Vietnamese)
-              </a>
-              , read the{' '}
-              <a href="/privacy/" hreflang="vi">
-                privacy policy (Vietnamese)
-              </a>{' '}
-              or <a href={links.GITHUB_URL}>browse the source code</a>.
-            </p>
-          </>
-        ) : (
-          <>
-            <p>
-              Ứng dụng chính thức của Funput dành cho {ios ? 'iPhone và iPad' : 'Android'} được phân
-              phối qua {storeName}. Sau khi cài đặt, làm theo hướng dẫn trong ứng dụng để bật bàn
-              phím và chọn Telex hoặc VNI.
-            </p>
-            <p>
-              Bạn có thể xem <a href={links.INSTALL_DOCS_URL}>tài liệu cài đặt</a>, đọc{' '}
-              <a href="/privacy/">chính sách quyền riêng tư</a> hoặc tìm hiểu{' '}
-              <a href={links.GITHUB_URL}>mã nguồn Funput</a>.
-            </p>
-            {ios ? (
-              <>
-                <p>
-                  <a href="/blog/cach-bat-ban-phim-funput-iphone-ipad/">
-                    Hướng dẫn bật bàn phím Funput trên iPhone và iPad, có ảnh từng bước →
-                  </a>
-                </p>
-                <p>
-                  <a href="/blog/goi-y-tu-tieng-viet/">
-                    Gợi ý từ trên iPhone và iPad: từ đã học và từ điển tiếng Anh →
-                  </a>
-                </p>
-              </>
-            ) : (
-              <>
-                <p>
-                  <a href="/blog/cai-ban-phim-tieng-viet-android/">
-                    Hướng dẫn cài và bật bàn phím Funput trên Android →
-                  </a>
-                </p>
-                <p>
-                  <a href="/blog/goi-y-tu-tieng-viet/">
-                    Gợi ý từ trên Android: từ đã học và từ điển tiếng Anh →
-                  </a>
-                </p>
-              </>
-            )}
-          </>
-        )}
-        <a class="other-platform" href={localizedLandingPath(locale, ios ? 'android' : 'ios')}>
-          {en
-            ? ios
-              ? 'Get Funput for Android'
-              : 'Get Funput for iPhone and iPad'
-            : ios
-              ? 'Bạn dùng Android? Xem Funput cho Android'
-              : 'Bạn dùng iPhone hoặc iPad? Xem Funput cho iOS'}{' '}
-          ↗
-        </a>
+            </>
+          )}
+        </p>
+        <p>
+          <a href="/blog/goi-y-tu-tieng-viet/" hreflang={en ? 'vi' : undefined}>
+            {en ? 'How word suggestions work (Vietnamese)' : 'Bàn phím gợi ý từ như thế nào?'}
+          </a>
+        </p>
+        <p>
+          <a href={privacyPaths[locale]}>{en ? 'Privacy policy' : 'Chính sách quyền riêng tư'}</a> ·
+          <a href={links.GITHUB_URL}>{en ? 'Source code on GitHub' : 'Mã nguồn trên GitHub'}</a>
+        </p>
       </div>
     </section>
     <PlatformLinks current={id} locale={locale} />
@@ -269,15 +206,9 @@ const qrCode = await QRCode.toDataURL(platform.ctaHref, {
     padding: 24px;
     border: 1px solid var(--line);
     border-radius: 14px;
-    background: #fff;
-  }
-  .download-label {
-    font-size: 11px;
-    letter-spacing: 1.3px;
-    color: var(--muted);
+    background: var(--card);
   }
   .download-copy h2 {
-    margin-top: 12px;
     font-size: 21px;
     font-weight: 600;
     letter-spacing: -0.6px;
@@ -299,6 +230,7 @@ const qrCode = await QRCode.toDataURL(platform.ctaHref, {
     text-align: center;
   }
   .store-qr img {
+    background: white;
     display: block;
     width: 168px;
     height: 168px;
@@ -329,24 +261,31 @@ const qrCode = await QRCode.toDataURL(platform.ctaHref, {
     margin-top: 20px;
   }
   figure {
-    padding: 28px;
-    border-radius: 20px;
-    background: var(--sage);
+    min-width: 0;
+    padding: clamp(16px, 3vw, 42px) 5% 12px;
+    border-radius: 28px;
     text-align: center;
-  }
-  figure img {
-    width: auto;
-    max-width: 100%;
-    height: auto;
-    max-height: 500px;
-    margin-inline: auto;
-    border-radius: 15px;
-    box-shadow: 0 16px 30px #24251f20;
+    background:
+      radial-gradient(
+        ellipse at 50% 36%,
+        color-mix(in srgb, var(--tone) 28%, var(--card)),
+        transparent 72%
+      ),
+      color-mix(in srgb, var(--tone) 7%, var(--card));
+    --tone: #798af8;
   }
   figcaption {
-    font-size: 10px;
-    color: var(--muted);
-    margin-top: 20px;
+    margin-top: 24px;
+  }
+  figcaption a {
+    display: inline-block;
+    font-size: 13px;
+    padding: 10px;
+    color: var(--ink);
+  }
+  figcaption a:hover {
+    text-decoration: underline;
+    text-underline-offset: 4px;
   }
   .app-features {
     display: grid;
@@ -366,6 +305,7 @@ const qrCode = await QRCode.toDataURL(platform.ctaHref, {
     letter-spacing: -0.5px;
   }
   .app-features p,
+  .app-install ol,
   .app-install p:not(.page-eyebrow) {
     font-size: 15px;
     color: var(--muted);
@@ -383,18 +323,23 @@ const qrCode = await QRCode.toDataURL(platform.ctaHref, {
     letter-spacing: -1px;
     margin-top: 20px;
   }
+  .app-install ol {
+    list-style: decimal;
+    padding-left: 1.25em;
+  }
+  .app-install li::marker {
+    color: var(--orange);
+    font-weight: 600;
+  }
+  .app-install li + li,
+  .app-install ol + p,
   .app-install p + p {
     margin-top: 18px;
   }
   .app-install a {
-    color: #ba3919;
+    color: var(--link);
     text-decoration: underline;
     text-underline-offset: 3px;
-  }
-  .other-platform {
-    display: inline-block;
-    margin-top: 25px;
-    font-size: 12px;
   }
   @media (max-width: 760px) {
     .app-page {
@@ -412,9 +357,6 @@ const qrCode = await QRCode.toDataURL(platform.ctaHref, {
       max-width: 340px;
       width: 100%;
       margin: auto;
-    }
-    figure img {
-      max-height: 420px;
     }
     .app-features {
       grid-template-columns: minmax(0, 1fr);

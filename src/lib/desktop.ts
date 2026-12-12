@@ -1,314 +1,326 @@
 export const DESKTOP = {
   macos: {
-    title: 'Funput cho macOS: Bộ gõ tiếng Việt Telex & VNI trên Mac',
+    title: 'Funput cho Mac | Bộ gõ tiếng Việt trên macOS',
     description:
-      'Tải Funput cho Mac miễn phí. Bộ gõ tiếng Việt Telex, VNI cho macOS 26 trở lên, hỗ trợ Apple Silicon và Intel. Cài bằng .pkg hoặc .app.zip, mã nguồn mở.',
-    headline: 'Gõ tiếng Việt.',
-    accent: 'Rất Mac.',
-    lead: 'Một bộ gõ thân thuộc, trong một trải nghiệm rất Mac. Telex và VNI hòa vào nhịp làm việc hằng ngày của bạn.',
+      'Tải Funput miễn phí cho máy Mac dùng chip Apple Silicon hoặc Intel. Xem cách chọn bản cài, thêm nguồn nhập và gõ tiếng Việt trên macOS 26 trở lên.',
+    headline: 'Gõ tiếng Việt',
+    accent: 'trên Mac',
+    lead: 'Funput hoạt động như một nguồn nhập của macOS. Sau khi cài, bạn có thể chọn Funput ngay trên thanh menu để gõ tiếng Việt bằng Telex, Telex+ hoặc VNI.',
     os: 'macOS 26 (Tahoe) trở lên',
-    requirements:
-      'Apple Silicon hoặc Intel. Bản .pkg cần quyền admin; bản .app.zip có thể cài cho tài khoản hiện tại.',
+    requirements: 'Máy Mac dùng chip Apple Silicon và Intel đều dùng chung một bản cài.',
     features: [
       [
-        'Tích hợp vào macOS',
-        'Chọn Funput trong nguồn nhập của hệ thống và chuyển bộ gõ bằng phím tắt quen thuộc.',
+        'Chuyển bộ gõ',
+        'Bạn có thể dùng phím tắt chuyển nguồn nhập của macOS để đổi giữa Funput và bàn phím tiếng Anh. Phím tắt thường dùng là Control + phím cách.',
       ],
       [
-        'Telex, Telex+ & VNI',
-        'Chọn kiểu gõ bạn thích, gõ tiếng Việt và chuyển mã giữa Unicode, TCVN3 hoặc VNI-Windows.',
+        'Gõ tắt khi viết email',
+        'Lưu “Trân trọng,” vào bảng gõ tắt với từ khóa “tt”. Khi viết thư, gõ “tt” rồi nhấn phím cách để chèn lời kết.',
       ],
       [
-        'Hai cách cài trên Mac',
-        'Dùng gói .pkg cho máy có quyền admin hoặc .app.zip để cài riêng cho tài khoản của bạn.',
+        'Chuyển mã văn bản',
+        'Nếu tài liệu cũ dùng bảng mã TCVN3 hoặc VNI-Windows, bạn có thể chuyển nội dung sang Unicode để đọc và chỉnh sửa.',
       ],
     ],
     steps: [
       [
-        'Tải bản dành cho Mac',
-        'Mở GitHub Releases, chọn tệp .pkg hoặc .app.zip của bản phát hành bạn muốn cài.',
+        'Tải và cài Funput từ GitHub',
+        'Nếu có quyền quản trị, mở tệp .pkg để cài cho mọi tài khoản. Nếu chỉ cài cho mình, giải nén tệp .app.zip rồi kéo Funput.app vào thư mục ~/Library/Input Methods trong Finder.',
       ],
       [
-        'Cài và thêm nguồn nhập',
-        'Làm theo tài liệu cài đặt, sau đó mở System Settings → Keyboard → Input Sources → Vietnamese và thêm Funput.',
+        'Thêm nguồn nhập tiếng Việt',
+        'Mở Cài đặt hệ thống → Bàn phím. Trong phần Nhập văn bản, chọn Sửa bên cạnh Nguồn nhập. Nhấn dấu +, chọn Tiếng Việt → Funput rồi nhấn Thêm.',
       ],
       [
-        'Chuyển sang Funput',
-        'Chọn Funput trong menu nguồn nhập và chọn Telex hoặc VNI. Nếu chưa thấy Funput, đăng xuất rồi đăng nhập lại.',
+        'Chọn kiểu gõ và thử trong Ghi chú',
+        'Chọn Funput trên thanh menu. Trong cài đặt Funput, mở mục Cách gõ và chọn Telex, Telex nâng cao hoặc VNI. Nếu dùng Telex, thử gõ “chaof” để viết “chào”.',
       ],
     ],
     questions: [
       [
-        'Funput có chạy trên Mac Intel không?',
-        'Có. Bản macOS là universal binary cho cả Apple Silicon và Intel; yêu cầu macOS 26 (Tahoe) trở lên.',
+        'Tôi nên tải tệp .pkg hay .app.zip?',
+        'Chọn .pkg nếu bạn có quyền quản trị và muốn cài cho mọi người dùng trên máy. Bản .app.zip chỉ cài cho tài khoản hiện tại và không cần quyền quản trị.',
       ],
       [
-        'Cài Funput trên Mac có cần quyền admin không?',
-        'Gói .pkg cần quyền admin. Nếu dùng tài khoản Standard, chọn .app.zip và làm theo hướng dẫn cài cho tài khoản hiện tại.',
+        'Tại sao tôi chưa thấy Funput trong Nguồn nhập?',
+        'Đăng xuất khỏi macOS rồi đăng nhập lại. Nếu vẫn chưa thấy, kiểm tra xem Funput.app có nằm trong /Library/Input Methods/ hoặc ~/Library/Input Methods/ không.',
+      ],
+      [
+        'Tôi dùng Mac Intel thì tải bản nào?',
+        'Bạn dùng cùng bản cài với máy Mac chạy chip Apple Silicon. Máy cần chạy macOS 26 trở lên.',
       ],
     ],
   },
   windows: {
-    title: 'Funput cho Windows 10 & 11: Tải trên Microsoft Store',
+    title: 'Funput cho Windows 10 và 11 | Bộ gõ tiếng Việt miễn phí',
     description:
-      'Tải Funput miễn phí trên Microsoft Store cho Windows 10 và Windows 11. Bộ gõ tiếng Việt Telex, Telex+ và VNI, mã nguồn mở. Cài đặt và cập nhật qua Store.',
-    headline: 'Mở lên.',
-    accent: 'Gõ tiếng Việt.',
-    lead: 'Từ dòng tin nhắn đến trang tài liệu. Telex và VNI quen tay, trong một ứng dụng gọn nhẹ. Nay đã có trên Microsoft Store, để bắt đầu càng dễ dàng.',
+      'Cài Funput từ Microsoft Store hoặc tải bản chạy trực tiếp từ GitHub. Gõ tiếng Việt bằng Telex, Telex+ hoặc VNI trên Windows 10 và 11.',
+    headline: 'Gõ tiếng Việt',
+    accent: 'trên Windows',
+    lead: 'Bạn có thể cài đặt và cập nhật Funput qua Microsoft Store. Nếu muốn chạy trực tiếp, hãy tải bản portable (.exe) từ GitHub.',
     os: 'Windows 10 phiên bản 1809 trở lên | Windows 11',
     requirements:
-      'Bản x86-64, cài từ Microsoft Store. Windows on ARM chạy qua mô phỏng; chưa có bản ARM riêng. Bản portable vẫn có trên GitHub.',
+      'Bản tải về dành cho máy x86-64. Trên máy dùng chip ARM, Windows chạy bản x86-64 qua chế độ giả lập.',
     features: [
       [
-        'Cài dễ. Cập nhật gọn.',
-        'Tải Funput từ Microsoft Store và nhận bản cập nhật qua Store. Không cần tự tìm tệp cài đặt.',
+        'Chuyển giữa tiếng Việt và tiếng Anh',
+        'Nhấp vào biểu tượng Funput cạnh đồng hồ để đổi ngôn ngữ. Biểu tượng có màu khi bạn đang gõ tiếng Việt.',
       ],
       [
-        'Kiểu gõ quen tay',
-        'Hỗ trợ Telex, Telex+ và VNI; chuyển mã văn bản giữa Unicode, TCVN3 và VNI-Windows.',
+        'Đọc văn bản dùng bảng mã cũ',
+        'Nhấp chuột phải vào biểu tượng Funput rồi chọn Chuyển mã để đổi văn bản từ TCVN3 hoặc VNI-Windows sang Unicode.',
       ],
       [
-        'Theo nhịp làm việc',
-        'Giao diện riêng cho Windows, với tùy chọn khởi động cùng máy để bộ gõ luôn sẵn sàng.',
+        'Mở cùng Windows',
+        'Trong Cài đặt → Tổng quan, bật Khởi động cùng Windows để không phải mở lại Funput mỗi lần đăng nhập.',
       ],
     ],
     steps: [
       [
         'Cài từ Microsoft Store',
-        'Mở trang Funput trên Microsoft Store, chọn Nhận hoặc Cài đặt và chờ hoàn tất.',
+        'Trên trang Funput trong Microsoft Store, chọn Nhận hoặc Cài đặt. Khi cài xong, chọn Mở.',
       ],
       [
-        'Mở ứng dụng',
-        'Mở Funput từ menu Start. Biểu tượng ở khay hệ thống giúp bạn mở cài đặt và điều khiển bộ gõ.',
+        'Bật chế độ tiếng Việt',
+        'Nhấp vào biểu tượng Funput cạnh đồng hồ trên thanh tác vụ. Bật tiếng Việt rồi chọn Telex, Telex nâng cao hoặc VNI.',
       ],
       [
-        'Chọn kiểu gõ',
-        'Chọn Telex hoặc VNI rồi thử gõ tiếng Việt. Bạn có thể bật khởi động cùng Windows trong cài đặt.',
+        'Gõ thử trong Notepad',
+        'Mở Notepad và thử viết “chào”. Với Telex hoặc Telex+, gõ “chaof”. Với VNI, gõ “chao2”.',
       ],
     ],
     questions: [
       [
-        'Funput hỗ trợ Windows nào?',
-        'Funput hỗ trợ Windows 10 từ phiên bản 1809 (build 17763) và Windows 11. Bản phát hành dành cho x86-64.',
+        'Biểu tượng Funput nằm ở đâu sau khi cài đặt?',
+        'Mở Funput từ menu Start. Nếu biểu tượng chưa hiện cạnh đồng hồ, nhấp vào mũi tên trên thanh tác vụ để xem các biểu tượng ẩn.',
       ],
       [
-        'Funput đã có trên Microsoft Store chưa?',
-        'Có. Funput đã có trên Microsoft Store. Bạn có thể cài miễn phí qua nút tải trên trang này, rồi mở ứng dụng từ menu Start.',
+        'Vì sao chữ bị lặp hoặc sai dấu?',
+        'Kiểm tra xem có hai bộ gõ tiếng Việt đang chạy cùng lúc không. Nếu có, hãy thoát một bộ gõ rồi thử lại trong Notepad.',
       ],
       [
-        'Cập nhật bản Microsoft Store thế nào?',
-        'Microsoft Store quản lý bản cập nhật của bản cài từ Store. Mở Store để kiểm tra và tải bản cập nhật Funput; không cần thay tệp .exe thủ công.',
+        'Cập nhật Funput bằng cách nào?',
+        'Nếu cài qua Microsoft Store, hãy kiểm tra bản cập nhật trong Store. Với bản chạy trực tiếp, nhấp chuột phải vào biểu tượng Funput rồi chọn Kiểm tra cập nhật.',
       ],
       [
-        'Tôi vẫn dùng bản portable được không?',
-        'Có. Bản .exe portable vẫn được cung cấp trên GitHub Releases. Xem hướng dẫn cài Windows để chọn cách phù hợp; nên thoát bản đang chạy trước khi mở bản khác.',
+        'Tôi có thể chuyển từ bản portable sang bản Microsoft Store không?',
+        'Có. Hãy thoát bản portable trước khi mở bản vừa cài từ Microsoft Store để tránh cả hai cùng xử lý phím.',
       ],
     ],
   },
   linux: {
-    title: 'Funput cho Linux: Bộ gõ tiếng Việt Fcitx5 & IBus',
+    title: 'Funput cho Linux | Bộ gõ tiếng Việt cho Fcitx5 và IBus',
     description:
-      'Cài Funput cho Linux: bộ gõ tiếng Việt Telex, VNI với Fcitx5 hoặc IBus. Hỗ trợ Ubuntu, Debian, Fedora, openSUSE và Arch trên x86-64. Miễn phí, mã nguồn mở.',
-    headline: 'Linux của bạn.',
-    accent: 'Tiếng Việt của bạn.',
-    lead: 'Dù bạn chọn Fcitx5 hay IBus, cách gõ vẫn quen thuộc. Funput đưa Telex và VNI vào môi trường Linux bạn yêu thích.',
+      'Cài Funput trên Ubuntu, Debian, Fedora, openSUSE hoặc Arch Linux. Chọn bản Fcitx5 hoặc IBus và thiết lập bộ gõ tiếng Việt cho Wayland hoặc X11.',
+    headline: 'Gõ tiếng Việt',
+    accent: 'trên Linux',
+    lead: 'Funput gõ tiếng Việt thông qua Fcitx5 hoặc IBus. Nếu máy đang dùng IBus, hãy chọn bản dành cho IBus. Nếu chưa biết chọn bản nào, bạn có thể bắt đầu với Fcitx5.',
     os: 'Linux x86-64 | Fcitx5 hoặc IBus',
     requirements:
-      'Debian/Ubuntu (.deb), Fedora/openSUSE (.rpm) và Arch (pacman). Chọn framework phù hợp với phiên desktop của bạn.',
+      'Chọn gói .deb cho Ubuntu hoặc Debian, gói .rpm cho Fedora hoặc openSUSE. Trên Arch Linux, cài bằng pacman.',
     features: [
       [
-        'Fcitx5 hoặc IBus',
-        'Fcitx5 là lựa chọn mặc định của trình cài. Bạn cũng có thể chọn IBus cho môi trường đã cấu hình sẵn.',
+        'Chọn kiểu gõ',
+        'Trong cài đặt Funput, chọn Telex, Telex nâng cao hoặc VNI. Với Telex nâng cao, bạn có thể nhấn phím [ để gõ “ơ” và phím ] để gõ “ư”.',
       ],
       [
-        'Nhiều bản phân phối',
-        'Có hướng dẫn và gói cài cho Ubuntu, Debian, Fedora, openSUSE và Arch trên x86-64.',
+        'Gõ xen tiếng Anh',
+        'Nếu Telex đổi “text” thành “tẽt”, hãy bật tính năng tự khôi phục tiếng Anh để lấy lại từ gốc khi gõ xong.',
       ],
       [
-        'Cùng một cách gõ',
-        'Telex, Telex+ và VNI; hỗ trợ chuyển mã Unicode, TCVN3 và VNI-Windows trong giao diện cài đặt.',
+        'Chuyển mã văn bản',
+        'Mở công cụ Chuyển mã trong cài đặt Funput để chuyển văn bản giữa Unicode, TCVN3 và VNI-Windows.',
       ],
     ],
     steps: [
       [
-        'Chọn cách cài',
-        'Mở tài liệu Linux để chọn gói theo bản phân phối và framework Fcitx5 hoặc IBus.',
+        'Cài gói Funput',
+        'Trong hướng dẫn cài đặt, chọn Fcitx5 hoặc IBus rồi làm theo các bước dành cho bản phân phối Linux của bạn.',
       ],
       [
-        'Cấu hình phiên desktop',
-        'Làm theo hướng dẫn cho desktop và Wayland hoặc X11 đang dùng. Với Fcitx5 ngoài KDE, cần cấu hình môi trường cho phiên đăng nhập.',
+        'Thiết lập cho Wayland hoặc X11',
+        'Chọn hướng dẫn theo môi trường bạn đang dùng. Ví dụ, trên KDE Plasma với Wayland, chọn Fcitx 5 trong mục Virtual Keyboard nếu bạn cài bản Fcitx5.',
       ],
       [
-        'Thêm Funput',
-        'Thêm Funput trong Fcitx5 Configuration hoặc Input Sources của IBus. Đăng xuất rồi đăng nhập lại theo hướng dẫn và chọn kiểu gõ.',
+        'Thêm Funput vào danh sách bộ gõ',
+        'Với Fcitx5, mở Fcitx 5 Configuration và thêm Funput. Với IBus trên GNOME, thêm Funput trong Input Sources. Đăng xuất rồi đăng nhập lại để áp dụng thay đổi.',
       ],
     ],
     questions: [
       [
-        'Funput dùng được trên Ubuntu và Fedora không?',
-        'Có. Tài liệu hướng dẫn các gói Debian/Ubuntu (.deb), Fedora/openSUSE (.rpm) và Arch (pacman), với bản phát hành x86-64.',
+        'Tôi dùng Ubuntu với GNOME thì chọn bản nào?',
+        'Ubuntu với GNOME thường dùng IBus. Chọn bản IBus để tiếp tục chuyển bộ gõ trong mục Nguồn nhập của GNOME. Nếu đã chuyển sang Fcitx5, hãy cài bản tương ứng.',
       ],
       [
-        'Nên chọn Fcitx5 hay IBus?',
-        'Fcitx5 là lựa chọn được khuyến nghị trong tài liệu Funput. IBus phù hợp nếu bạn muốn giữ framework đã được cấu hình trong GNOME/Ubuntu. Xem hướng dẫn theo desktop trước khi cài.',
+        'Vì sao Funput không hiện trong Fcitx5?',
+        'Kiểm tra xem bạn có cài đúng bản dành cho Fcitx5 không. Trong Fcitx 5 Configuration, nhấn dấu +, bỏ chọn Only Show Current Language rồi tìm Funput trong nhóm Vietnamese.',
+      ],
+      [
+        'Đã chọn Funput nhưng vẫn không gõ được dấu thì làm gì?',
+        'Thử gõ trong một trình soạn thảo khác. Nếu ứng dụng nào cũng gặp lỗi, kiểm tra lại phần thiết lập Wayland hoặc X11 trong hướng dẫn cài đặt. Lưu công việc trước khi đăng xuất và đăng nhập lại.',
       ],
     ],
   },
 } as const;
-
 export const DESKTOP_EN = {
   macos: {
     title: 'Funput for Mac | Free Vietnamese Input Method for macOS',
     description:
-      'Type Vietnamese with Telex, Telex+, or VNI on your Mac. Funput is free and open source for Apple silicon and Intel Macs running macOS 26 or later.',
+      'Download Funput for Intel and Apple silicon Macs running macOS 26 or later. Choose an installer, add an input source, and type Vietnamese with Telex, Telex+, or VNI.',
     headline: 'Type Vietnamese',
-    accent: 'on your Mac.',
-    lead: 'Add Funput to your Mac’s input sources and write in Vietnamese with familiar Telex or VNI keystrokes. Switch input methods with the macOS shortcut you already use.',
+    accent: 'on your Mac',
+    lead: 'Add Funput as a macOS input source. You can then switch between Funput and your English keyboard using the Mac input menu or a keyboard shortcut.',
     os: 'macOS 26 (Tahoe) or later',
-    requirements:
-      'Runs on Apple silicon and Intel Macs. The .pkg installer requires administrator access. The .app.zip version can be installed for your user account.',
+    requirements: 'The same download works on both Intel and Apple silicon Macs.',
     features: [
       [
-        'Use it like any Mac input source',
-        'Select Funput from the input menu or switch to it with your usual keyboard shortcut.',
+        'Switch input sources',
+        'Select Funput from the menu bar. If you use the default macOS shortcuts, try Control + Space to switch input sources.',
       ],
       [
-        'Type and convert Vietnamese text',
-        'Choose Telex, Telex+, or VNI and convert text between Unicode, TCVN3, and VNI-Windows.',
+        'Save email sign-offs',
+        'Save your sign-off in Funput’s shortcuts. For example, you can type “tt” and press Space to insert “Trân trọng,” at the end of an email.',
       ],
       [
-        'Choose how to install',
-        'Use the .pkg installer for a system-wide installation or the .app.zip download for your own account.',
+        'Convert older documents',
+        'If a document uses TCVN3 or VNI-Windows, convert its text to Unicode before editing it.',
       ],
     ],
     steps: [
       [
-        'Download Funput for Mac',
-        'Open GitHub Releases and choose the .pkg installer or .app.zip archive for the release you want.',
+        'Choose a download on GitHub Releases',
+        'Run the .pkg installer to install Funput for all users with administrator approval. For your account only, unzip the .app.zip file and move Funput.app to the ~/Library/Input Methods folder in Finder.',
       ],
       [
-        'Add Funput as an input source',
-        'Follow the installation guide, then open System Settings → Keyboard. Under Text Input, edit your input sources and add Funput under Vietnamese.',
+        'Add a Vietnamese input source',
+        'Open System Settings → Keyboard. Under Text Input, click Edit next to Input Sources. Click +, select Vietnamese → Funput, then click Add.',
       ],
       [
-        'Select Funput and start typing',
-        'Switch to Funput from the input menu and choose Telex or VNI. If Funput is missing from the list, sign out of macOS and back in.',
+        'Try it in Notes',
+        'Select Funput from the input menu. In Funput settings, choose Telex, Advanced Telex, or VNI. With Telex, type “chaof” in Notes to get “chào”.',
       ],
     ],
     questions: [
       [
-        'Will Funput run on my Intel Mac?',
-        'Yes. The universal macOS build runs on both Intel and Apple silicon Macs with macOS 26 or later.',
+        'Should I download .pkg or .app.zip?',
+        'Use .pkg if you have administrator access and want to install Funput for everyone on the Mac. Use .app.zip to install it for your own account without administrator access.',
       ],
       [
-        'Do I need administrator access?',
-        'You need it for the .pkg installer. With a standard user account, download .app.zip and follow the per-user installation steps.',
+        'Why is Funput missing from Input Sources?',
+        'Sign out of macOS and sign back in. If Funput still doesn’t appear, check that Funput.app is in /Library/Input Methods/ or ~/Library/Input Methods/.',
+      ],
+      [
+        'Which version should I download for an Intel Mac?',
+        'The same installer works for Intel and Apple silicon Macs running macOS 26 or later.',
       ],
     ],
   },
   windows: {
-    title: 'Funput for Windows 10 and 11 | Microsoft Store Download',
+    title: 'Funput for Windows 10 and 11 | Free Vietnamese Keyboard',
     description:
-      'Download Funput for free from the Microsoft Store. Type Vietnamese with Telex, Telex+, or VNI on Windows 10 and 11, or get the portable build from GitHub.',
-    headline: 'Vietnamese typing',
-    accent: 'for Windows.',
-    lead: 'Write messages and documents in Vietnamese with Telex or VNI. Install Funput from the Microsoft Store, or download the portable build from GitHub.',
+      'Install Funput from the Microsoft Store or get the portable version from GitHub. Type Vietnamese with Telex, Telex+, or VNI on Windows 10 and 11.',
+    headline: 'Type Vietnamese',
+    accent: 'on Windows',
+    lead: 'Install and update Funput through the Microsoft Store, or run the portable .exe from GitHub without installing it.',
     os: 'Windows 10 (version 1809 or later) or Windows 11',
-    requirements:
-      'The Windows release is built for x86-64. Windows on Arm runs it through emulation. You can install from the Microsoft Store or use the portable build.',
+    requirements: 'Funput is built for x86-64. Windows on Arm runs this version through emulation.',
     features: [
       [
-        'Install and update through the Store',
-        'The Microsoft Store handles installation and updates for the Store version.',
+        'Switch languages',
+        'Click the Funput icon next to the clock to switch between English and Vietnamese. The icon appears in color when Vietnamese is active.',
       ],
       [
-        'Keep your preferred input method',
-        'Use Telex, Telex+, or VNI. Convert existing Vietnamese text between Unicode, TCVN3, and VNI-Windows.',
+        'Convert older text',
+        'Right-click the Funput icon and choose the text converter to convert TCVN3 or VNI-Windows text to Unicode.',
       ],
       [
-        'Keep Funput ready when you sign in',
-        'Enable startup in Funput’s Windows settings and manage the input method from the system tray.',
+        'Start with Windows',
+        'In Funput settings, open General and enable startup to launch Funput each time you sign in.',
       ],
     ],
     steps: [
       [
-        'Get Funput from the Microsoft Store',
-        'Open the Funput listing, select Get or Install, and wait for Windows to finish installing it.',
+        'Install from the Microsoft Store',
+        'On the Funput page, select Get or Install. When the installation finishes, select Open.',
       ],
       [
-        'Open Funput from Start',
-        'Once Funput is running, use the system tray icon to open settings or control the input method.',
+        'Enable Vietnamese',
+        'Click the Funput icon next to the clock on the taskbar. Turn on Vietnamese and select Telex, Advanced Telex, or VNI.',
       ],
       [
-        'Choose how you type',
-        'Select Telex or VNI and try typing in Vietnamese. You can also have Funput start when you sign in to Windows.',
+        'Try typing in Notepad',
+        'To write “chào”, type “chaof” with Telex or Telex+, or “chao2” with VNI.',
       ],
     ],
     questions: [
       [
-        'Which Windows versions are supported?',
-        'Funput runs on Windows 10 version 1809 (build 17763) or later and on Windows 11. The release is built for x86-64.',
+        'Where is the Funput icon?',
+        'Open Funput from the Start menu. If the icon isn’t next to the clock, click the arrow on the taskbar to show hidden icons.',
       ],
       [
-        'Where do I install the Microsoft Store version?',
-        'Use the Microsoft Store button on this page to install Funput for free, then open it from the Start menu.',
+        'Why am I seeing repeated letters or misplaced accents?',
+        'Check whether two Vietnamese input methods are running at the same time. If so, quit one and try typing in Notepad again.',
       ],
       [
-        'How do I update the Store version?',
-        'Open the Microsoft Store to check for updates. The Store handles the update for you.',
+        'How do I update Funput?',
+        'If you installed Funput from the Microsoft Store, check for updates there. For the portable version, right-click the Funput icon and select Check for updates.',
       ],
       [
-        'Can I still use the portable build?',
-        'Yes. GitHub Releases has the portable .exe. Exit any running copy of Funput before opening a different build.',
+        'Can I switch from the portable version to the Store version?',
+        'Yes. Quit the portable version before starting the Store version so that only one copy processes your keystrokes.',
       ],
     ],
   },
   linux: {
     title: 'Funput for Linux | Vietnamese Input with Fcitx5 or IBus',
     description:
-      'Type Vietnamese with Telex, Telex+, or VNI on Linux. Find the free, open-source Funput package for your distribution and set it up with Fcitx5 or IBus.',
-    headline: 'Vietnamese input',
-    accent: 'for Linux.',
-    lead: 'Use Telex or VNI on your Linux desktop. Funput comes in Fcitx5 and IBus builds so you can choose the one that fits your setup.',
+      'Install Funput on Ubuntu, Debian, Fedora, openSUSE, or Arch Linux. Choose the Fcitx5 or IBus package and set up Vietnamese input for Wayland or X11.',
+    headline: 'Type Vietnamese',
+    accent: 'on Linux',
+    lead: 'If you already use IBus, install Funput for IBus to keep your current setup. If you’re setting up a Linux input method for the first time, start with Fcitx5.',
     os: 'Linux with Fcitx5 or IBus',
     requirements:
-      'The installation guide covers Debian and Ubuntu (.deb), Fedora and openSUSE (.rpm), and Arch (pacman). Check the guide for packages for your architecture.',
+      'Packages are available for x86-64. Use .deb for Ubuntu or Debian, .rpm for Fedora or openSUSE, and pacman on Arch Linux.',
     features: [
       [
-        'Choose your input framework',
-        'Start with Fcitx5 or choose IBus if your desktop already uses it and you want to keep that setup.',
+        'Choose an input method',
+        'Select Telex, Advanced Telex, or VNI in Funput settings. With Advanced Telex, press [ for “ơ” or ] for “ư”.',
       ],
       [
-        'Install for your distribution',
-        'Find packages and setup instructions for Ubuntu, Debian, Fedora, openSUSE, and Arch.',
+        'Mix English and Vietnamese',
+        'If Telex turns “text” into “tẽt”, enable English auto-restore to recover the original word when you finish typing it.',
       ],
       [
-        'Type and convert Vietnamese text',
-        'Use Telex, Telex+, or VNI and convert between Unicode, TCVN3, and VNI-Windows in Funput settings.',
+        'Convert text encodings',
+        'Use the converter in Funput settings to switch between Unicode, TCVN3, and VNI-Windows.',
       ],
     ],
     steps: [
       [
-        'Choose a package',
-        'Use the Linux installation guide to select the Fcitx5 or IBus package for your distribution and architecture.',
+        'Install the package',
+        'In the installation guide, choose Fcitx5 or IBus and follow the instructions for your Linux distribution.',
       ],
       [
-        'Configure your desktop session',
-        'Follow the instructions for your desktop and for Wayland or X11. Some Fcitx5 setups require configuring the login session and signing out and back in.',
+        'Set up Wayland or X11',
+        'Follow the steps for your desktop environment. For example, if you use Fcitx5 on KDE Plasma with Wayland, select Fcitx 5 under Virtual Keyboard.',
       ],
       [
-        'Enable Funput',
-        'Add Funput in Fcitx5 Configuration or in your IBus input sources, then select your preferred input method.',
+        'Add Funput',
+        'For Fcitx5, add Funput in Fcitx 5 Configuration. For IBus on GNOME, add it under Input Sources. Sign out and back in to apply your changes.',
       ],
     ],
     questions: [
       [
-        'Can I use Funput on Ubuntu or Fedora?',
-        'Yes. The Linux guide covers both. Choose the package for your distribution, input framework, and architecture.',
+        'Which version should I use on Ubuntu with GNOME?',
+        'If you use IBus, choose Funput for IBus to keep switching input sources through GNOME. If you already use Fcitx5, choose the Fcitx5 package.',
       ],
       [
-        'Should I use Fcitx5 or IBus?',
-        'Fcitx5 is the recommended starting point. Choose IBus if your desktop already uses it, as Ubuntu with GNOME commonly does.',
+        'Why can’t I find Funput in Fcitx5?',
+        'Check that you installed the Fcitx5 package. In Fcitx 5 Configuration, click +, clear Only Show Current Language, and look for Funput under Vietnamese.',
+      ],
+      [
+        'Why am I still getting unaccented text?',
+        'Try a different text editor. If the problem affects all apps, review the Wayland or X11 setup instructions for your desktop. Save your work before signing out and back in.',
       ],
     ],
   },

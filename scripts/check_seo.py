@@ -9,8 +9,8 @@ ROOT = Path(__file__).resolve().parents[1]
 DIST = ROOT / "dist"
 SITE = "https://funput.app"
 PLATFORMS = ("macos", "windows", "linux", "ios", "android")
-LANDING_ROUTES = ("/", *(f"/{platform}/" for platform in PLATFORMS))
-ENGLISH_ROUTES = {f"/en{route}" for route in LANDING_ROUTES}
+LOCALIZED_ROUTES = ("/", "/privacy/", *(f"/{platform}/" for platform in PLATFORMS))
+ENGLISH_ROUTES = {f"/en{route}" for route in LOCALIZED_ROUTES}
 
 
 class Page(HTMLParser):
@@ -97,7 +97,7 @@ for route, page in pages.items():
     assert page.titles[0] not in titles, f"Duplicate title across pages: {route}"
     titles.add(page.titles[0])
     assert page.meta.get("description"), f"Missing description: {route}"
-    if route not in LANDING_ROUTES and route not in ENGLISH_ROUTES:
+    if route not in LOCALIZED_ROUTES and route not in ENGLISH_ROUTES:
         assert not page.alternates, f"Unexpected language alternates: {route}"
     if route == "/404.html":
         assert "noindex" in page.meta["robots"]
@@ -119,8 +119,10 @@ for route, page in pages.items():
     assert webpage["@id"] == f"{expected}#webpage" and webpage["url"] == expected, route
     assert webpage["inLanguage"] == language, route
     assert webpage["description"] == page.meta["description"], route
-    if route in LANDING_ROUTES or route in ENGLISH_ROUTES:
+    if route in LOCALIZED_ROUTES or route in ENGLISH_ROUTES:
         assert webpage["name"] == page.titles[0], route
+    privacy = "/en/privacy/" if language == "en" else "/privacy/"
+    assert privacy in page.links, f"Missing localized privacy link: {route}"
     for href in page.links:
         url = urlsplit(href)
         if url.scheme in ("mailto", "tel") or (url.netloc and url.netloc != "funput.app"):
@@ -128,13 +130,16 @@ for route, page in pages.items():
         target = url.path or route
         # Public navigation uses root-relative paths.
         assert target.startswith("/"), f"Unexpected relative link: {route} {href}"
+        if target in {f"/brand/screenshots/{name}.png" for name in PLATFORMS}:
+            assert (DIST / target.lstrip("/")).is_file(), f"Missing screenshot: {route} -> {href}"
+            continue
         target = target if target in pages else target.rstrip("/") + "/"
         assert target in pages, f"Broken internal link: {route} -> {href}"
         if url.fragment:
             assert unquote(url.fragment) in pages[target].ids, f"Broken anchor: {route} -> {href}"
 
 # The language switch and search alternates must point to the matching page in each language.
-for vi_route in LANDING_ROUTES:
+for vi_route in LOCALIZED_ROUTES:
     en_route = f"/en{vi_route}"
     vi_page, en_page = pages[vi_route], pages[en_route]
     alternates = {"vi": SITE + vi_route, "en": SITE + en_route, "x-default": SITE + vi_route}

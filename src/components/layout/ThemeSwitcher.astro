@@ -1,0 +1,153 @@
+---
+import type { Locale } from '../../lib/locales';
+
+interface Props {
+  locale: Locale;
+  inMenu?: boolean;
+}
+const { locale, inMenu = false } = Astro.props;
+const label = locale === 'vi' ? 'Chế độ tối' : 'Dark mode';
+---
+
+<button
+  type="button"
+  class:list={['theme-switch', { 'in-menu': inMenu }]}
+  hidden
+  aria-label={label}
+  aria-pressed="false"
+>
+  <svg
+    width="20"
+    height="20"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="1.8"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+    aria-hidden="true"
+  >
+    <path class="moon" d="M20.8 14A9 9 0 0 1 10 3.2 9 9 0 1 0 20.8 14Z" />
+    <g class="sun">
+      <circle cx="12" cy="12" r="4" />
+      <path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41m0-14.14-1.41 1.41M6.34 17.66l-1.41 1.41" />
+    </g>
+  </svg>
+  {inMenu && (
+    <>
+      <span>{label}</span>
+      <span class="indicator" aria-hidden="true"></span>
+    </>
+  )}
+</button>
+
+<script>
+  const root = document.documentElement;
+  const buttons = document.querySelectorAll<HTMLButtonElement>('.theme-switch');
+  const key = 'funput-theme';
+
+  function applyTheme(value: string | null | undefined) {
+    const dark = value === 'dark';
+    root.dataset.theme = dark ? 'dark' : 'light';
+    buttons.forEach((button) => button.setAttribute('aria-pressed', String(dark)));
+  }
+
+  applyTheme(root.dataset.theme);
+  buttons.forEach((button) => {
+    button.hidden = false;
+    button.addEventListener('click', () => {
+      const next = root.dataset.theme === 'dark' ? 'light' : 'dark';
+      applyTheme(next);
+      try {
+        localStorage.setItem(key, next);
+      } catch {
+        // A blocked store still allows a temporary choice on this page.
+      }
+    });
+  });
+
+  function restoreTheme() {
+    try {
+      applyTheme(localStorage.getItem(key));
+    } catch {
+      applyTheme('light');
+    }
+  }
+  window.addEventListener('storage', (event) => {
+    if (event.key === key || event.key === null) restoreTheme();
+  });
+  window.addEventListener('pageshow', (event) => {
+    if (event.persisted) restoreTheme();
+  });
+</script>
+
+<style>
+  .theme-switch:not([hidden]) {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 44px;
+    min-height: 44px;
+    cursor: pointer;
+    border-radius: 8px;
+    color: var(--ink);
+  }
+  .theme-switch:hover {
+    background: color-mix(in srgb, var(--line) 48%, transparent);
+  }
+  .theme-switch.in-menu {
+    display: none;
+    gap: 10px;
+    padding: 0 10px;
+    font-size: 14px;
+    font-weight: 500;
+  }
+  .indicator {
+    margin-left: auto;
+    width: 32px;
+    padding: 3px;
+    border-radius: 20px;
+    background: var(--muted);
+  }
+  .indicator::after {
+    content: '';
+    display: block;
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: var(--paper);
+  }
+  [aria-pressed='true'] .indicator {
+    background: var(--orange);
+  }
+  [aria-pressed='true'] .indicator::after {
+    transform: translateX(12px);
+  }
+  svg,
+  .indicator::after {
+    transition: transform 250ms ease;
+  }
+  .moon,
+  .sun {
+    transition: opacity 250ms ease;
+  }
+  .sun,
+  [aria-pressed='true'] .moon {
+    opacity: 0;
+  }
+  [aria-pressed='true'] .sun {
+    opacity: 1;
+  }
+  [aria-pressed='true'] svg {
+    transform: rotate(45deg);
+    color: var(--orange);
+  }
+  @media (max-width: 760px) {
+    .theme-switch:not(.in-menu) {
+      display: none;
+    }
+    .theme-switch.in-menu:not([hidden]) {
+      display: flex;
+    }
+  }
+</style>

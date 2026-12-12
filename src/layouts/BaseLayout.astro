@@ -1,5 +1,6 @@
 ---
 import '../styles/global.css';
+import ChristmasSnow from '../components/ChristmasSnow.astro';
 import Header from '../components/layout/Header.astro';
 import Footer from '../components/layout/Footer.astro';
 import SeoHead from '../components/seo/SeoHead.astro';
@@ -28,9 +29,23 @@ const {
 ---
 
 <!doctype html>
-<html lang={locale} class="scroll-smooth">
+<html data-theme="light" lang={locale} class="scroll-smooth">
   <head>
     <meta charset="utf-8" />
+    <script is:inline>
+      // Use the system preference once, before the first paint.
+      try {
+        const key = 'funput-theme';
+        let theme = localStorage.getItem(key);
+        if (theme !== 'light' && theme !== 'dark') {
+          theme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+          localStorage.setItem(key, theme);
+        }
+        document.documentElement.dataset.theme = theme;
+      } catch {
+        // Keep the server-rendered light theme when storage is unavailable.
+      }
+    </script>
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="generator" content={Astro.generator} />
     <link rel="alternate" type="application/feed+json" title="Funput Blog" href="/blog/feed.json" />
@@ -71,11 +86,12 @@ const {
     </script>
     <script is:inline defer src={UMAMI_SCRIPT_URL} data-website-id={UMAMI_WEBSITE_ID}></script>
   </head>
-  <body>
+  <body id="top">
     <Header locale={locale} languageAlternates={languageAlternates} />
     <main id="main-content" tabindex="-1">
       <slot />
     </main>
     <Footer locale={locale} />
+    <ChristmasSnow />
   </body>
 </html>

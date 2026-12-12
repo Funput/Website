@@ -76,7 +76,7 @@ const isNext = variant === 'next';
   .suggestion-example {
     margin-block: 32px;
     padding: 28px;
-    border: 1px solid #cbd4bd;
+    border: 1px solid var(--example-border);
     border-radius: 16px;
     background: var(--sage);
     color: var(--ink);
@@ -87,13 +87,13 @@ const isNext = variant === 'next';
     justify-content: space-between;
     gap: 16px;
     padding-bottom: 22px;
-    border-bottom: 1px solid #cbd4bd;
+    border-bottom: 1px solid var(--example-border);
     font-size: 10px;
     font-weight: 600;
     letter-spacing: 1.5px;
   }
   .example-heading > :last-child {
-    color: #ba3919;
+    color: var(--link);
     font-size: 32px;
     line-height: 1;
   }
@@ -107,7 +107,7 @@ const isNext = variant === 'next';
   .example-label {
     display: block;
     margin-bottom: 12px;
-    color: #535d46;
+    color: var(--example-label);
     font-size: 9px;
     font-weight: 600;
     letter-spacing: 1.5px;
@@ -120,19 +120,19 @@ const isNext = variant === 'next';
   }
   kbd {
     padding: 5px 12px;
-    border: 1px solid #c5cbb9;
+    border: 1px solid var(--example-edge);
     border-bottom-width: 3px;
     border-radius: 7px;
-    background: #fffcf4;
+    background: var(--example-key);
     font-family: inherit;
     font-size: 15px;
   }
   .example-keys > span {
-    color: #535d46;
+    color: var(--example-label);
     font-size: 12px;
   }
   .example-arrow {
-    color: #ba3919;
+    color: var(--link);
     font-size: 28px;
   }
   .chip-row {
@@ -146,9 +146,9 @@ const isNext = variant === 'next';
     justify-content: center;
     min-height: 44px;
     padding: 8px 14px;
-    border: 1px solid #c5cbb9;
+    border: 1px solid var(--example-edge);
     border-radius: 999px;
-    background: #fffcf4;
+    background: var(--example-key);
     font-size: 16px;
     font-weight: 600;
     letter-spacing: -0.3px;
@@ -156,13 +156,13 @@ const isNext = variant === 'next';
   .chip.accept {
     border-color: var(--ink);
     background: var(--ink);
-    color: #fffcf4;
+    color: var(--on-chip, #fffcf4);
   }
   .suggestion-example figcaption {
     margin: 0;
     padding-top: 18px;
-    border-top: 1px solid #cbd4bd;
-    color: #535d46;
+    border-top: 1px solid var(--example-border);
+    color: var(--example-label);
     font-size: 12px;
     line-height: 1.8;
   }

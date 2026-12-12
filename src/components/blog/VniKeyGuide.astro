@@ -31,9 +31,9 @@
   .vni-guide {
     margin-block: 26px 36px;
     overflow: hidden;
-    border: 1px solid #dfc5b1;
+    border: 1px solid var(--demo-border, #dfc5b1);
     border-radius: 18px;
-    background: #f8eade;
+    background: var(--warm-panel, #f8eade);
   }
 
   .guide-example {
@@ -47,7 +47,7 @@
   .guide-label {
     display: block;
     margin-bottom: 8px;
-    color: #5c493e;
+    color: var(--demo-ink, #5c493e);
     font-size: 13px;
     font-weight: 700;
     line-height: 1.4;
@@ -63,10 +63,10 @@
     width: clamp(26px, 7vw, 53px);
     height: clamp(37px, 8vw, 59px);
     place-items: center;
-    border: 1px solid #d2b8a4;
+    border: 1px solid var(--demo-edge, #d2b8a4);
     border-bottom-width: 3px;
     border-radius: clamp(5px, 1.5vw, 10px);
-    background: #fffcf5;
+    background: var(--code-bg, #fffcf5);
     color: var(--ink);
     font-size: clamp(16px, 4.7vw, 25px);
     font-weight: 700;
@@ -74,15 +74,15 @@
   }
 
   .guide-keys .number-key {
-    border-color: #bd5d3f;
-    background: #ffccac;
-    color: #672915;
+    border-color: var(--field-border, #bd5d3f);
+    background: var(--warm-key, #ffccac);
+    color: var(--demo-accent, #672915);
   }
 
   .guide-arrow {
     align-self: end;
     padding-bottom: 8px;
-    color: #9e3c23;
+    color: var(--demo-accent, #9e3c23);
     font-size: clamp(23px, 5vw, 35px);
     line-height: 1;
   }
@@ -93,7 +93,7 @@
 
   .guide-word {
     display: block;
-    color: #672915;
+    color: var(--demo-accent, #672915);
     font-family: var(--font-display);
     font-size: clamp(34px, 8vw, 65px);
     font-weight: 800;
@@ -107,16 +107,16 @@
     gap: 7px 20px;
     margin: 0;
     padding: 10px clamp(14px, 4vw, 30px);
-    border-top: 1px solid #dfc5b1;
-    background: #fffbf4;
-    color: #5c493e;
+    border-top: 1px solid var(--demo-border, #dfc5b1);
+    background: var(--code-bg, #fffbf4);
+    color: var(--demo-ink, #5c493e);
     font-size: 13px;
     line-height: 1.5;
   }
 
   .guide-caption kbd {
     margin-right: 2px;
-    color: #8b321c;
+    color: var(--demo-accent, #8b321c);
     font-weight: 700;
   }
 
@@ -124,7 +124,7 @@
     display: table;
     width: 100%;
     table-layout: fixed;
-    background: #fffbf4;
+    background: var(--code-bg, #fffbf4);
     font-size: 14px;
     line-height: 1.55;
   }
@@ -136,7 +136,7 @@
   }
 
   :global(.article-prose .vni-key-table th) {
-    background: #f5e6d8;
+    background: var(--warm-panel, #f5e6d8);
     color: var(--ink);
   }
 

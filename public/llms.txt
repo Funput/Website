@@ -59,7 +59,8 @@ Funput runs on:
 ## Links
 
 - Website: https://funput.app
-- Privacy: https://funput.app/privacy/
+- Privacy (Vietnamese): https://funput.app/privacy/
+- Privacy (English): https://funput.app/en/privacy/
 - Documentation: https://docs.funput.app/
 - Microsoft Store (Windows): https://apps.microsoft.com/store/detail/9NR3WL5PD4ZS
 - Download (desktop / portable): https://github.com/Funput/Funput/releases

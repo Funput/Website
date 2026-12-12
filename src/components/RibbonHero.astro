@@ -1,0 +1,584 @@
+---
+import { readFileSync } from 'node:fs';
+import type { Locale } from '../lib/locales';
+import SantaHat from './SantaHat.astro';
+import { HOME_COPY } from '../lib/home-copy';
+
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const copy = HOME_COPY[locale].hero;
+// Keep the silhouette and palette in sync with the standalone Funput mark.
+const logo = readFileSync('public/funput.svg', 'utf8');
+const gradients = logo.slice(logo.indexOf('<defs>') + 6, logo.indexOf('</defs>'));
+const contours = new Map(
+  Array.from(logo.matchAll(/<path fill="url\(#funput-(\w+)\)"\s+d="([^"]+)"/g), (m) => [
+    m[1],
+    m[2],
+  ]),
+);
+const leaves = ['bottom', 'middle', 'top'];
+const ribbons = [
+  {
+    color: '#00beff',
+    profile: (t: number) =>
+      `M-10 ${605 + 160 * t} C510 ${800 - 90 * t} 775 ${450 + 410 * t} 1140 ${470 + 40 * t} S1390 ${250 + t * 260} 1620 ${270 + 300 * t}`,
+  },
+  {
+    color: '#a448ff',
+    profile: (t: number) =>
+      `M-10 ${730 + 180 * t} C680 ${420 + 275 * t} 805 ${965 - 230 * t} 1160 ${395 + 60 * t} S1440 ${250 + 230 * t} 1620 ${80 + 175 * t}`,
+  },
+  {
+    color: '#ff3187',
+    profile: (t: number) =>
+      `M650 870 Q900 ${730 - 270 * t} 1130 ${380 - 30 * t} T1620 ${-10 + 240 * t}`,
+  },
+];
+---
+
+<section class="ribbon-hero" id="home-content" aria-labelledby="hero-heading">
+  <svg
+    class="streams"
+    viewBox="0 0 1600 760"
+    preserveAspectRatio="none"
+    aria-hidden="true"
+    fill="none"
+  >
+    <defs>
+      {ribbons.map(({ color }, i) => (
+        <linearGradient id={`stream-${i}`}>
+          <stop stop-color={color} stop-opacity=".12" />
+          <stop offset=".45" stop-color={color} stop-opacity=".65" />
+          <stop offset=".7" stop-color={color} />
+          <stop offset="1" stop-color={color} stop-opacity=".5" />
+        </linearGradient>
+      ))}
+    </defs>
+    {ribbons.map(({ profile }, index) => (
+      <g stroke={`url(#stream-${index})`}>
+        {Array.from({ length: 34 }, (_, i) => (
+          <path
+            d={profile((i / 34) ** 1.8)}
+            stroke-width={i === 0 ? 2 : 0.8}
+            opacity={0.76 - i * 0.019}
+          />
+        ))}
+        <path
+          class="pulse"
+          pathLength="100"
+          d={profile(0)}
+          stroke-width="3"
+          stroke-linecap="round"
+          style={`--delay:${index * 0.19}s`}
+        />
+      </g>
+    ))}
+  </svg>
+  <div class="frame">
+    <div class="pitch">
+      <h1 id="hero-heading">
+        {copy.typing}{' '}
+        <span class="brand-key">
+          <span lang="en">Fun</span>
+          <svg
+            class="rays"
+            viewBox="0 0 48 48"
+            fill="none"
+            stroke-width="5"
+            stroke-linecap="round"
+            aria-hidden="true"
+          >
+            <path d="M6 22 10 6" stroke="#ff7253" />
+            <path d="M19 28 34 12" stroke="#ec268c" />
+            <path d="M26 41 43 36" stroke="#914aff" />
+          </svg>
+        </span>
+        . <br />
+        {copy.input}{' '}
+        <span class="result">
+          {copy.result}
+          <svg viewBox="0 0 300 32" preserveAspectRatio="none" aria-hidden="true">
+            <defs>
+              <linearGradient id="ink-trail">
+                <stop stop-color="#ff9943" />
+                <stop offset=".32" stop-color="#ff2481" />
+                <stop offset=".66" stop-color="#ab15ed" />
+                <stop offset="1" stop-color="#20b7ff" />
+              </linearGradient>
+            </defs>
+            <path
+              fill="url(#ink-trail)"
+              d="M2 21C53 2 204 -9 296 13Q303 18 292 18C193 11 87 13 8 30Q-2 32 2 21Z"
+            />
+            <path
+              fill="url(#ink-trail)"
+              opacity=".65"
+              d="M62 29Q155 7 267 20Q271 23 264 23Q160 17 62 29Z"
+            />
+          </svg>
+        </span>
+        .
+      </h1>
+      <p>{copy.lead}</p>
+      <a href="#platforms">
+        {copy.download}
+        <svg
+          width="20"
+          height="20"
+          viewBox="0 0 20 20"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.8"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <path d="M10 2v11m-4-4 4 4 4-4M3 13v4h14v-4" />
+        </svg>
+      </a>
+    </div>
+    <div class="stage">
+      <svg class="mark" viewBox="38 0 1048 1048" aria-hidden="true">
+        <defs>
+          <Fragment set:html={gradients} />
+          <linearGradient id="rim" x2=".45" y2="1">
+            <stop stop-color="white" />
+            <stop offset=".38" stop-color="white" stop-opacity=".18" />
+            <stop offset=".8" stop-color="#fdefff" stop-opacity=".05" />
+            <stop offset="1" stop-color="#fff" stop-opacity=".8" />
+          </linearGradient>
+          <linearGradient id="glint">
+            <stop stop-color="white" stop-opacity="0" />
+            <stop offset=".56" stop-color="white" stop-opacity=".7" />
+            <stop offset="1" stop-color="white" stop-opacity="0" />
+          </linearGradient>
+          <clipPath id="silhouette">
+            {leaves.map((name) => (
+              <path d={contours.get(name)} />
+            ))}
+          </clipPath>
+        </defs>
+        <path class="spine" d={contours.get('spine')} fill="url(#funput-spine)" />
+        {leaves.map((name) => (
+          <g class={`leaf ${name}`}>
+            <path
+              d={contours.get(name)}
+              fill={`url(#funput-${name})`}
+              stroke="url(#rim)"
+              stroke-width="5"
+            />
+            <path d={contours.get(name)} fill="url(#rim)" opacity=".21" />
+            {name === 'top' && <SantaHat />}
+          </g>
+        ))}
+        <g clip-path="url(#silhouette)">
+          <rect class="shine" x="-100" y="0" width="260" height="1050" fill="url(#glint)" />
+        </g>
+        <path
+          class="spark"
+          fill="white"
+          d="M852 62Q855 140 942 147Q855 150 852 232Q848 150 762 147Q848 140 852 62Z"
+        />
+      </svg>
+    </div>
+  </div>
+</section>
+
+<style>
+  .ribbon-hero {
+    isolation: isolate;
+    position: relative;
+    overflow: hidden;
+    background: var(--paper);
+    color: var(--ink);
+    --cycle: 7s;
+  }
+  .streams {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+    opacity: 0.56;
+    mask-image: linear-gradient(transparent, black 9%), linear-gradient(110deg, #0004, #000 66%);
+    mask-composite: intersect;
+  }
+  .frame {
+    max-width: 1320px;
+    margin: auto;
+    padding: 40px 52px 90px;
+    min-height: clamp(610px, 49vw, 780px);
+    display: grid;
+    grid-template-columns: 1.08fr 1fr;
+    align-items: center;
+  }
+  .pitch {
+    container-type: inline-size;
+    position: relative;
+    z-index: 1;
+  }
+  h1 {
+    font: 800 14cqi/1.34 var(--font-display);
+    letter-spacing: -0.05em;
+    word-spacing: 0.04em;
+    margin-bottom: clamp(24px, 5cqi, 34px);
+  }
+  h1:lang(en) {
+    font-size: 12.4cqi;
+  }
+  .brand-key {
+    position: relative;
+    display: inline-block;
+    line-height: 1;
+    padding: 0.015em 0.23em 0.12em 0.18em;
+    margin-inline: 0.035em 0.07em;
+    border-radius: 0.25em;
+    rotate: -5deg;
+    background: linear-gradient(160deg, #fff 15%, #fffaf6 50%, #f1ebff);
+    border: 1px solid #e2d8e7;
+    box-shadow:
+      inset 0 0.035em 0.04em white,
+      0 0.055em #e6dfee,
+      0 0.09em #cac1d9,
+      0 0.16em 0.22em #50238123;
+  }
+  .brand-key span {
+    background: linear-gradient(125deg, #ff832f, #fa2478 35%, #ac0be4 65%, #166dff);
+    background-clip: text;
+    color: transparent;
+  }
+  .rays {
+    position: absolute;
+    width: 0.55em;
+    right: -0.38em;
+    top: -0.39em;
+    transform-origin: bottom left;
+  }
+  .result {
+    position: relative;
+  }
+  .result svg {
+    position: absolute;
+    width: 106%;
+    height: 0.28em;
+    left: -3%;
+    bottom: -0.21em;
+  }
+  p {
+    color: var(--body-copy);
+    font-size: clamp(15px, 2.9cqi, 18px);
+    max-width: 45ch;
+    line-height: 1.75;
+    text-wrap: pretty;
+  }
+  a {
+    display: inline-flex;
+    align-items: center;
+    gap: 22px;
+    background: var(--action);
+    color: var(--on-action);
+    border-radius: 60px;
+    margin-top: 32px;
+    padding: 17px 26px;
+    font-size: 16px;
+    font-weight: 600;
+  }
+  a:hover {
+    background: #424538;
+  }
+  .stage {
+    position: relative;
+    aspect-ratio: 1;
+  }
+  .stage::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 48% 27% at 63% 28%, #ff407631, transparent),
+      radial-gradient(ellipse 43% 35% at 48% 48%, #bf41ff38, transparent),
+      radial-gradient(ellipse 32% 33% at 35% 70%, #099aff38, transparent);
+    filter: blur(20px);
+  }
+  .mark {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+  }
+  .leaf {
+    transform-box: fill-box;
+    transform-origin: center;
+    filter: drop-shadow(0px 15px 19px #27084d52);
+  }
+  .top {
+    --x: 41%;
+    --y: -28%;
+    --angle: 24deg;
+    --delay: 0.3s;
+  }
+  /* Keep the original pivot of the top leaf when the hat changes its bounds. */
+  :global(.christmas) .top {
+    transform-box: view-box;
+    transform-origin: 50% 33%;
+    --x: 23.55%;
+    --y: -10.8%;
+  }
+  :global(.christmas) .spark {
+    translate: 114px 36px;
+  }
+  .middle {
+    --x: -47%;
+    --y: -14%;
+    --angle: -27deg;
+    --delay: 0.16s;
+  }
+  .bottom {
+    --x: 82%;
+    --y: 31%;
+    --angle: 42deg;
+    --delay: 0s;
+  }
+  .spark {
+    transform-box: fill-box;
+    transform-origin: center;
+    filter: drop-shadow(0 0 10px #ff8bc8) drop-shadow(0 0 20px #ff0099);
+  }
+  .spark,
+  .shine,
+  .pulse {
+    opacity: 0;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .brand-key {
+      animation: tap var(--cycle) ease-in-out infinite;
+    }
+    .rays {
+      animation: pop var(--cycle) ease-out infinite;
+    }
+    .result svg {
+      animation: draw var(--cycle) ease-in-out infinite;
+    }
+    @keyframes tap {
+      16%,
+      25% {
+        transform: none;
+      }
+      20% {
+        transform: translateY(0.065em) rotate(3deg) scale(0.97);
+      }
+    }
+    @keyframes pop {
+      14%,
+      23% {
+        transform: scale(1);
+      }
+      19% {
+        transform: scale(0.55);
+      }
+      26% {
+        transform: scale(1.14);
+      }
+      31% {
+        transform: scale(1);
+      }
+    }
+    @keyframes draw {
+      0%,
+      25% {
+        clip-path: inset(0 100% 0 0);
+      }
+      38%,
+      85% {
+        clip-path: inset(0);
+      }
+      97%,
+      100% {
+        clip-path: inset(0 0 0 100%);
+      }
+    }
+    .leaf {
+      animation: assemble var(--cycle) var(--delay) infinite both;
+    }
+    .spine {
+      animation: join var(--cycle) infinite;
+    }
+    .shine {
+      animation: light var(--cycle) infinite;
+    }
+    .pulse {
+      stroke-dasharray: 12 100;
+      animation: flow var(--cycle) var(--delay) infinite;
+    }
+    .stage::before {
+      animation: ignition var(--cycle) infinite;
+    }
+    .spark {
+      animation: twinkle var(--cycle) infinite;
+    }
+    @keyframes assemble {
+      0%,
+      100% {
+        transform: translate(var(--x), var(--y)) rotate(var(--angle)) scale(0.68);
+        opacity: 0.78;
+      }
+      8% {
+        transform: translate(calc(var(--x) * 0.53), calc(var(--y) * 0.72))
+          rotate(calc(var(--angle) * 0.67)) scale(0.91);
+        opacity: 1;
+        animation-timing-function: cubic-bezier(0.68, 0, 0.13, 1);
+      }
+      21% {
+        transform: translate(calc(var(--x) * -0.02), calc(var(--y) * -0.04)) rotate(-1deg)
+          scale(1.014);
+      }
+      25%,
+      76% {
+        transform: none;
+        opacity: 1;
+        animation-timing-function: cubic-bezier(0.58, 0, 0.26, 1);
+      }
+    }
+    @keyframes join {
+      0%,
+      20%,
+      76%,
+      100% {
+        opacity: 0;
+      }
+      25%,
+      72% {
+        opacity: 1;
+      }
+    }
+    @keyframes ignition {
+      0%,
+      100% {
+        opacity: 0.5;
+        scale: 0.78;
+      }
+      26% {
+        opacity: 1;
+        scale: 1.2;
+      }
+      40%,
+      76% {
+        opacity: 1;
+        scale: 1;
+      }
+    }
+    @keyframes light {
+      0%,
+      27% {
+        transform: translateX(0) skewX(-20deg);
+        opacity: 0;
+      }
+      32%,
+      36% {
+        opacity: 0.85;
+      }
+      40%,
+      100% {
+        transform: translateX(1350px) skewX(-20deg);
+        opacity: 0;
+      }
+    }
+    @keyframes twinkle {
+      0%,
+      31% {
+        opacity: 0;
+        transform: rotate(-50deg) scale(0);
+      }
+      34% {
+        opacity: 1;
+        transform: rotate(0deg) scale(1);
+      }
+      41%,
+      100% {
+        opacity: 0;
+        transform: rotate(65deg) scale(0);
+      }
+    }
+    @keyframes flow {
+      0% {
+        stroke-dashoffset: 18;
+        opacity: 0;
+      }
+      10%,
+      31% {
+        opacity: 1;
+      }
+      40%,
+      100% {
+        stroke-dashoffset: -105;
+        opacity: 0;
+      }
+    }
+  }
+  @media (max-width: 1024px) {
+    .frame {
+      padding-inline: 32px;
+      min-height: 530px;
+    }
+  }
+  @media (max-width: 760px) {
+    .frame {
+      display: flex;
+      flex-direction: column;
+      min-height: 0;
+      padding: 0 22px 54px;
+    }
+    .pitch {
+      width: min(100%, 490px);
+      text-align: center;
+    }
+    p {
+      margin: auto;
+      line-height: 1.6;
+    }
+    a {
+      margin-top: 23px;
+      font-size: 14px;
+      padding: 15px 23px;
+    }
+    :global(.christmas) .mark {
+      transform: translateY(4%) scale(0.9);
+    }
+    .stage {
+      order: -1;
+      width: min(76vw, 325px);
+      margin: -6px auto 8px;
+    }
+    .streams {
+      width: 175%;
+      height: 50%;
+      left: -74%;
+      mask-image: linear-gradient(transparent, black 10% 65%, transparent);
+    }
+  }
+
+  :global([data-theme='dark']) .brand-key {
+    background: linear-gradient(155deg, #393546, #252331 65%, #302940);
+    border-color: #51495e;
+    box-shadow:
+      inset 0 0.025em 0.035em #ffffff24,
+      0 0.055em #30293e,
+      0 0.09em #1f192a,
+      0 0.16em 0.24em #0006;
+  }
+  :global([data-theme='dark']) .brand-key span {
+    background-image: linear-gradient(125deg, #ffac63, #ff69a5 35%, #cb83ff 65%, #5ac8ff);
+  }
+  :global([data-theme='dark']) a:hover {
+    background: var(--action-hover);
+  }
+  :global([data-theme='dark']) .stage::before {
+    filter: blur(26px) saturate(1.4);
+  }
+  :global([data-theme='dark']) .streams {
+    opacity: 0.4;
+  }
+</style>

@@ -2,7 +2,10 @@
 import BaseLayout from './BaseLayout.astro';
 import { articleJsonLd } from '../lib/seo';
 import { FUNPUT_CONSTANTS } from '../lib/constants';
+import { localizedLandingPath, type LanguageAlternates, type Locale } from '../lib/locales';
 interface Props {
+  locale?: Locale;
+  languageAlternates?: LanguageAlternates;
   title: string;
   seoTitle: string;
   description: string;
@@ -18,6 +21,8 @@ interface Props {
   article?: boolean;
 }
 const {
+  locale = 'vi',
+  languageAlternates,
   title,
   seoTitle,
   description,
@@ -32,10 +37,15 @@ const {
   tags = [],
   article = false,
 } = Astro.props;
+const en = locale === 'en';
+const backPath = article ? '/blog/' : localizedLandingPath(locale);
+const backLabel = article ? 'Tất cả bài viết' : en ? 'Back to home' : 'Về trang chủ';
 const contents = headings.filter((heading) => heading.depth === 2);
 ---
 
 <BaseLayout
+  locale={locale}
+  languageAlternates={languageAlternates}
   title={seoTitle}
   description={description}
   canonicalPath={canonicalPath}
@@ -57,8 +67,8 @@ const contents = headings.filter((heading) => heading.depth === 2);
 >
   <article class="site-wrap">
     <header class="editorial-hero">
-      <a class="breadcrumb" href={article ? '/blog/' : '/'}>
-        ← {article ? 'Tất cả bài viết' : 'Về trang chủ'}
+      <a class="breadcrumb" href={backPath}>
+        ← {backLabel}
       </a>
       <p class="page-eyebrow">{category}</p>
       <h1 class="page-title">{title}</h1>
@@ -72,12 +82,12 @@ const contents = headings.filter((heading) => heading.depth === 2);
       </div>
     </header>
     <div class="reading-grid">
-      <aside class="reading-sidebar" aria-label="Thông tin bài viết">
+      <aside class="reading-sidebar" aria-label={en ? 'Page information' : 'Thông tin bài viết'}>
         <div>
           {contents.length > 0 && (
             <>
-              <h2>Trong trang này</h2>
-              <nav aria-label="Mục lục">
+              <h2>{en ? 'On this page' : 'Trong trang này'}</h2>
+              <nav aria-label={en ? 'Table of contents' : 'Mục lục'}>
                 {contents.map((heading) => (
                   <a href={`#${heading.slug}`}>{heading.text}</a>
                 ))}
@@ -87,14 +97,20 @@ const contents = headings.filter((heading) => heading.depth === 2);
           <div class="sidebar-note">
             {article
               ? 'Một bộ gõ. Nhiều điều muốn kể.'
-              : 'Minh bạch từ mã nguồn đến cách xử lý dữ liệu.'}
+              : en
+                ? 'Questions about your privacy?'
+                : 'Minh bạch từ mã nguồn đến cách xử lý dữ liệu.'}
             <br />
             <a
               href={
                 article ? FUNPUT_CONSTANTS.GITHUB_URL : `mailto:${FUNPUT_CONSTANTS.CONTACT_EMAIL}`
               }
             >
-              {article ? 'Cùng xây dựng Funput ↗' : 'Trao đổi với Funput ↗'}
+              {article
+                ? 'Cùng xây dựng Funput ↗'
+                : en
+                  ? 'Contact Funput ↗'
+                  : 'Trao đổi với Funput ↗'}
             </a>
           </div>
         </div>
@@ -104,8 +120,8 @@ const contents = headings.filter((heading) => heading.depth === 2);
           <slot />
         </div>
         <footer class="article-end">
-          <a href={article ? '/blog/' : '/'}>← {article ? 'Tất cả bài viết' : 'Về trang chủ'}</a>
-          <a href="#main-content">Lên đầu trang ↑</a>
+          <a href={backPath}>← {backLabel}</a>
+          <a href="#main-content">{en ? 'Back to top ↑' : 'Lên đầu trang ↑'}</a>
         </footer>
       </div>
     </div>

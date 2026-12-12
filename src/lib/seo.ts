@@ -4,11 +4,11 @@ import { DESKTOP } from './desktop';
 import { localizedLandingPath, type LanguageAlternates, type Locale } from './locales';
 
 export const DEFAULT_DESCRIPTION =
-  'Funput là bộ gõ tiếng Việt miễn phí, mã nguồn mở cho điện thoại và máy tính. Gõ Telex, VNI. Tải từ Microsoft Store, App Store, Google Play hoặc GitHub.';
+  'Funput là bộ gõ tiếng Việt miễn phí, mã nguồn mở cho máy tính và điện thoại. Chọn Telex, Telex nâng cao hoặc VNI trên Windows, macOS, Linux, iOS và Android.';
 export const HOME_TITLE = 'Funput: Bộ gõ tiếng Việt cho iOS, Android, macOS, Windows và Linux';
 export const EN_HOME_TITLE = 'Funput: Vietnamese Keyboard and Input Method';
 export const EN_HOME_DESCRIPTION =
-  'Type Vietnamese with Telex or VNI on macOS, Windows, Linux, iPhone, iPad, and Android. Funput is free and open source, with on-device input processing.';
+  'Funput is a free, open-source Vietnamese keyboard for Windows, macOS, Linux, iOS, and Android. Type with Telex, Advanced Telex, or VNI.';
 
 /** Page URLs match Astro's directory output and sitemap. Asset URLs are left intact. */
 export function absoluteUrl(path = '/'): string {
@@ -103,8 +103,8 @@ export function mobileAppJsonLd(platform: 'ios' | 'android') {
     alternateName: `Funput ${ios ? 'iOS' : 'Android'}`,
     url: canonicalUrl(`/${platform}`),
     description: ios
-      ? 'Bàn phím tiếng Việt Funput cho iPhone và iPad, hỗ trợ Telex và VNI.'
-      : 'Bàn phím tiếng Việt Funput cho điện thoại và máy tính bảng Android, hỗ trợ Telex và VNI.',
+      ? 'Bàn phím tiếng Việt Funput cho iPhone và iPad, hỗ trợ Telex, Telex+ và VNI.'
+      : 'Bàn phím tiếng Việt Funput cho điện thoại và máy tính bảng Android, hỗ trợ Telex, Telex+ và VNI.',
     applicationCategory: 'UtilitiesApplication',
     applicationSubCategory: 'Vietnamese keyboard',
     operatingSystem: ios ? 'iOS 18.6+, iPadOS 18.6+' : 'Android 8.0+',
@@ -114,7 +114,7 @@ export function mobileAppJsonLd(platform: 'ios' | 'android') {
     sameAs: [storeUrl],
     image: absoluteUrl('/brand/logo.png'),
     screenshot: absoluteUrl(`/brand/screenshots/${platform}.png`),
-    featureList: ['Telex', 'VNI', 'Vietnamese keyboard'],
+    featureList: ['Telex', 'Telex+', 'VNI', 'Vietnamese keyboard'],
     isAccessibleForFree: true,
     license: links.LICENSE_URL,
     publisher: { '@id': organizationId },

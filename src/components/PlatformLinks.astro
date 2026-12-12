@@ -14,14 +14,16 @@ const en = locale === 'en';
   aria-label={en ? 'Funput on other platforms' : 'Funput trên các nền tảng khác'}
 >
   <div>
-    <p class="page-eyebrow">{en ? 'OTHER PLATFORMS' : 'MỘT FUNPUT. MỌI THIẾT BỊ.'}</p>
-    <h2>{en ? 'Get Funput for another device' : 'Bạn còn dùng thiết bị nào?'}</h2>
+    <p class="page-eyebrow">{en ? 'OTHER PLATFORMS' : 'NỀN TẢNG KHÁC'}</p>
+    <h2>{en ? 'Get Funput for another device' : 'Tải Funput cho thiết bị khác'}</h2>
   </div>
   <div class="platform-list">
     {PLATFORMS.filter((p) => p.id !== current).map((p) => (
       <a href={localizedLandingPath(locale, p.id)}>
         <img src={p.iconSrc} width="22" height="22" alt="" />
-        {en ? `Funput for ${p.id === 'ios' ? 'iPhone and iPad' : p.name}` : `Funput cho ${p.name}`}
+        {en
+          ? `Funput for ${p.id === 'ios' ? 'iPhone and iPad' : p.name}`
+          : `Funput cho ${p.id === 'ios' ? 'iPhone và iPad' : p.name}`}
         <span aria-hidden="true">↗</span>
       </a>
     ))}
@@ -52,7 +54,7 @@ const en = locale === 'en';
     align-items: center;
     gap: 12px;
     padding: 15px;
-    background: white;
+    background: var(--card);
     border: 1px solid var(--line);
     border-radius: 10px;
     font-size: 12px;

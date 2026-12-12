@@ -1,0 +1,19 @@
+---
+import ReadingLayout from '../../layouts/ReadingLayout.astro';
+import { Content, frontmatter, getHeadings } from '../../content/privacy.en.md';
+import { privacyPaths } from '../../lib/locales';
+---
+
+<ReadingLayout
+  title={frontmatter.title}
+  seoTitle={`${frontmatter.title} | Funput`}
+  description={frontmatter.description}
+  canonicalPath={privacyPaths.en}
+  locale="en"
+  languageAlternates={privacyPaths}
+  category="FUNPUT / PRIVACY"
+  headings={getHeadings()}
+  dateLabel={`Last updated: ${frontmatter.lastUpdated}`}
+>
+  <Content />
+</ReadingLayout>
