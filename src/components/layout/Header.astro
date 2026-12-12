@@ -1,4 +1,5 @@
 ---
+import { FUNPUT_CONSTANTS as links } from '../../lib/constants';
 import { localizedDocsHome, localizedLandingPath } from '../../lib/locales';
 import type { LanguageAlternates, Locale } from '../../lib/locales';
 import LanguageSwitcher from './LanguageSwitcher.astro';
@@ -12,16 +13,15 @@ const { locale = 'vi', languageAlternates } = Astro.props;
 const english = locale === 'en';
 const isBlog = Astro.url.pathname.startsWith('/blog');
 const home = localizedLandingPath(locale);
+const isHome = Astro.url.pathname === home;
 const navigation = [
-  { href: `${home}#experience`, label: english ? 'Explore' : 'Khám phá' },
-  { href: `${home}#platforms`, label: english ? 'Platforms' : 'Nền tảng' },
+  { href: localizedDocsHome(locale), label: english ? 'Docs' : 'Tài liệu', external: true },
   {
     href: '/blog/',
     label: english ? 'Blog (Vietnamese)' : 'Blog',
     current: isBlog ? ('page' as const) : undefined,
     hreflang: english ? 'vi' : undefined,
   },
-  { href: localizedDocsHome(locale), label: english ? 'Docs ↗' : 'Tài liệu ↗' },
 ];
 ---
 
@@ -33,9 +33,14 @@ const navigation = [
     <img src="/brand/horizontal-lockup-gradient.png" width="2172" height="724" alt="Funput" />
   </a>
   <nav class="desktop-nav" aria-label={english ? 'Main navigation' : 'Điều hướng chính'}>
-    {navigation.map(({ href, label, current, hreflang }) => (
-      <a href={href} aria-current={current} hreflang={hreflang}>
+    {navigation.map(({ href, label, current, hreflang, external }) => (
+      <a class="nav-link" href={href} aria-current={current} hreflang={hreflang}>
         {label}
+        {external && (
+          <span class="external-mark" aria-hidden="true">
+            ↗
+          </span>
+        )}
       </a>
     ))}
   </nav>
@@ -45,25 +50,59 @@ const navigation = [
         <LanguageSwitcher locale={locale} paths={languageAlternates} />
       </div>
     )}
-    <a class="download-link" href={`${home}#platforms`}>
-      {english ? 'Download Funput' : 'Tải Funput'} <span aria-hidden="true">↓</span>
-    </a>
+    {isHome ? (
+      <a
+        class="source-link"
+        href={links.GITHUB_URL}
+        aria-label={english ? 'Funput source code on GitHub' : 'Mã nguồn Funput trên GitHub'}
+      >
+        <img src="/github.svg" alt="" width="20" height="20" />
+        <span>GitHub</span>
+      </a>
+    ) : (
+      <a class="download-link" href={`${home}#platforms`}>
+        {english ? 'Download Funput' : 'Tải Funput'}
+        <svg
+          viewBox="0 0 16 16"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.5"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <path d="M8 3v10m-4-4 4 4 4-4" />
+        </svg>
+      </a>
+    )}
     <details class="mobile-menu">
-      <summary aria-label={english ? 'Navigation menu' : 'Mở menu điều hướng'}>
-        <span aria-hidden="true">☰</span>
+      <summary aria-label={english ? 'Navigation menu' : 'Menu điều hướng'}>
+        <svg
+          viewBox="0 0 20 20"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.5"
+          stroke-linecap="round"
+          aria-hidden="true"
+        >
+          <path class="menu-lines" d="M4 7h12M4 13h12" />
+          <path class="menu-close" d="m5 5 10 10M15 5 5 15" />
+        </svg>
       </summary>
       <nav aria-label={english ? 'Mobile navigation' : 'Điều hướng trên điện thoại'}>
-        {navigation.map(({ href, label, current, hreflang }) => (
-          <a href={href} aria-current={current} hreflang={hreflang}>
+        {navigation.map(({ href, label, current, hreflang, external }) => (
+          <a class="nav-link" href={href} aria-current={current} hreflang={hreflang}>
             {label}
+            {external && (
+              <span class="external-mark" aria-hidden="true">
+                ↗
+              </span>
+            )}
           </a>
         ))}
-        <a href="/privacy/" hreflang={english ? 'vi' : undefined}>
-          {english ? 'Privacy policy (Vietnamese)' : 'Quyền riêng tư'}
-        </a>
         {languageAlternates && (
           <div class="mobile-language">
-            <LanguageSwitcher locale={locale} paths={languageAlternates} wide />
+            <LanguageSwitcher locale={locale} paths={languageAlternates} inMenu />
           </div>
         )}
       </nav>
@@ -71,22 +110,29 @@ const navigation = [
   </div>
 </header>
 <script>
-  document.querySelectorAll<HTMLDetailsElement>('.mobile-menu').forEach((menu) => {
-    menu.addEventListener('keydown', (event) => {
-      if (event.key === 'Escape') {
-        menu.open = false;
-        menu.querySelector('summary')?.focus();
-      }
+  document
+    .querySelectorAll<HTMLDetailsElement>('.mobile-menu, details.language-switcher')
+    .forEach((menu) => {
+      menu.addEventListener('keydown', (event) => {
+        if (event.key === 'Escape' && menu.open) {
+          menu.open = false;
+          menu.querySelector('summary')?.focus();
+        }
+      });
+      menu.addEventListener('focusout', (event) => {
+        if (event.relatedTarget instanceof Node && !menu.contains(event.relatedTarget)) {
+          menu.open = false;
+        }
+      });
+      menu.querySelectorAll('a').forEach((link) =>
+        link.addEventListener('click', () => {
+          menu.open = false;
+        }),
+      );
+      document.addEventListener('click', (event) => {
+        if (event.target instanceof Node && !menu.contains(event.target)) menu.open = false;
+      });
     });
-    menu.querySelectorAll('a').forEach((link) =>
-      link.addEventListener('click', () => {
-        menu.open = false;
-      }),
-    );
-    document.addEventListener('click', (event) => {
-      if (event.target instanceof Node && !menu.contains(event.target)) menu.open = false;
-    });
-  });
 </script>
 <style>
   .skip-link {
@@ -103,117 +149,148 @@ const navigation = [
     top: 12px;
   }
   .site-header {
-    height: 104px;
+    height: 96px;
     display: flex;
     align-items: center;
-    justify-content: space-between;
-    gap: 28px;
+    gap: clamp(16px, 3vw, 40px);
     position: relative;
     z-index: 10;
+  }
+  .site-header > .site-brand {
+    min-width: 0;
   }
   .desktop-nav {
     display: flex;
     align-items: center;
-    gap: 30px;
-    margin-left: auto;
+    gap: 4px;
+  }
+  .nav-link {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    min-height: 44px;
+    padding-inline: 10px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 500;
+    white-space: nowrap;
+  }
+  .nav-link:hover,
+  .mobile-menu > summary:hover,
+  .mobile-menu[open] > summary {
+    background: color-mix(in srgb, var(--line) 44%, transparent);
+  }
+  .nav-link[aria-current='page'] {
+    background: var(--sage);
+    font-weight: 600;
+  }
+  .external-mark {
+    color: var(--muted);
     font-size: 12px;
-  }
-  .desktop-nav > a:hover,
-  .mobile-menu nav > a:hover,
-  .desktop-nav > a[aria-current='page'],
-  .mobile-menu nav > a[aria-current='page'] {
-    color: var(--orange);
-  }
-  .desktop-nav > a[aria-current='page'],
-  .mobile-menu nav > a[aria-current='page'] {
-    text-decoration: underline;
-    text-underline-offset: 7px;
   }
   .nav-actions {
     display: flex;
     align-items: center;
     gap: 12px;
+    margin-inline-start: auto;
+    flex: none;
   }
   .desktop-language {
     display: flex;
     flex: none;
   }
+  .source-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 44px;
+    min-width: 44px;
+    padding-inline: 13px;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 600;
+  }
+  .source-link:hover {
+    background: var(--sage);
+  }
   .download-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    min-height: 44px;
+    padding-inline: 15px;
+    border-radius: 8px;
+    background: color-mix(in srgb, var(--orange) 84%, var(--ink));
+    box-shadow: 0 2px 4px #24251f18;
+    color: white;
     font-size: 12px;
-    padding: 12px 19px;
-    border: 1px solid var(--ink);
-    border-radius: 6px;
+    font-weight: 600;
+    line-height: 1.25;
     white-space: nowrap;
   }
   .download-link:hover {
-    background: var(--ink);
-    color: var(--paper);
+    background: color-mix(in srgb, var(--orange) 75%, var(--ink));
   }
-  .download-link span {
-    margin-left: 18px;
+  .download-link svg {
+    width: 14px;
+    height: 14px;
   }
   .mobile-menu {
     display: none;
+    position: relative;
   }
-  summary {
+  .mobile-menu > summary {
     cursor: pointer;
+    touch-action: manipulation;
     list-style: none;
     min-height: 44px;
     min-width: 44px;
     display: grid;
     place-items: center;
     border: 1px solid var(--line);
-    border-radius: 6px;
+    border-radius: 8px;
   }
-  summary::-webkit-details-marker {
+  .mobile-menu > summary::-webkit-details-marker {
     display: none;
   }
+  .mobile-menu[open] .menu-lines,
+  .mobile-menu:not([open]) .menu-close {
+    display: none;
+  }
+  .mobile-menu > summary svg {
+    width: 20px;
+    height: 20px;
+  }
   .mobile-menu nav {
+    display: grid;
+    gap: 3px;
     position: absolute;
-    top: 72px;
-    right: 24px;
-    width: min(280px, calc(100vw - 48px));
-    padding: 12px;
-    background: var(--paper);
+    inset-block-start: calc(100% + 7px);
+    inset-inline-end: 0;
+    width: min(248px, calc(100vw - 48px));
+    padding: 8px;
+    background: color-mix(in srgb, var(--paper) 65%, white);
     border: 1px solid var(--line);
     border-radius: 10px;
-    box-shadow: 0 18px 40px #24251f18;
+    box-shadow:
+      0 12px 28px #24251f18,
+      0 2px 5px #24251f0a;
   }
-  .mobile-menu nav > a {
-    display: block;
-    padding: 13px;
+  .mobile-menu .nav-link {
     font-size: 14px;
-    border-radius: 5px;
-  }
-  .mobile-menu nav > a:hover {
-    background: var(--sage);
   }
   .mobile-language {
-    margin-top: 6px;
-    padding-top: 10px;
+    margin-top: 4px;
+    padding-top: 8px;
     border-top: 1px solid var(--line);
-  }
-  @media (width > 760px) and (width <= 900px) {
-    .site-header {
-      gap: 16px;
-    }
-    .desktop-nav {
-      gap: 14px;
-    }
-    .nav-actions {
-      gap: 8px;
-    }
-    .download-link {
-      padding-inline: 16px;
-    }
-    .download-link span {
-      margin-left: 12px;
-    }
   }
   @media (max-width: 760px) {
     .site-header {
-      height: 82px;
-      gap: 12px;
+      height: 76px;
+      gap: 10px;
     }
     .desktop-nav,
     .desktop-language {
@@ -222,12 +299,16 @@ const navigation = [
     .mobile-menu {
       display: block;
     }
-    .download-link {
-      font-size: 10px;
-      padding: 13px 12px;
+    .source-link {
+      padding: 0;
     }
-    .download-link span {
-      margin-left: 8px;
+    .source-link span {
+      display: none;
+    }
+    .download-link {
+      gap: 6px;
+      padding-inline: 10px;
+      font-size: 11px;
     }
     .nav-actions {
       gap: 8px;

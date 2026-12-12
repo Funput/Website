@@ -1,0 +1,121 @@
+---
+const flakes = Array.from({ length: 44 }, (_, i) => ({
+  left: (i * 61 + 3) % 100,
+  size: i % 4 === 0 ? 14 + ((i * 7) % 15) : 3 + ((i * 11) % 6),
+  duration: 11 + ((i * 7) % 12),
+  progress: ((i * 37 + 23) % 101) / 101,
+  drift: (i % 2 ? 1 : -1) * (24 + ((i * 17) % 53)),
+}));
+---
+
+<div class="snow" aria-hidden="true">
+  <svg width="0" height="0">
+    <defs>
+      <g
+        id="snow-crystal"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.55"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      >
+        {[0, 60, 120, 180, 240, 300].map((angle) => (
+          <path transform={`rotate(${angle} 16 16)`} d="M16 16V1m-4 4 4 4 4-4M13 10l3 3 3-3" />
+        ))}
+      </g>
+    </defs>
+  </svg>
+  {flakes.map(({ left, size, duration, progress, drift }, i) => (
+    <i
+      style={`left:${left}%;--size:${size}px;--time:${duration}s;--delay:-${(progress * duration).toFixed(2)}s;--drift:${drift}px`}
+    >
+      {i % 4 === 0 && (
+        <svg viewBox="0 0 32 32">
+          <use href="#snow-crystal" />
+        </svg>
+      )}
+    </i>
+  ))}
+</div>
+<script>
+  const today = new Date();
+  if (today.getMonth() === 11 && today.getDate() <= 26) {
+    document.documentElement.classList.add('christmas');
+  }
+</script>
+<style>
+  .snow {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 5;
+    overflow: hidden;
+    pointer-events: none;
+    mask-image: linear-gradient(90deg, #000, #0005 23% 77%, #000);
+  }
+  :global(.christmas) .snow {
+    display: block;
+  }
+  i {
+    position: absolute;
+    top: 0;
+    height: 100%;
+    width: var(--size);
+    color: #81bde4;
+    opacity: 0.75;
+    animation: fall var(--time) linear var(--delay) infinite;
+  }
+  i:nth-child(3n) {
+    color: #b3a0e4;
+  }
+  i:empty::before {
+    content: '';
+    display: block;
+    width: 100%;
+    height: var(--size);
+    border-radius: 50%;
+    background: white;
+    box-shadow: 0 0 4px #689ec872;
+  }
+  i svg {
+    animation: spin 16s linear var(--delay) infinite;
+  }
+  @keyframes fall {
+    0% {
+      transform: translate(0, -6%);
+      opacity: 0;
+    }
+    15%,
+    85% {
+      opacity: 0.75;
+    }
+    30% {
+      transform: translate(var(--drift), 27%);
+    }
+    65% {
+      transform: translate(0, 65%);
+    }
+    100% {
+      transform: translate(var(--drift), 100%);
+      opacity: 0;
+    }
+  }
+  @keyframes spin {
+    to {
+      transform: rotate(1turn);
+    }
+  }
+  @media (max-width: 760px) {
+    .snow {
+      mask-image: linear-gradient(90deg, #000c, #0004 20% 80%, #000c);
+    }
+    i:nth-child(n + 23) {
+      display: none;
+    }
+  }
+  @media print, (prefers-reduced-motion: reduce) {
+    :global(.christmas) .snow {
+      display: none;
+    }
+  }
+</style>

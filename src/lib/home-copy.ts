@@ -2,23 +2,11 @@ import { localizedDocsHome, localizedInstallDocs, type Locale } from './locales'
 
 const vi = {
   hero: {
-    eyebrow: 'FUNPUT | BỘ GÕ TIẾNG VIỆT MÃ NGUỒN MỞ',
-    headline: { first: 'Gõ là', emphasis: 'Fun,', second: 'Input là chuẩn' },
-    lead: [
-      'Gõ vui theo cách của bạn. Tiếng Việt trọn từng dấu.',
-      'Telex hay VNI, Funput đồng hành cùng bạn',
-      'từ máy tính đến điện thoại.',
-    ],
-    download: 'Tải Funput miễn phí',
-    explore: 'Chơi với dấu',
-    onDevice: 'Xử lý nhập liệu trên thiết bị',
-    free: '100% miễn phí',
-    newsBadge: 'MỚI',
-    storeNews: 'Funput đã có trên Microsoft Store',
-    keyArtLabel: 'Phím chữ ấ và những dấu tiếng Việt',
-    artCaption: 'Vui từng phím. Chuẩn từng dấu.',
-    footer: 'THÊM VUI KHI GÕ. TRỌN VẸN TỪNG CHỮ.',
-    scroll: 'CUỘN ĐỂ KHÁM PHÁ',
+    typing: 'Gõ là',
+    input: 'Input là',
+    result: 'chuẩn',
+    lead: 'Funput là bộ gõ tiếng Việt mã nguồn mở dành cho máy tính và điện thoại, hỗ trợ Telex, Telex nâng cao và VNI. Mọi phím gõ đều được xử lý ngay trên thiết bị.',
+    download: 'Tải miễn phí',
   },
   keyboardMotto: 'GÕ VUI. CHUẨN TIẾNG VIỆT.',
   platformRibbon: {
@@ -126,21 +114,11 @@ const vi = {
 
 const en: typeof vi = {
   hero: {
-    eyebrow: 'FUNPUT | OPEN-SOURCE VIETNAMESE INPUT',
-    headline: { first: 'Vietnamese', emphasis: 'typing,', second: 'your way.' },
-    lead: [
-      'Use Telex or VNI to write in Vietnamese on your computer, phone, or tablet. Funput is free and open source, and it processes what you type on your device.',
-    ],
-    download: 'Download Funput',
-    explore: 'Explore Vietnamese tones',
-    onDevice: 'On-device processing',
-    free: 'Free to use',
-    newsBadge: 'NEW',
-    storeNews: 'Funput is now on the Microsoft Store',
-    keyArtLabel: 'The Vietnamese letter ấ on a key, surrounded by accent marks',
-    artCaption: 'Every tone mark in its place.',
-    footer: 'VIETNAMESE TYPING MADE SIMPLE.',
-    scroll: 'SCROLL TO EXPLORE',
+    typing: 'Typing is',
+    input: 'Input is',
+    result: 'precise',
+    lead: 'Funput is an open-source Vietnamese keyboard for desktop and mobile. Whether you use Telex, Advanced Telex, or VNI, Funput processes every keystroke on your device.',
+    download: 'Download for free',
   },
   keyboardMotto: 'MADE FOR VIETNAMESE.',
   platformRibbon: {
