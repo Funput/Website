@@ -1,114 +1,117 @@
-import { localizedDocsHome, localizedInstallDocs, type Locale } from './locales';
+import { localizedDocsHome, localizedInstallDocs, privacyPaths, type Locale } from './locales';
+import { FUNPUT_CONSTANTS as links } from './constants';
+
+const compareVi = '/blog/telex-vni-va-telex-nang-cao/';
+const compareEn = new URL('docs/input-methods/vietnamese', localizedDocsHome('en')).href;
 
 const vi = {
   hero: {
     typing: 'Gõ là',
     input: 'Input là',
     result: 'chuẩn',
-    lead: 'Funput là bộ gõ tiếng Việt mã nguồn mở dành cho máy tính và điện thoại, hỗ trợ Telex, Telex nâng cao và VNI. Mọi phím gõ đều được xử lý ngay trên thiết bị.',
+    lead: 'Funput là bộ gõ tiếng Việt mã nguồn mở cho máy tính và điện thoại. Ứng dụng hỗ trợ ba kiểu gõ Telex, Telex+ và VNI, cùng tính năng gõ tắt và tự khôi phục từ tiếng Anh.',
     download: 'Tải miễn phí',
   },
-  keyboardMotto: 'GÕ VUI. CHUẨN TIẾNG VIỆT.',
-  platformRibbon: {
-    label: 'Hỗ trợ năm hệ điều hành',
-    first: 'MỘT BỘ GÕ.',
-    second: 'MỌI NƠI BẠN ĐẾN.',
+  platforms: {
+    title: 'Gõ tiếng Việt ở mọi nơi.',
+    label: 'Chọn nền tảng',
+    prefix: 'Funput cho',
+    details: 'Tìm hiểu thêm',
+    scan: 'Quét để tải',
+    macDownload: 'Tải từ GitHub',
+    linuxInstall: 'Hướng dẫn cài đặt',
+    windows: {
+      lead: 'Bạn có thể cài đặt và cập nhật Funput qua Microsoft Store.',
+      features: ['Tự khởi động cùng Windows', 'Chuyển đổi giữa Unicode, TCVN3 và VNI-Windows'],
+    },
+    macos: {
+      lead: 'Thêm Funput vào danh sách nguồn nhập của macOS để chuyển bộ gõ bằng phím tắt.',
+      features: ['Hỗ trợ cả Apple Silicon và Intel', 'Bản .app.zip không cần quyền quản trị'],
+    },
+    linux: {
+      lead: 'Có sẵn gói cài đặt cho Ubuntu, Debian, Fedora, openSUSE và Arch Linux.',
+      features: ['Tích hợp với Fcitx5 hoặc IBus', 'Dùng trên cả Wayland và X11'],
+    },
+    ios: {
+      lead: 'Thêm Funput vào danh sách bàn phím trong phần Cài đặt của iPhone hoặc iPad.',
+      features: ['Đổi bàn phím bằng nút hình quả địa cầu', 'Giao diện Liquid Glass trên iOS 26'],
+    },
+    android: {
+      lead: 'Mở ứng dụng Funput để bật bàn phím và chọn kiểu gõ bạn quen dùng.',
+      features: ['Hỗ trợ điện thoại và máy tính bảng', 'Gợi ý từ khi soạn tin nhắn'],
+    },
   },
-  playground: {
-    eyebrow: '01 / NHỎ MÀ CÓ VÕ',
-    headline: ['Một dấu nhỏ.', 'Một nghĩa khác.'],
-    lead: ['Tiếng Việt đẹp từ những điều rất nhỏ.', 'Chạm vào một dấu, xem điều gì xảy ra.'],
-    letterLabel: 'CHỮ QUEN. CẢM HỨNG MỚI.',
-    controlLabel: 'THỬ THÊM MỘT CHÚT CÁ TÍNH',
-    groupLabel: 'Chọn dấu tiếng Việt',
-    note: ['Sáu thanh điệu. Vô vàn điều muốn nói.', 'Funput đồng hành cùng từng phím gõ của bạn.'],
-    demoNote: 'Minh họa dấu tiếng Việt, không phải bộ gõ trực tuyến',
+  features: {
+    title: 'Funput giúp bạn gõ thế nào?',
+    pause: 'Tạm dừng minh họa',
+    play: 'Tiếp tục minh họa',
+    mixed: {
+      title: 'Gõ xen tiếng Việt và tiếng Anh',
+      body: 'Nếu Telex biến “text” thành “tẽt”, tính năng tự khôi phục tiếng Anh sẽ trả lại từ bạn vừa gõ.',
+    },
+    shortcut: {
+      title: 'Gõ tắt trên mọi nền tảng',
+      body: 'Lưu “Cảm ơn bạn!” vào bảng gõ tắt với từ khóa “cm”. Lần sau, bạn chỉ cần gõ “cm” rồi nhấn phím cách.',
+    },
+    fix: {
+      title: 'Tự sửa khi chạm nhầm phím',
+      body: 'Lỡ chạm vào “p” thay vì “o”? Trên iPhone, iPad và Android, Funput có thể sửa “tpoi” thành “tôi” khi bạn nhấn phím cách.',
+    },
+    suggest: {
+      title: 'Gợi ý từ tiếp theo',
+      body: 'Trên điện thoại và máy tính bảng, Funput học những cụm từ bạn hay dùng. Chẳng hạn, sau “xin”, bàn phím có thể gợi ý “chào”.',
+    },
+    local: {
+      title: 'Xử lý ngay trên thiết bị',
+      body: 'Funput không gửi nội dung bạn gõ về máy chủ. Bàn phím chỉ lưu các từ đã học trên thiết bị của bạn.',
+    },
+    open: {
+      title: 'Mã nguồn mở',
+      body: 'Cả năm phiên bản dùng chung một lõi xử lý tiếng Việt. Bạn có thể xem và chỉnh sửa mã nguồn theo giấy phép MIT.',
+    },
+    github: 'Xem mã nguồn trên GitHub',
   },
-  principles: {
-    eyebrow: '02 / CỨ GÕ. CỨ LÀ BẠN.',
-    headline: ['Ý tưởng của bạn.', 'Tiếng nói của bạn.', 'Dữ liệu cũng vậy.'],
-    source: 'Khám phá mã nguồn',
+  faq: {
+    title: 'Câu hỏi thường gặp.',
+    docs: 'Xem tài liệu',
     items: [
       {
-        title: 'Riêng tư là mặc định.',
-        body: 'Nhập liệu được xử lý trên thiết bị. Những gì bạn gõ thuộc về bạn.',
+        question: 'Funput có miễn phí không?',
+        answer: 'Có. Bạn có thể tải và sử dụng Funput miễn phí trên cả năm nền tảng.',
+        links: [['Chọn phiên bản', '#platforms']],
       },
       {
-        title: 'Quen tay, ngay từ đầu.',
-        body: 'Telex hay VNI, chọn cách bạn vẫn gõ. Giữ nguyên thói quen, tiếp tục dòng suy nghĩ.',
+        question: 'Funput có thu thập nội dung tôi gõ không?',
+        answer:
+          'Không. Khi bạn bật gợi ý từ, bàn phím có thể ghi nhớ những từ bạn hay dùng. Dữ liệu này chỉ được lưu trên thiết bị của bạn.',
+        links: [['Chính sách quyền riêng tư', privacyPaths.vi]],
       },
       {
-        title: 'Mở mã nguồn. Mở khả năng.',
-        body: 'Tự do tìm hiểu, kiểm tra và đóng góp. Một bộ gõ được xây dựng cùng cộng đồng.',
+        question: 'Funput hỗ trợ những kiểu gõ nào?',
+        answer:
+          'Funput hỗ trợ ba kiểu gõ trên cả máy tính và điện thoại. Để viết “cảm ơn”, bạn gõ “carm own” với Telex, “carm [n” với Telex nâng cao (Telex+) hoặc “cam3 o7n” với VNI.',
+        links: [['So sánh các kiểu gõ', compareVi]],
+      },
+      {
+        question: 'Làm thế nào để cài đặt Funput?',
+        answer:
+          'Chọn hệ điều hành ở phần tải xuống rồi làm theo hướng dẫn. Trên điện thoại và máy tính bảng, hãy bật bàn phím Funput trong cài đặt hệ thống sau khi cài ứng dụng.',
+        links: [
+          ['Cài trên Windows', '/blog/cai-funput-windows-10-11/'],
+          ['Bật trên iPhone và iPad', '/blog/cach-bat-ban-phim-funput-iphone-ipad/'],
+          ['Các nền tảng khác', localizedInstallDocs('vi')],
+        ],
+      },
+      {
+        question: 'Tôi có thể xem mã nguồn ở đâu?',
+        answer:
+          'Bạn có thể xem mã nguồn của cả năm phiên bản trên GitHub. Đây cũng là nơi để báo lỗi hoặc đề xuất tính năng mới.',
+        links: [
+          ['Mã nguồn trên GitHub', links.GITHUB_URL],
+          ['Tìm hiểu Funput', '/blog/funput-la-gi/'],
+        ],
       },
     ],
-  },
-  downloads: {
-    eyebrow: '03 / MANG FUNPUT THEO BẠN',
-    headline: ['Máy tính hay điện thoại,', 'đều có Funput.'],
-    lead: ['Một cảm giác gõ quen thuộc.', 'Từ bàn làm việc đến lòng bàn tay.'],
-    stores: {
-      windows: {
-        description:
-          'Từ tin nhắn đến tài liệu. Cài dễ dàng, gõ quen tay và cập nhật qua Microsoft Store.',
-        requirements: 'Windows 10 từ 1809 | Windows 11',
-        badge: 'MỚI TRÊN STORE',
-      },
-      ios: {
-        description:
-          'Một bàn phím, trọn từng dấu. Mang Telex và VNI quen thuộc vào iPhone và iPad.',
-        requirements: 'iOS / iPadOS 18.6 trở lên',
-        badge: 'SẴN SÀNG TẢI',
-      },
-      android: {
-        description:
-          'Gõ vui trên mọi hành trình. Bàn phím tiếng Việt cho điện thoại và máy tính bảng Android.',
-        requirements: 'Android 8.0 trở lên',
-        badge: 'SẴN SÀNG TẢI',
-      },
-    },
-    storeDetails: (name: string) => `Khám phá bản ${name}`,
-    free: 'Miễn phí',
-    otherPlatforms: 'Cũng có trên máy tính bạn yêu thích',
-    linuxInstall: 'Hướng dẫn cài',
-    macDownload: 'Xem bản tải trên GitHub',
-    actionSuffix: (name: string) => ` cho ${name}`,
-    desktopDetails: (name: string) => `Tìm hiểu Funput cho ${name}`,
-  },
-  gettingStarted: {
-    eyebrow: '04 / BẮT ĐẦU VỚI FUNPUT',
-    headline: ['Quen từ cách gõ.', 'Rõ từng lựa chọn.'],
-    lead: 'Chọn Telex, Telex nâng cao hoặc VNI trong giao diện dành riêng cho thiết bị của bạn. Xem hướng dẫn để cài đặt và gõ câu tiếng Việt đầu tiên.',
-    learnMore: { label: 'Tìm hiểu Funput', href: '/blog/funput-la-gi/' },
-    screenshotAlt: 'Cài đặt Funput trên Windows với các lựa chọn Telex, Telex+ và VNI',
-    screenshotCaption: 'Giao diện Funput trên Windows',
-    guides: [
-      {
-        label: 'CHỌN KIỂU GÕ',
-        title: 'Telex, VNI hay Telex nâng cao?',
-        description: 'Bảng phím và ví dụ để chọn cách gõ hợp tay.',
-        href: '/blog/telex-vni-va-telex-nang-cao/',
-      },
-      {
-        label: 'IPHONE & IPAD',
-        title: 'Bật bàn phím Funput',
-        description: 'Từng bước thêm bàn phím, cấp quyền và bắt đầu gõ.',
-        href: '/blog/cach-bat-ban-phim-funput-iphone-ipad/',
-      },
-      {
-        label: 'WINDOWS 10 & 11',
-        title: 'Cài Funput trên Windows',
-        description: 'Cài từ Microsoft Store, chọn kiểu gõ và bắt đầu gõ tiếng Việt.',
-        href: '/blog/cai-funput-windows-10-11/',
-      },
-    ],
-  },
-  closing: {
-    eyebrow: 'THÊM DẤU CHO CHỮ. THÊM VUI CHO NGÀY.',
-    headline: ['Gõ điều', 'bạn muốn.'],
-    lead: 'Bắt đầu bằng một lời chào.',
-    greeting: 'Xin chào, Funput.',
-    action: 'Cùng gõ thôi',
   },
 };
 
@@ -117,128 +120,110 @@ const en: typeof vi = {
     typing: 'Typing is',
     input: 'Input is',
     result: 'precise',
-    lead: 'Funput is an open-source Vietnamese keyboard for desktop and mobile. Whether you use Telex, Advanced Telex, or VNI, Funput processes every keystroke on your device.',
+    lead: 'Funput is an open-source Vietnamese keyboard for desktop and mobile. Use Telex, Advanced Telex, or VNI. All keystrokes are processed on your device.',
     download: 'Download for free',
   },
-  keyboardMotto: 'MADE FOR VIETNAMESE.',
-  platformRibbon: {
-    label: 'Supported operating systems',
-    first: 'ONE INPUT METHOD.',
-    second: 'FIVE PLATFORMS.',
+  platforms: {
+    title: 'Type Vietnamese anywhere.',
+    label: 'Choose a platform',
+    prefix: 'Funput for',
+    details: 'Learn more',
+    scan: 'Scan to download',
+    macDownload: 'Download from GitHub',
+    linuxInstall: 'Installation guide',
+    windows: {
+      lead: 'Install and update Funput through the Microsoft Store.',
+      features: ['Start Funput when you sign in', 'Convert between Unicode, TCVN3 and VNI-Windows'],
+    },
+    macos: {
+      lead: 'Add Funput to your Mac’s input sources and switch with your usual keyboard shortcut.',
+      features: ['Works on Apple Silicon and Intel', 'Install the .app.zip without admin access'],
+    },
+    linux: {
+      lead: 'Packages are available for Ubuntu, Debian, Fedora, openSUSE, and Arch Linux.',
+      features: ['Integrates with Fcitx5 or IBus', 'Works with Wayland and X11'],
+    },
+    ios: {
+      lead: 'Add Funput to the list of keyboards in Settings on your iPhone or iPad.',
+      features: ['Switch keyboards with the globe key', 'Liquid Glass on iOS 26'],
+    },
+    android: {
+      lead: 'Open the Funput app to enable the keyboard and choose your input method.',
+      features: ['Designed for phones and tablets', 'Get word suggestions as you type'],
+    },
   },
-  playground: {
-    eyebrow: '01 / THE SIX TONES',
-    headline: ['One tone mark.', 'A different meaning.'],
-    lead: [
-      'Tone marks can change the meaning of a Vietnamese word.',
-      'Choose one to see it in action.',
-    ],
-    letterLabel: 'THE LETTER A',
-    controlLabel: 'CHOOSE A TONE',
-    groupLabel: 'Vietnamese tones',
-    note: ['Vietnamese has six tones.', 'Funput lets you type each one with Telex or VNI.'],
-    demoNote: 'Interactive illustration of Vietnamese tone marks',
+  features: {
+    title: 'How does Funput help you type?',
+    pause: 'Pause animations',
+    play: 'Resume animations',
+    mixed: {
+      title: 'Mix Vietnamese and English',
+      body: 'Telex can turn “text” into “tẽt”. Enable English auto-restore to get “text” back when you finish the word.',
+    },
+    shortcut: {
+      title: 'Text shortcuts on every platform',
+      body: 'Save “cm” as a shortcut for “Cảm ơn bạn!” Then type “cm” and press Space to insert the whole phrase.',
+    },
+    fix: {
+      title: 'Autocorrect for mistyped keys',
+      body: 'On iPhone, iPad, and Android, Funput can correct a slip like “tpoi” to “tôi” when you press Space.',
+    },
+    suggest: {
+      title: 'Next-word suggestions',
+      body: 'On phones and tablets, the keyboard learns phrases you use often. If you regularly type “xin chào”, it can suggest “chào” after “xin”.',
+    },
+    local: {
+      title: 'On-device processing',
+      body: 'Funput processes keystrokes locally. Words the keyboard learns for suggestions stay on your device, too.',
+    },
+    open: {
+      title: 'Open source',
+      body: 'All five versions share the same Vietnamese input engine. You can read and modify its code under the MIT license.',
+    },
+    github: 'View source on GitHub',
   },
-  principles: {
-    eyebrow: '02 / BUILT AROUND YOUR TYPING',
-    headline: ['Your words.', 'Your voice.', 'Your privacy.'],
-    source: 'View the source code',
+  faq: {
+    title: 'Frequently asked questions.',
+    docs: 'Read the docs',
     items: [
       {
-        title: 'Private by design',
-        body: 'Funput processes your keystrokes on your device. What you type stays yours.',
+        question: 'Is Funput free?',
+        answer: 'Yes. You can download and use Funput for free on all five platforms.',
+        links: [['Choose a platform', '#platforms']],
       },
       {
-        title: 'Familiar from the first word',
-        body: 'Stick with Telex or VNI and focus on what you want to say.',
+        question: 'Does Funput collect what I type?',
+        answer:
+          'No. Funput does not send what you type to a server. If you enable word suggestions, the keyboard stores the words it learns only on your device.',
+        links: [['Privacy policy', privacyPaths.en]],
       },
       {
-        title: 'Open source, built with the community',
-        body: 'Anyone can inspect the code, report an issue, or contribute to Funput.',
+        question: 'Which input methods does Funput support?',
+        answer:
+          'Choose Telex, Advanced Telex (Telex+), or VNI on both desktop and mobile. To type “cảm ơn”, use “carm own” in Telex, “carm [n” in Advanced Telex or “cam3 o7n” in VNI.',
+        links: [['Compare input methods', compareEn]],
+      },
+      {
+        question: 'How do I install Funput?',
+        answer:
+          'Choose your operating system in the download section and follow the installation instructions. On phones and tablets, enable the Funput keyboard in your device settings.',
+        links: [
+          ['Windows', localizedInstallDocs('en', 'windows')],
+          ['iPhone and iPad', localizedInstallDocs('en', 'ios')],
+          ['Other platforms', localizedInstallDocs('en')],
+        ],
+      },
+      {
+        question: 'Where can I find the source code?',
+        answer:
+          'The source code for all five platforms is on GitHub. You can also report bugs and request features there.',
+        links: [
+          ['Source code on GitHub', links.GITHUB_URL],
+          ['About Funput', new URL('docs/intro', localizedDocsHome('en')).href],
+        ],
       },
     ],
-  },
-  downloads: {
-    eyebrow: '03 / DOWNLOAD FUNPUT',
-    headline: ['Type Vietnamese', 'on your devices.'],
-    lead: ['Keep the typing method you know,', 'from your desk to wherever you go.'],
-    stores: {
-      windows: {
-        description:
-          'Use Telex or VNI in your everyday Windows apps. Install Funput and get updates through the Microsoft Store.',
-        requirements: 'Windows 10 version 1809 or later | Windows 11',
-        badge: 'NEW STORE RELEASE',
-      },
-      ios: {
-        description: 'Add a Vietnamese keyboard to your iPhone or iPad and type with Telex or VNI.',
-        requirements: 'iOS or iPadOS 18.6 or later',
-        badge: 'AVAILABLE NOW',
-      },
-      android: {
-        description: 'Write in Vietnamese with a keyboard built for Android phones and tablets.',
-        requirements: 'Android 8.0 or later',
-        badge: 'AVAILABLE NOW',
-      },
-    },
-    storeDetails: (name: string) => `Explore Funput for ${name}`,
-    free: 'Free',
-    otherPlatforms: 'Also available for macOS and Linux',
-    linuxInstall: 'Installation guide',
-    macDownload: 'View downloads on GitHub',
-    actionSuffix: (name: string) => ` for ${name}`,
-    desktopDetails: (name: string) => `Explore Funput for ${name}`,
-  },
-  gettingStarted: {
-    eyebrow: '04 / GET STARTED',
-    headline: ['Pick your preferred', 'input method.'],
-    lead: 'Choose Telex, Advanced Telex (Telex+), or VNI in Funput’s settings. Follow a setup guide and start writing in Vietnamese.',
-    learnMore: {
-      label: 'Get to know Funput',
-      href: new URL('docs/intro', localizedDocsHome('en')).href,
-    },
-    screenshotAlt: 'Funput settings on Windows with options for Telex, Telex+, and VNI',
-    screenshotCaption: 'Funput settings on Windows, shown in Vietnamese',
-    guides: [
-      {
-        label: 'TYPING GUIDE',
-        title: 'Telex or VNI?',
-        description: 'See the key mappings for both methods and try them with examples.',
-        href: new URL('docs/input-methods/vietnamese', localizedDocsHome('en')).href,
-      },
-      {
-        label: 'IPHONE & IPAD',
-        title: 'Enable the Funput keyboard',
-        description: 'Add Funput in Settings and switch to it when you type.',
-        href: localizedInstallDocs('en', 'ios'),
-      },
-      {
-        label: 'WINDOWS 10 & 11',
-        title: 'Install Funput on Windows',
-        description: 'Get Funput from the Microsoft Store and choose how you want to type.',
-        href: localizedInstallDocs('en', 'windows'),
-      },
-    ],
-  },
-  closing: {
-    eyebrow: 'READY TO WRITE IN VIETNAMESE?',
-    headline: ['Make every', 'word yours.'],
-    lead: 'Say hello to Funput.',
-    greeting: 'Xin chào!',
-    action: 'Get Funput',
   },
 };
 
 export const HOME_COPY: Record<Locale, typeof vi> = { vi, en };
-
-export const ENGLISH_DESKTOP_CARDS = {
-  macos: {
-    description:
-      'Add Funput to your Mac’s input sources and type with the Telex or VNI method you know.',
-    requirements: 'macOS 26 (Tahoe) or later',
-  },
-  linux: {
-    description:
-      'Choose Fcitx5 or IBus and use the same Vietnamese typing method on your Linux desktop.',
-    requirements: 'Compatible with Fcitx5 and IBus',
-  },
-};

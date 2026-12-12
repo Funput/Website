@@ -1,0 +1,456 @@
+---
+import { Image } from 'astro:assets';
+import { DESKTOP, DESKTOP_EN } from '../lib/desktop';
+import { MOBILE } from '../lib/mobile';
+import { PLATFORMS } from '../lib/platforms';
+import { localizedInstallDocs, localizedLandingPath, type Locale } from '../lib/locales';
+import { HOME_COPY } from '../lib/home-copy';
+import { storeQRCode } from '../lib/store-qr';
+import StoreDownloadButton from './StoreDownloadButton.astro';
+import ShowcaseTabs from './ShowcaseTabs.astro';
+
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const en = locale === 'en';
+const copy = HOME_COPY[locale].platforms;
+const desktop = en ? DESKTOP_EN : DESKTOP;
+// Pairs sampled from the three ribbons in public/brand/logo.png.
+const colors = {
+  windows: ['#1358e7', '#19b1ff'],
+  macos: ['#b504ff', '#1358e7'],
+  linux: ['#ff894c', '#ff4f66'],
+  ios: ['#ff1f8a', '#b504ff'],
+  android: ['#1dd2ff', '#1358e7'],
+};
+const images = import.meta.glob<{ default: ImageMetadata }>(
+  '../../public/brand/screenshots/*.png',
+  { eager: true },
+);
+const platforms = await Promise.all(
+  (['windows', 'macos', 'linux', 'ios', 'android'] as const).map(async (id) => {
+    const platform = PLATFORMS.find((p) => p.id === id)!;
+    const mobile = id === 'ios' || id === 'android';
+    return {
+      ...platform,
+      id,
+      name: id === 'ios' ? 'iPhone & iPad' : platform.name,
+      os: mobile ? MOBILE[locale][id].compatibility : desktop[id].os,
+      image: images['../../public' + platform.screenshotSrc].default,
+      qr: mobile ? await storeQRCode(platform.ctaHref) : null,
+    };
+  }),
+);
+---
+
+<section class="site-wrap platforms" id="platforms" aria-labelledby="platform-title">
+  <h2 id="platform-title">{copy.title}</h2>
+  <ShowcaseTabs vertical group="device" label={copy.label} tabs={platforms} />
+  <div class="showroom">
+    {platforms.map(({ id, name, os, qr, iconSrc, image, screenshotAlt, ctaHref }) => (
+      <article id={'device-' + id} style={`--tint:${colors[id][0]};--accent:${colors[id][1]}`}>
+        <div class="info">
+          <img class="system" src={iconSrc} width="38" height="38" alt="" />
+          <h3>
+            {copy.prefix} {name}
+          </h3>
+          <p>{copy[id].lead}</p>
+          <ul>
+            {copy[id].features.map((feature) => (
+              <li>
+                <svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true">
+                  <path
+                    d="m3 9 4 4 8-9"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                </svg>
+                {feature}
+              </li>
+            ))}
+          </ul>
+          <div class="actions">
+            {id === 'macos' || id === 'linux' ? (
+              <a
+                class="primary"
+                href={id === 'linux' ? localizedInstallDocs(locale, 'linux') : ctaHref}
+              >
+                {id === 'linux' ? copy.linuxInstall : copy.macDownload}{' '}
+                <span aria-hidden="true">↗</span>
+              </a>
+            ) : (
+              <StoreDownloadButton platform={id} locale={locale} />
+            )}
+            <a class="guide-link" href={localizedLandingPath(locale, id)}>
+              {copy.details}
+              <span class="sr-only"> {name}</span> <span aria-hidden="true">→</span>
+            </a>
+          </div>
+          <small>{os}</small>
+        </div>
+        <div class:list={['visual', id, { phone: qr }]}>
+          <svg
+            class="waves"
+            viewBox="0 0 720 460"
+            preserveAspectRatio="none"
+            fill="none"
+            stroke="white"
+            aria-hidden="true"
+          >
+            {Array.from({ length: 20 }, (_, i) => (
+              <path
+                opacity={0.8 - i * 0.03}
+                d={`M-20 ${370 + 7 * i}C155 ${50 + 22 * i} 565 ${540 - 26 * i} 748 ${40 + 13 * i}`}
+              />
+            ))}
+          </svg>
+          <template>
+            <Image
+              class="screen"
+              src={image}
+              alt={en ? `Funput on ${name} (Vietnamese interface)` : screenshotAlt}
+              widths={qr ? [320, 420] : [480, image.width]}
+              sizes={qr ? '220px' : '(max-width: 760px) 86vw, (max-width: 1320px) 42vw, 550px'}
+              loading="lazy"
+              quality={92}
+              format="webp"
+            />
+          </template>
+          <noscript>
+            <img
+              class="screen"
+              src={image.src}
+              width={image.width}
+              height={image.height}
+              alt={en ? `Funput on ${name} (Vietnamese interface)` : screenshotAlt}
+              loading="lazy"
+            />
+          </noscript>
+          {qr && (
+            <figure>
+              <img
+                src={qr}
+                alt={en ? `Download Funput for ${name}` : `Tải Funput cho ${name}`}
+                width="132"
+                height="132"
+              />
+              <figcaption>{copy.scan}</figcaption>
+            </figure>
+          )}
+        </div>
+      </article>
+    ))}
+  </div>
+</section>
+<script>
+  import { setupTabs } from '../lib/showcase-tabs';
+  function device() {
+    const agent = navigator.userAgent;
+    if (/Android/i.test(agent)) return 'android';
+    if (
+      /iPhone|iPad|iPod/i.test(agent) ||
+      (/Macintosh/i.test(agent) && navigator.maxTouchPoints > 1)
+    )
+      return 'ios';
+    if (/Macintosh/i.test(agent)) return 'macos';
+    if (/Linux/i.test(agent)) return 'linux';
+    return 'windows';
+  }
+  const section = document.getElementById('platforms')!;
+  const showroom = section.querySelector<HTMLElement>('.showroom')!;
+  const initial = device();
+  if (initial === 'ios' || initial === 'android') section.classList.add('handheld');
+  setupTabs(section, 'device-' + initial, (panel) => {
+    showroom.style.setProperty('--tint', panel.style.getPropertyValue('--tint'));
+    // Materialize the optimized screenshot only on the panel's first visit.
+    const template = panel.querySelector('template');
+    if (template) template.replaceWith(template.content);
+  });
+</script>
+<style>
+  .platforms {
+    padding-block: clamp(54px, 6vw, 92px) 0;
+  }
+  .platforms.enhanced {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: clamp(24px, 3.5vw, 54px) clamp(20px, 2.4vw, 40px);
+  }
+  h2 {
+    grid-column: 1 / -1;
+    text-align: center;
+  }
+  .showroom {
+    display: grid;
+    gap: 22px;
+    margin-top: 30px;
+  }
+  .enhanced .showroom {
+    border-radius: 32px;
+    overflow: hidden;
+    transition: background-color 0.4s;
+    margin-top: 0;
+  }
+  .enhanced .showroom,
+  article {
+    background-color: color-mix(in srgb, var(--tint) 13%, white);
+  }
+  article {
+    display: grid;
+    grid-template-columns: 46% 54%;
+    align-items: center;
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    border-radius: 32px;
+    background-image:
+      radial-gradient(
+        ellipse 72% 100% at 100% 100%,
+        color-mix(in srgb, var(--accent) 17%, transparent),
+        transparent
+      ),
+      linear-gradient(115deg, #ffffff65, transparent 70%);
+  }
+  /* Inert panels reserve space for the tallest translation, including on mobile. */
+  .enhanced article {
+    grid-area: 1/1;
+    background-color: transparent;
+  }
+  article[inert] {
+    visibility: hidden;
+  }
+  article[inert] .screen {
+    display: none;
+  }
+  .info {
+    padding: clamp(30px, 4vw, 64px) 0 clamp(30px, 4vw, 64px) clamp(30px, 4.6vw, 72px);
+  }
+  .system {
+    width: 38px;
+    height: 38px;
+    object-fit: contain;
+  }
+  h3 {
+    font: 800 clamp(27px, 3vw, 42px)/1.18 var(--font-display);
+    letter-spacing: -0.045em;
+    margin: 20px 0 15px;
+    text-wrap: balance;
+  }
+  p {
+    font-size: clamp(15px, 1.2vw, 17px);
+    line-height: 1.7;
+    max-width: 42ch;
+    color: #41434a;
+    text-wrap: pretty;
+  }
+  ul {
+    display: grid;
+    gap: 10px;
+    margin-block: 23px 30px;
+  }
+  li {
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+    font-size: 14px;
+    line-height: 1.55;
+  }
+  li svg {
+    flex: none;
+    margin-top: 2px;
+  }
+  .actions {
+    display: flex;
+    gap: 8px 22px;
+    align-items: center;
+    flex-wrap: wrap;
+  }
+  .primary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+    padding: 17px 24px;
+    min-height: 66px;
+    font-size: 16px;
+    font-weight: 600;
+    color: white;
+    background: var(--ink);
+    border-radius: 11px;
+  }
+  .primary span {
+    font-size: 20px;
+  }
+  .primary:hover {
+    background: #3c4034;
+  }
+  small {
+    display: block;
+    font-size: 12px;
+    color: #55575c;
+    margin-top: 16px;
+  }
+  .visual {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: clamp(18px, 3vw, 48px);
+    padding: 40px 10% 40px 6%;
+    height: clamp(490px, 41vw, 564px);
+  }
+  .visual::before {
+    position: absolute;
+    content: '';
+    inset: 0;
+    background: radial-gradient(ellipse, #fff 0%, #ffffff75 38%, transparent 71%);
+    z-index: -1;
+  }
+  .waves {
+    position: absolute;
+    width: 130%;
+    height: 95%;
+    right: -2%;
+    z-index: -1;
+    mask-image: linear-gradient(90deg, transparent, #000 32%);
+  }
+  noscript {
+    display: contents;
+  }
+  .screen {
+    width: auto;
+    max-height: 100%;
+    max-width: 100%;
+    filter: drop-shadow(0 22px 20px #26365b26);
+  }
+  .windows .screen,
+  .linux .screen {
+    border-radius: 10px;
+  }
+  .ios .screen {
+    border: 5px solid #242521;
+    border-radius: 12% / 6%;
+  }
+  .phone .screen {
+    max-width: 53%;
+  }
+  figure {
+    width: clamp(108px, 10vw, 136px);
+    text-align: center;
+    font-size: 12px;
+    font-weight: 600;
+  }
+  figure img {
+    width: 100%;
+    border-radius: 12px;
+  }
+  figcaption {
+    margin-top: 10px;
+  }
+  .handheld figure {
+    display: none;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .enhanced article:not([inert]) .info {
+      animation: rise 0.32s ease-out;
+    }
+    .enhanced article:not([inert]) .screen {
+      animation: arrive 0.42s ease-out;
+    }
+    .enhanced article:not([inert]) figure {
+      animation: rise 0.3s 0.25s backwards;
+    }
+    @keyframes rise {
+      from {
+        opacity: 0;
+        transform: translateY(8px);
+      }
+    }
+    @keyframes arrive {
+      from {
+        opacity: 0;
+        transform: translateX(22px) scale(0.98);
+      }
+    }
+  }
+  @media (max-width: 1050px) {
+    article {
+      grid-template-columns: 48% 52%;
+    }
+    .info {
+      padding-left: 30px;
+    }
+    .visual {
+      padding-inline: 7%;
+    }
+    .actions {
+      gap: 2px 15px;
+    }
+    small {
+      margin-top: 6px;
+    }
+  }
+  @media (max-width: 760px) {
+    .platforms.enhanced {
+      column-gap: 6px;
+    }
+    article,
+    .enhanced .showroom {
+      border-radius: 22px;
+    }
+    article {
+      grid-template-columns: 100%;
+      grid-template-rows: 1fr auto;
+      align-items: start;
+    }
+    .info {
+      padding: 28px clamp(12px, 4vw, 38px) 0;
+    }
+    .system {
+      width: 28px;
+      height: 28px;
+    }
+    h3 {
+      margin: 14px 0 10px;
+      font-size: clamp(23px, 6vw, 30px);
+    }
+    ul {
+      margin: 18px 0 22px;
+      gap: 6px;
+    }
+    li {
+      font-size: 13px;
+    }
+    .visual {
+      height: clamp(275px, 79vw, 380px);
+      padding: 24px 6% 32px;
+    }
+    figure {
+      display: none;
+    }
+    .visual.phone {
+      padding-block: 14px 22px;
+    }
+    small {
+      font-size: 11px;
+    }
+    .primary {
+      font-size: 14px;
+      min-height: 56px;
+      padding: 12px 14px;
+    }
+    .actions :global(.store-button) {
+      padding: 10px 14px;
+      gap: 10px;
+    }
+    .actions :global(.store-button strong) {
+      font-size: 16px;
+    }
+    .actions :global(.store-arrow) {
+      display: none;
+    }
+  }
+</style>

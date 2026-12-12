@@ -4,6 +4,8 @@ import type { PlatformId } from './platforms';
 export type Locale = 'vi' | 'en';
 export type LanguageAlternates = Record<Locale, string>;
 
+export const privacyPaths: LanguageAlternates = { vi: '/privacy/', en: '/en/privacy/' };
+
 export function localizedLandingPath(locale: Locale, platform?: PlatformId): string {
   const home = locale === 'en' ? '/en/' : '/';
   return platform ? `${home}${platform}/` : home;

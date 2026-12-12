@@ -1,0 +1,158 @@
+---
+interface Props {
+  vertical?: boolean;
+  group: string;
+  label: string;
+  tabs: { id: string; name: string; iconSrc?: string }[];
+}
+const { vertical = false, group, label, tabs } = Astro.props;
+---
+
+<div class:list={['rail', { vertical }]} hidden>
+  <div role="tablist" aria-orientation={vertical ? 'vertical' : 'horizontal'} aria-label={label}>
+    {tabs.map((tab) => (
+      <button
+        type="button"
+        id={group + '-tab-' + tab.id}
+        aria-controls={group + '-' + tab.id}
+        role="tab"
+        aria-label={tab.name}
+        title={vertical ? tab.name : undefined}
+      >
+        {tab.iconSrc && <img src={tab.iconSrc} alt="" width="21" height="21" />}
+        <span>{tab.name}</span>
+      </button>
+    ))}
+    <span class="line" aria-hidden="true"></span>
+  </div>
+</div>
+<style>
+  .rail {
+    overflow-x: auto;
+    mask-image: linear-gradient(
+      to right,
+      var(--left, black),
+      black 18px,
+      black calc(100% - 18px),
+      var(--right, black)
+    );
+    scrollbar-width: none;
+    padding: 6px 0;
+    margin: 26px 0 30px;
+  }
+  .more-left {
+    --left: transparent;
+  }
+  .more-right {
+    --right: transparent;
+  }
+  [role='tablist'] {
+    display: flex;
+    position: relative;
+    align-items: center;
+    width: max-content;
+    margin: auto;
+    border-bottom: 1px solid var(--line);
+  }
+  button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    padding: 16px clamp(14px, 2.1vw, 32px);
+    color: #66685e;
+    font-weight: 600;
+    font-size: 15px;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  button[aria-selected='true'],
+  button:hover {
+    color: var(--ink);
+  }
+  button[aria-selected='false'] img {
+    opacity: 0.57;
+  }
+  button:focus-visible {
+    outline-offset: -3px;
+  }
+  .line {
+    position: absolute;
+    bottom: -1px;
+    left: 0;
+    height: 3px;
+    border-radius: 6px;
+    background: linear-gradient(95deg, #ff8e35, #f32191, #9320ef, #139cff);
+    pointer-events: none;
+  }
+  .ready .line {
+    transition:
+      transform 0.3s ease,
+      width 0.3s ease;
+  }
+  @media (max-width: 760px) {
+    .rail {
+      margin: 14px 0 18px;
+    }
+    button {
+      font-size: 13px;
+      gap: 6px;
+      padding: 13px 12px;
+    }
+    button img {
+      width: 17px;
+      height: 17px;
+    }
+  }
+  .rail.vertical {
+    margin: 0;
+    padding: 0;
+    overflow: visible;
+    mask-image: none;
+    align-self: start;
+  }
+  .vertical [role='tablist'] {
+    flex-direction: column;
+    align-items: stretch;
+    border-bottom: none;
+    border-left: 1px solid var(--line);
+  }
+  .vertical button {
+    justify-content: flex-start;
+    gap: 14px;
+    height: 64px;
+    padding: 0 12px 0 24px;
+  }
+  .vertical img {
+    width: 22px;
+    height: 22px;
+    object-fit: contain;
+  }
+  .vertical .line {
+    top: 0;
+    left: -2px;
+    bottom: auto;
+    width: 3px;
+    background: linear-gradient(#ff8e35, #f32191, #9320ef, #139cff);
+  }
+  @media (max-width: 1100px) {
+    .vertical button span {
+      display: none;
+    }
+    .vertical button {
+      justify-content: center;
+      width: 48px;
+      height: 54px;
+      padding: 0;
+    }
+  }
+  @media (max-width: 760px) {
+    .rail.vertical {
+      position: sticky;
+      top: 90px;
+    }
+    .vertical button {
+      width: 44px;
+    }
+  }
+</style>

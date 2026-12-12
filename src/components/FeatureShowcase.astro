@@ -1,0 +1,752 @@
+---
+import { HOME_COPY } from '../lib/home-copy';
+import { FUNPUT_CONSTANTS } from '../lib/constants';
+import { PLATFORMS } from '../lib/platforms';
+import type { Locale } from '../lib/locales';
+
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const copy = HOME_COPY[locale].features;
+const features = ['mixed', 'shortcut', 'fix', 'suggest', 'local', 'open'] as const;
+---
+
+<section id="experience" class="site-wrap features" aria-labelledby="features-title">
+  <header>
+    <h2 id="features-title">{copy.title}</h2>
+    <button
+      hidden
+      type="button"
+      aria-label={copy.pause}
+      data-pause={copy.pause}
+      data-play={copy.play}
+    >
+      <svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true" fill="currentColor">
+        <path d="M5 3h3.5v14H5zm6.5 0H15v14h-3.5z" />
+        <path d="M5 3v14l12-7z" />
+      </svg>
+    </button>
+  </header>
+  <div class="tiles">
+    {features.map((id, index) => (
+      <article class={id} style={`--delay:${[0, 1.4, 2.6, 0.4, 1.8, 0.6][index]}s`}>
+        <div class="description">
+          <h3>{copy[id].title}</h3>
+          <p>{copy[id].body}</p>
+          {id === 'open' && (
+            <a class="guide-link" href={FUNPUT_CONSTANTS.GITHUB_URL}>
+              {copy.github} <span aria-hidden="true">↗</span>
+            </a>
+          )}
+        </div>
+        <div class="scene" aria-hidden="true" lang="vi">
+          {id === 'mixed' && (
+            <div class="chat">
+              <div>Bạn cần định dạng nào?</div>
+              <div>
+                Gửi mình file{' '}
+                <span class="swap">
+                  <span>tẽt</span>
+                  <span>text</span>
+                </span>{' '}
+                nhé.
+              </div>
+            </div>
+          )}
+          {id === 'shortcut' && (
+            <>
+              <div class="result swap">
+                <span>
+                  c<b>m</b>
+                </span>
+                <span>Cảm ơn bạn!</span>
+              </div>
+              <div class="keys">
+                <kbd>c</kbd>
+                <kbd>m</kbd>
+                <kbd class="space">␣</kbd>
+              </div>
+            </>
+          )}
+          {id === 'fix' && (
+            <>
+              <div class="result">
+                <s>tpoi</s>
+                <span>→</span>
+                <strong>tôi</strong>
+              </div>
+              <div class="keys">
+                <kbd>u</kbd>
+                <kbd>i</kbd>
+                <kbd>o</kbd>
+                <kbd>p</kbd>
+              </div>
+            </>
+          )}
+          {id === 'suggest' && (
+            <div class="phone">
+              <div class="input">
+                Xin <span>chào</span>
+              </div>
+              <div class="choices">
+                <span>phép</span>
+                <b>chào</b>
+                <span>lỗi</span>
+              </div>
+              {['qwertyuiop', 'asdfghjkl'].map((row) => (
+                <div class="keys">
+                  {Array.from(row, (key) => (
+                    <kbd>{key}</kbd>
+                  ))}
+                </div>
+              ))}
+            </div>
+          )}
+          {id === 'local' && (
+            <div class="device">
+              <kbd>a</kbd>
+              <kbd>s</kbd>
+              <i></i>
+              <svg width="46" height="52" viewBox="0 0 46 52" fill="none">
+                <path d="M11 24v-8a12 12 0 0 1 24 0v8" stroke="#316dd9" stroke-width="5" />
+                <rect x="3" y="20" width="40" height="30" rx="8" fill="#316dd9" />
+                <path
+                  d="m16 35 5 5 10-11"
+                  stroke="white"
+                  stroke-width="3.5"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+              </svg>
+              <i></i>
+              <strong>á</strong>
+            </div>
+          )}
+          {id === 'open' && (
+            <div class="engine">
+              <img src="/brand/logo.png" width="52" height="52" alt="" />
+              <svg viewBox="0 0 300 42" preserveAspectRatio="none" fill="none">
+                {[30, 90, 150, 210, 270].map((x) => (
+                  <path
+                    d={`M150 0 C150 27 ${x} 12 ${x} 42`}
+                    stroke="currentColor"
+                    vector-effect="non-scaling-stroke"
+                  />
+                ))}
+              </svg>
+              <div>
+                {PLATFORMS.map((platform) => (
+                  <img width="24" height="24" src={platform.iconSrc} alt="" />
+                ))}
+              </div>
+            </div>
+          )}
+        </div>
+      </article>
+    ))}
+  </div>
+</section>
+<script>
+  const section = document.getElementById('experience')!;
+  const button = section.querySelector('button')!;
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  const observer = new IntersectionObserver((entries) => {
+    for (const entry of entries) entry.target.classList.toggle('visible', entry.isIntersecting);
+  });
+  section.querySelectorAll('.scene').forEach((scene) => observer.observe(scene));
+  function updateMotion() {
+    button.hidden = reduced.matches;
+    section.classList.toggle('animate', !reduced.matches);
+  }
+  updateMotion();
+  reduced.addEventListener('change', updateMotion);
+  button.addEventListener('click', () => {
+    const paused = section.classList.toggle('paused');
+    button.setAttribute('aria-label', paused ? button.dataset.play! : button.dataset.pause!);
+  });
+</script>
+<style>
+  .features {
+    padding-block: clamp(68px, 8vw, 126px);
+  }
+  header {
+    position: relative;
+    text-align: center;
+    margin-bottom: clamp(28px, 4vw, 56px);
+  }
+  h2 {
+    padding-inline: 54px;
+  }
+  button {
+    position: absolute;
+    right: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    padding: 12px;
+    border-radius: 50%;
+    border: 1px solid var(--line);
+    cursor: pointer;
+  }
+  button:hover {
+    background: white;
+  }
+  .features:not(.paused) button path:last-child,
+  .paused button path:first-child {
+    display: none;
+  }
+  .tiles {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    gap: clamp(14px, 1.65vw, 24px);
+  }
+  article {
+    grid-column: span 6;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    border-radius: 30px;
+    background: linear-gradient(125deg, #ffffff90, transparent), var(--base);
+    color: var(--ink);
+  }
+  .mixed,
+  .suggest {
+    grid-column: span 7;
+  }
+  .shortcut,
+  .fix {
+    grid-column: span 5;
+  }
+  .mixed {
+    --base: #cfeaff;
+  }
+  .shortcut {
+    --base: #ffdfc8;
+    --accent: #b54515;
+  }
+  .fix {
+    --base: #ffd9e9;
+    --accent: #b51b62;
+  }
+  .suggest {
+    --base: #e3d6ff;
+    --accent: #6634bc;
+  }
+  .local {
+    --base: #d6e7ff;
+  }
+  .open {
+    --base: #ffe6dc;
+  }
+  .description {
+    padding: clamp(24px, 3vw, 42px) clamp(24px, 3vw, 42px) 0;
+  }
+  h3 {
+    font: 800 clamp(23px, 2.25vw, 32px)/1.2 var(--font-display);
+    letter-spacing: -0.04em;
+    text-wrap: balance;
+  }
+  p {
+    font-size: clamp(14px, 1.18vw, 16px);
+    line-height: 1.65;
+    color: #454550;
+    margin-top: 12px;
+    max-width: 54ch;
+    text-wrap: pretty;
+  }
+  a {
+    margin-top: 6px;
+  }
+  .scene {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    flex: 1;
+    min-height: 244px;
+    gap: 24px;
+    container-type: inline-size;
+  }
+  .chat {
+    display: grid;
+    gap: 16px;
+    width: 84%;
+    font-size: clamp(15px, 3.6cqw, 23px);
+    font-weight: 500;
+  }
+  .chat > div {
+    justify-self: start;
+    background: white;
+    box-shadow: 0 8px 18px #2469ad12;
+    border-radius: 22px 22px 22px 5px;
+    padding: 0.85em 1.1em;
+  }
+  .chat > div + div {
+    justify-self: end;
+    color: white;
+    background: linear-gradient(105deg, #1565c8, #4c52cf);
+    border-radius: 22px 22px 5px 22px;
+  }
+  .swap {
+    display: inline-grid;
+    text-align: center;
+    vertical-align: bottom;
+  }
+  .swap span {
+    grid-area: 1/1;
+  }
+  .swap span:first-child {
+    opacity: 0;
+  }
+  .chat .swap {
+    font-weight: 700;
+    border-bottom: 2px solid #ffffff90;
+    vertical-align: baseline;
+  }
+  .result {
+    font: 800 clamp(28px, 9cqw, 46px)/1.35 var(--font-display);
+    letter-spacing: -0.05em;
+    color: var(--accent);
+  }
+  .keys,
+  .device {
+    display: flex;
+    gap: clamp(6px, 2cqw, 12px);
+    align-items: center;
+    justify-content: center;
+  }
+  kbd,
+  .engine img {
+    background: linear-gradient(165deg, white, #ffffffd4);
+    border: 1px solid #fff;
+    border-radius: 14px;
+    box-shadow:
+      0 5px 0 #35234c20,
+      0 12px 20px #35184914;
+  }
+  kbd {
+    display: grid;
+    place-items: center;
+    width: clamp(46px, 14cqw, 66px);
+    aspect-ratio: 1;
+    font: 600 clamp(20px, 6cqw, 28px)/1 var(--font-sans);
+  }
+  .space {
+    width: clamp(90px, 30cqw, 144px);
+    aspect-ratio: auto;
+    align-self: stretch;
+  }
+  .fix .result {
+    display: flex;
+    align-items: center;
+    gap: 0.5em;
+  }
+  s {
+    color: #8d546b;
+    text-decoration-thickness: 2px;
+  }
+  .fix .result span {
+    font: 400 0.72em var(--font-sans);
+  }
+  .fix kbd:last-child,
+  .fix kbd:nth-child(3) {
+    position: relative;
+  }
+  .fix kbd:last-child::after {
+    content: '';
+    position: absolute;
+    left: -5%;
+    top: 30%;
+    width: 45%;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: #e2207250;
+    box-shadow: 0 0 0 6px #e220721a;
+  }
+  .suggest .scene {
+    justify-content: end;
+    min-height: 0;
+    padding-top: 30px;
+  }
+  .phone {
+    background: #eae9f3;
+    width: min(86%, 460px);
+    border: 6px solid white;
+    border-bottom: none;
+    border-radius: 32px 32px 0 0;
+    padding: 14px 10px 0;
+    box-shadow: 0 8px 30px #4a1c9430;
+    transform: translateY(5px);
+  }
+  .input {
+    padding: 10px 18px;
+    background: white;
+    border-radius: 22px;
+    font-weight: 500;
+    font-size: 18px;
+  }
+  .input::after {
+    content: '';
+    border-right: 2px solid var(--accent);
+    margin-left: 2px;
+  }
+  .choices {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    text-align: center;
+    padding: 10px 0;
+    font-size: clamp(13px, 3.6cqw, 16px);
+    align-items: center;
+  }
+  .choices b {
+    background: #fff;
+    border-radius: 10px;
+    padding: 6px 0;
+    color: var(--accent);
+  }
+  .phone .keys {
+    gap: 1.3%;
+    margin-bottom: 8px;
+  }
+  .phone kbd {
+    width: 8.8%;
+    font-size: clamp(13px, 3.6cqw, 20px);
+    aspect-ratio: 0.83;
+    border-radius: 6px;
+    box-shadow: 0 2px 0 #22143330;
+    font-weight: 400;
+  }
+  .local .scene,
+  .open .scene {
+    min-height: 194px;
+    padding: 20px 0 36px;
+  }
+  .device {
+    width: min(84%, 410px);
+    padding: 26px 4%;
+    gap: 2%;
+    border: 3px solid white;
+    border-radius: 26px;
+    background: #ffffff52;
+    box-shadow: 0 12px 24px #1e509412;
+  }
+  .device kbd {
+    width: 15%;
+    border-radius: 10px;
+  }
+  .device svg {
+    width: 14%;
+  }
+  .device strong {
+    font: 800 clamp(30px, 8cqw, 44px) var(--font-display);
+    color: #214bb6;
+    width: 14%;
+    text-align: center;
+  }
+  .device i {
+    flex: 1;
+    background: #316dd934;
+    height: 2px;
+    position: relative;
+  }
+  .device i::after {
+    position: absolute;
+    content: '';
+    top: -3px;
+    left: 45%;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #316dd9;
+  }
+  .engine {
+    width: min(90%, 400px);
+    color: #bc7576;
+  }
+  .engine > img {
+    margin: auto;
+    width: 60px;
+    height: 60px;
+    padding: 7px;
+  }
+  .engine svg {
+    height: 40px;
+    width: 100%;
+  }
+  .engine div {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    justify-items: center;
+  }
+  .engine div img {
+    width: min(16cqw, 50px);
+    aspect-ratio: 1;
+    object-fit: contain;
+    padding: 11px;
+  }
+  @media (max-width: 900px) {
+    .mixed,
+    .shortcut,
+    .fix,
+    .suggest {
+      grid-column: span 6;
+    }
+    .chat {
+      width: 90%;
+    }
+  }
+  @media (max-width: 720px) {
+    article,
+    .mixed,
+    .shortcut,
+    .fix,
+    .suggest {
+      grid-column: 1/-1;
+      border-radius: 24px;
+    }
+    h2 {
+      padding: 0 48px 0 0;
+      text-align: left;
+      text-wrap: pretty;
+    }
+    .scene {
+      min-height: 200px;
+    }
+    .phone {
+      width: 92%;
+      padding-inline: 6px;
+    }
+  }
+  /* The default frame shows the result even without JavaScript. */
+  .animate .scene *,
+  .animate .scene ::after {
+    animation-duration: 6s;
+    animation-delay: var(--delay);
+    animation-iteration-count: infinite;
+    animation-play-state: paused;
+  }
+  .animate:not(.paused) .scene.visible *,
+  .animate:not(.paused) .scene.visible ::after {
+    animation-play-state: running;
+  }
+  .animate .swap span:first-child {
+    animation-name: feature-before-change;
+  }
+  .animate .swap span:last-child,
+  .animate .fix strong {
+    animation-name: feature-after-change;
+  }
+  .animate .shortcut .swap b {
+    animation-name: feature-second-key;
+  }
+  .animate .input span {
+    display: inline-block;
+    overflow: hidden;
+    vertical-align: bottom;
+    animation-name: feature-complete;
+  }
+  @keyframes feature-complete {
+    0%,
+    6%,
+    46%,
+    100% {
+      max-width: 5ch;
+    }
+    10%,
+    37% {
+      max-width: 0;
+    }
+  }
+  @keyframes feature-second-key {
+    0%,
+    22% {
+      opacity: 0;
+    }
+    24%,
+    100% {
+      opacity: 1;
+    }
+  }
+  .animate .chat > div + div {
+    animation-name: feature-reply;
+  }
+  .animate .shortcut kbd:first-child {
+    animation-name: feature-press-c;
+  }
+  .animate .shortcut kbd:nth-child(2) {
+    animation-name: feature-press-m;
+  }
+  .animate .space,
+  .animate .fix kbd:nth-child(3) {
+    animation-name: feature-press;
+  }
+  .animate .fix kbd:last-child::after {
+    animation-name: feature-tap;
+  }
+  .animate .choices b {
+    animation-name: feature-choose;
+  }
+  .animate .device i::after {
+    animation-name: feature-flow;
+  }
+  .animate .device i:last-of-type::after {
+    animation-delay: calc(var(--delay) + 1.2s);
+  }
+  .animate .device strong {
+    animation-name: feature-confirm;
+  }
+  .animate .engine div img {
+    animation-name: feature-connect;
+  }
+  .animate .engine div img:nth-child(even) {
+    animation-delay: calc(var(--delay) + 0.25s);
+  }
+  @keyframes feature-before-change {
+    0%,
+    8%,
+    38%,
+    100% {
+      opacity: 0;
+    }
+    12%,
+    34% {
+      opacity: 1;
+    }
+  }
+  @keyframes feature-after-change {
+    0%,
+    6%,
+    44%,
+    100% {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    9%,
+    37% {
+      opacity: 0;
+      transform: translateY(4px);
+    }
+  }
+  @keyframes feature-reply {
+    0%,
+    4%,
+    14%,
+    100% {
+      opacity: 1;
+      transform: none;
+    }
+    8% {
+      opacity: 0;
+      transform: translateY(8px);
+    }
+  }
+  @keyframes feature-press-c {
+    0%,
+    9%,
+    20%,
+    100% {
+      transform: none;
+    }
+    14% {
+      transform: translateY(4px);
+      background: #ffbf95;
+    }
+  }
+  @keyframes feature-press-m {
+    0%,
+    19%,
+    30%,
+    100% {
+      transform: none;
+    }
+    24% {
+      transform: translateY(4px);
+      background: #ffbf95;
+    }
+  }
+  @keyframes feature-press {
+    0%,
+    29%,
+    42%,
+    100% {
+      transform: none;
+    }
+    35% {
+      transform: translateY(4px);
+      color: white;
+      background: var(--accent);
+    }
+  }
+  @keyframes feature-tap {
+    0%,
+    10%,
+    42%,
+    100% {
+      opacity: 0;
+    }
+    17%,
+    28% {
+      opacity: 1;
+      transform: none;
+    }
+    36% {
+      opacity: 1;
+      transform: translateX(-155%);
+    }
+  }
+  @keyframes feature-choose {
+    0%,
+    22%,
+    45%,
+    100% {
+      transform: none;
+    }
+    32%,
+    38% {
+      transform: scale(0.94);
+      background: var(--accent);
+      color: white;
+    }
+  }
+  @keyframes feature-flow {
+    0%,
+    8% {
+      left: 0;
+      opacity: 0;
+    }
+    12%,
+    25% {
+      opacity: 1;
+    }
+    30%,
+    100% {
+      left: 90%;
+      opacity: 0;
+    }
+  }
+  @keyframes feature-confirm {
+    0%,
+    38%,
+    58%,
+    100% {
+      transform: none;
+    }
+    46% {
+      transform: scale(1.18);
+    }
+  }
+  @keyframes feature-connect {
+    0%,
+    12%,
+    34%,
+    100% {
+      transform: none;
+    }
+    22% {
+      transform: translateY(-5px);
+      box-shadow:
+        0 4px 0 #ff7e8d50,
+        0 8px 20px #ff497430;
+    }
+  }
+</style>
