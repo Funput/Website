@@ -10,8 +10,9 @@ const props = Astro.props;
 const seo = buildSeo(props);
 const jsonLd = props.jsonLd ?? null;
 const { languageAlternates } = seo;
-const imageAlt =
-  seo.locale === 'en'
+const imageAlt = props.ogImage
+  ? props.title
+  : seo.locale === 'en'
     ? 'Funput, an open-source Vietnamese keyboard and input method'
     : 'Funput: bộ gõ và bàn phím tiếng Việt mã nguồn mở';
 ---

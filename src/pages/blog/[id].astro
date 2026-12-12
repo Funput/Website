@@ -1,5 +1,6 @@
 ---
 import { render } from 'astro:content';
+import NewYearCard from '../../components/blog/NewYearCard.astro';
 import ReadingLayout from '../../layouts/ReadingLayout.astro';
 import { getPublishedPosts } from '../../lib/blog';
 import type { BlogPost } from '../../lib/blog';
@@ -37,5 +38,6 @@ const formatDate = (date: Date) =>
   tags={post.data.tags}
   article
 >
+  {post.id === 'chao-nam-moi-2027' && <NewYearCard slot="cover" />}
   <Content />
 </ReadingLayout>

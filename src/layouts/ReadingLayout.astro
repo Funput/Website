@@ -49,6 +49,7 @@ const contents = headings.filter((heading) => heading.depth === 2);
   title={seoTitle}
   description={description}
   canonicalPath={canonicalPath}
+  ogImage={articleImage}
   ogType={article ? 'article' : 'website'}
   publishedTime={article ? dateTime : undefined}
   modifiedTime={article ? (updatedTime ?? dateTime) : undefined}
@@ -67,19 +68,22 @@ const contents = headings.filter((heading) => heading.depth === 2);
 >
   <article class="site-wrap">
     <header class="editorial-hero">
-      <a class="breadcrumb" href={backPath}>
-        ← {backLabel}
-      </a>
-      <p class="page-eyebrow">{category}</p>
-      <h1 class="page-title">{title}</h1>
-      <p class="page-lead">{description}</p>
-      <div class="article-meta">
-        <time datetime={dateTime}>{dateLabel}</time>
-        {updatedLabel && <span>Cập nhật: {updatedLabel}</span>}
-        {tags.map((tag) => (
-          <span>#{tag}</span>
-        ))}
+      <div>
+        <a class="breadcrumb" href={backPath}>
+          ← {backLabel}
+        </a>
+        <p class="page-eyebrow">{category}</p>
+        <h1 class="page-title">{title}</h1>
+        <p class="page-lead">{description}</p>
+        <div class="article-meta">
+          <time datetime={dateTime}>{dateLabel}</time>
+          {updatedLabel && <span>Cập nhật: {updatedLabel}</span>}
+          {tags.map((tag) => (
+            <span>#{tag}</span>
+          ))}
+        </div>
       </div>
+      <slot name="cover" />
     </header>
     <div class="reading-grid">
       <aside class="reading-sidebar" aria-label={en ? 'Page information' : 'Thông tin bài viết'}>
@@ -127,3 +131,23 @@ const contents = headings.filter((heading) => heading.depth === 2);
     </div>
   </article>
 </BaseLayout>
+
+<style>
+  .editorial-hero:has(> :nth-child(2)) {
+    display: grid;
+    align-items: center;
+    gap: 32px;
+    padding-top: 40px;
+  }
+  .editorial-hero:has(> :nth-child(2)) .page-title {
+    font-size: clamp(min(8.5vw, 32px), 3.6vw, 54px);
+    letter-spacing: -0.05em;
+    text-wrap: pretty;
+    margin-top: 16px;
+  }
+  @media (min-width: 960px) {
+    .editorial-hero:has(> :nth-child(2)) {
+      grid-template-columns: 1fr 1.25fr;
+    }
+  }
+</style>

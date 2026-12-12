@@ -1,0 +1,214 @@
+---
+import { readFileSync } from 'node:fs';
+
+const logo = readFileSync('public/funput.svg', 'utf8');
+const mark = logo.slice(logo.indexOf('<defs>'), logo.indexOf('</svg>'));
+const bursts: [number, number, number, string][] = [
+  [128, 182, 109, '#ff805c'],
+  [1020, 145, 132, '#ae72ff'],
+  [920, 460, 68, '#fa6385'],
+];
+---
+
+<div class="greeting" role="img" aria-label="Funput chúc mừng năm mới 2027">
+  <div class="art">
+    <svg viewBox="0 0 1200 630" fill="none" aria-hidden="true">
+      <defs>
+        <linearGradient id="silk">
+          <stop stop-color="#ff9851" />
+          <stop offset=".33" stop-color="#ff3092" />
+          <stop offset=".7" stop-color="#9336ff" />
+          <stop offset="1" stop-color="#188dff" />
+        </linearGradient>
+        <path id="spark" d="M0-16 Q1-1 12 0 Q1 1 0 16 Q-1 1-12 0 Q-1-1 0-16" />
+        <g id="burst">
+          {Array.from({ length: 32 }, (_, i) => (
+            <path
+              transform={`rotate(${i * 11.25})`}
+              d={i % 2 ? 'M0 25V56M0 65V68' : 'M0 42V85M0 94V97'}
+              stroke-width="2.4"
+              stroke-linecap="round"
+            />
+          ))}
+        </g>
+      </defs>
+      {bursts.map(([x, y, r, color], i) => (
+        <g transform={`translate(${x} ${y}) scale(${r / 100})`} stroke={color}>
+          <use href="#burst" class="fire" style={`--wait:${i * 0.47}s`} />
+        </g>
+      ))}
+      <g stroke="url(#silk)" class="silk">
+        {Array.from({ length: 21 }, (_, i) => (
+          <path
+            opacity={0.66 - i * 0.023}
+            stroke-width={i === 0 ? 3 : 1.3}
+            d={`M-30 ${355 + i * 10} C230 ${620 + i * 8} 340 ${577 - i * 5} 630 ${535 + i * 4} S1010 ${631 + i * 5} 1250 ${228 + i * 12}`}
+          />
+        ))}
+      </g>
+      {Array.from({ length: 43 }, (_, i) => (
+        <use
+          href="#spark"
+          transform={`translate(${(i * 217 + 52) % 1180} ${i % 2 ? 30 + ((i * 47) % 115) : 470 + ((i * 71) % 152)}) scale(${i % 5 === 0 ? 1 : 0.38})`}
+          fill={i % 3 ? '#ffad4c' : '#bb74ff'}
+          opacity=".8"
+        />
+      ))}
+      <use href="#spark" x="181" y="359" fill="#ff8652" />
+      <use href="#spark" x="1008" y="305" fill="#a35aff" />
+    </svg>
+    <div class="wish">Chúc mừng năm mới</div>
+    <div class="year">
+      2
+      <span>
+        0<svg class="mark" viewBox="0 0 1024 1024" aria-hidden="true" set:html={mark} />
+      </span>
+      27
+    </div>
+    <div class="signature">Funput</div>
+  </div>
+</div>
+<style>
+  .greeting {
+    container-type: inline-size;
+    overflow: hidden;
+    border-radius: 24px;
+  }
+  .art {
+    position: relative;
+    aspect-ratio: 1200/630;
+    isolation: isolate;
+    background:
+      radial-gradient(ellipse at 7% 85%, #ffcd9899, transparent 53%),
+      radial-gradient(ellipse at 99% 30%, #e0c8ff, transparent 58%),
+      linear-gradient(125deg, #fff5de, #fff0f6 50%, #cadbff);
+    color: #462550;
+    text-align: center;
+    font-family: var(--font-display);
+    font-weight: 800;
+  }
+  :global([data-theme='dark']) .art {
+    background:
+      radial-gradient(ellipse at 5% 90%, #962d647a, transparent 55%),
+      radial-gradient(ellipse at 95% 15%, #462081, transparent 70%),
+      linear-gradient(155deg, #201636, #0f1235);
+    color: #fff0cd;
+  }
+  .art > svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    z-index: -1;
+  }
+  .wish,
+  .signature,
+  .year {
+    position: absolute;
+    width: 100%;
+    line-height: 1;
+  }
+  .wish {
+    top: 18%;
+    font-size: 4.2cqw;
+    letter-spacing: -0.045em;
+  }
+  .year {
+    top: 29%;
+    font-size: 23cqw;
+    letter-spacing: -0.085em;
+    padding-right: 1.5cqw;
+    background: linear-gradient(
+      116deg,
+      #ffb636 17%,
+      #ff387e 34%,
+      #ce12cb 49%,
+      #7435ff 65%,
+      #15bfff 82%
+    );
+    background-clip: text;
+    color: transparent;
+    filter: drop-shadow(0 0.65cqw 0 #fff5) drop-shadow(0 1cqw 1.8cqw #9e327927);
+  }
+  .year span {
+    position: relative;
+  }
+  .mark {
+    position: absolute;
+    top: 41%;
+    left: 27%;
+    width: 54%;
+  }
+  .signature {
+    top: 76%;
+    font-size: 3.5cqw;
+    letter-spacing: -0.05em;
+  }
+  .fire {
+    opacity: 0.85;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .playing .fire {
+      animation: bloom 2.7s var(--wait) both;
+    }
+    .playing .silk {
+      animation: drift 10s ease-in-out infinite;
+    }
+    .playing .mark :global(path) {
+      animation: fold 0.9s ease-out both;
+    }
+    .mark :global(path:nth-of-type(2)) {
+      --from: translate(360px, -290px) rotate(18deg);
+    }
+    .mark :global(path:nth-of-type(3)) {
+      --from: translate(-300px, 80px);
+    }
+    .mark :global(path:nth-of-type(4)) {
+      --from: translate(150px, 340px);
+    }
+  }
+  @keyframes fold {
+    from {
+      transform: var(--from, none);
+      opacity: 0;
+    }
+  }
+  @keyframes bloom {
+    0% {
+      transform: scale(0.12);
+      opacity: 0;
+    }
+    35% {
+      opacity: 1;
+    }
+    75% {
+      transform: scale(1.08);
+      opacity: 0.35;
+    }
+    100% {
+      transform: scale(1);
+      opacity: 0.85;
+    }
+  }
+  @keyframes drift {
+    0%,
+    100% {
+      transform: translateY(0);
+    }
+    50% {
+      transform: translateY(-19px);
+    }
+  }
+</style>
+<script>
+  const observer = new IntersectionObserver(
+    ([entry]) => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('playing');
+        observer.disconnect();
+      }
+    },
+    { threshold: 0.25 },
+  );
+  const card = document.querySelector('.greeting');
+  if (card) observer.observe(card);
+</script>
