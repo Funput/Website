@@ -32,6 +32,7 @@ Funput runs on:
 - [Funput for Linux](https://funput.app/linux/): Vietnamese input method for Fcitx5 and IBus; Ubuntu, Debian, Fedora, openSUSE and Arch on x86-64.
 - [Funput for iOS](https://funput.app/ios/): Vietnamese keyboard for iPhone and iPad; App Store ID 6788829996.
 - [Funput for Android](https://funput.app/android/): Vietnamese keyboard for phones and tablets; Google Play package app.funput.funput.
+- [Happy New Year 2027](https://funput.app/blog/chao-nam-moi-2027/): A thank-you note to the Funput community and details of the 50-code Tuế Nguyệt giveaway for iOS users.
 - [Introducing Funput](https://funput.app/blog/funput-la-gi/): Vietnamese introduction to Funput, Telex/VNI, supported devices and official downloads.
 - [Telex, VNI and advanced Telex](https://funput.app/blog/telex-vni-va-telex-nang-cao/): Vietnamese typing guide with key mappings, examples and Funput advanced Telex shortcuts.
 - [Practice typing Vietnamese with VNI](https://funput.app/blog/cach-go-vni/): Vietnamese-language guide with a VNI number-key chart, progressive typing exercises and answers.

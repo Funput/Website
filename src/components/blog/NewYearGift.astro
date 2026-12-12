@@ -1,0 +1,193 @@
+---
+import { FUNPUT_CONSTANTS } from '../../lib/constants';
+interface Props {
+  steps?: boolean;
+}
+const instructions = [
+  [
+    'Chụp màn hình',
+    'Mở Funput trên iOS hoặc phần cài đặt bàn phím Funput rồi chụp màn hình.',
+    'M3 7h4l2-3h6l2 3h4v13H3z M16 13a4 4 0 1 1-8 0 4 4 0 1 1 8 0',
+  ],
+  [
+    'Gửi ảnh',
+    'Gửi ảnh qua tin nhắn riêng cho Fanpage Funput trên Facebook.',
+    'M21 3 3 10l8 3 3 8zM11 13 21 3',
+  ],
+  [
+    'Nhận mã',
+    'Sau khi xác nhận ảnh hợp lệ, Funput sẽ gửi mã và hướng dẫn đổi mã ngay trong cuộc trò chuyện.',
+    'M3 6h18v4a2 2 0 0 0 0 4v4H3v-4a2 2 0 0 0 0-4zM9 12l2 2 4-4',
+  ],
+];
+---
+
+{Astro.props.steps ? (
+  <div class="claim">
+    <ol>
+      {instructions.map(([title, text, path], index) => (
+        <li>
+          <div>
+            <svg
+              viewBox="0 0 24 24"
+              width="26"
+              height="26"
+              stroke="currentColor"
+              stroke-width="1.6"
+              stroke-linejoin="round"
+              stroke-linecap="round"
+              fill="none"
+              aria-hidden="true"
+            >
+              <path d={path} />
+            </svg>
+            0{index + 1}
+          </div>
+          <strong>{title}</strong>
+          {text}
+        </li>
+      ))}
+    </ol>
+    <a href={FUNPUT_CONSTANTS.FACEBOOK_URL}>
+      Nhắn tin nhận quà <span aria-hidden="true">↗</span>
+    </a>
+  </div>
+) : (
+  <div class="voucher" aria-hidden="true">
+    <div class="stub">
+      <b>50</b>mã quà tặng
+    </div>
+    <div class="name">
+      Tuế Nguyệt<small>Âm lịch Việt Nam</small>
+    </div>
+    <svg viewBox="0 0 220 240" fill="none">
+      <defs>
+        <linearGradient id="gold" x2="1" y2="1">
+          <stop stop-color="#ffffde" />
+          <stop offset="1" stop-color="#ffb756" />
+        </linearGradient>
+      </defs>
+      <g transform="rotate(10 117 140)">
+        <rect
+          x="39"
+          y="56"
+          width="143"
+          height="152"
+          rx="22"
+          fill="#1b0d45"
+          stroke="#d6baff"
+          stroke-width="3"
+        />
+        <path
+          d="M39 97H182M74 40v29m71-29v29"
+          stroke="#d6baff"
+          stroke-width="6"
+          stroke-linecap="round"
+        />
+        <path d="M108 112a40 40 0 1 0 40 46 36 36 0 0 1-40-46" fill="url(#gold)" />
+        <path d="M136 112q0 16 14 16-14 0-14 15 0-15-14-15 14 0 14-16" fill="#ffe1a1" />
+      </g>
+      <path
+        d="M24 24v26M11 37h26m148 144v34m-17-17h34"
+        stroke="#ffda90"
+        stroke-width="3"
+        stroke-linecap="round"
+      />
+    </svg>
+  </div>
+)}
+<style>
+  .voucher {
+    display: flex;
+    align-items: center;
+    position: relative;
+    container-type: inline-size;
+    border-radius: 18px;
+    background:
+      radial-gradient(circle at 81% 24%, #714298, transparent 39%),
+      linear-gradient(115deg, #271748, #16112f);
+    color: #fff6df;
+    mask:
+      radial-gradient(circle at 28% 0, transparent 8px, black 9px) intersect,
+      radial-gradient(circle at 28% 100%, transparent 8px, black 9px);
+  }
+  .stub {
+    width: 28%;
+    text-align: center;
+    font-size: 3.1cqw;
+    padding-block: 5cqw;
+    border-right: 2px dashed #ffebcb63;
+    color: #ffdb98;
+  }
+  .stub b {
+    display: block;
+    font: 800 12cqw/1.1 var(--font-display);
+    letter-spacing: -0.065em;
+  }
+  .name {
+    padding-left: 5cqw;
+    font: 800 6.3cqw/1.2 var(--font-display);
+    letter-spacing: -0.055em;
+  }
+  small {
+    display: block;
+    font: 400 3.3cqw/1.8 var(--font-sans);
+    letter-spacing: 0;
+  }
+  .voucher svg {
+    position: absolute;
+    width: 25%;
+    right: 2%;
+  }
+  .claim {
+    container-type: inline-size;
+  }
+  .claim ol {
+    list-style: none;
+    display: grid;
+    gap: 12px;
+    padding: 0;
+  }
+  .claim li {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    padding: 20px;
+    font-size: 14px;
+    line-height: 1.7;
+    margin: 0;
+  }
+  .claim li div {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: var(--link);
+    font-weight: 600;
+  }
+  .claim strong {
+    display: block;
+    margin: 15px 0 5px;
+    font-size: 17px;
+  }
+  .claim a {
+    display: inline-flex;
+    gap: 24px;
+    align-items: center;
+    padding: 12px 22px;
+    background: var(--action);
+    color: var(--on-action);
+    border-radius: 30px;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 15px;
+  }
+  .claim a:hover {
+    background: var(--action-hover);
+    color: var(--on-action);
+  }
+  @container (min-width:600px) {
+    .claim ol {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+</style>
