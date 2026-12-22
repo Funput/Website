@@ -1,6 +1,7 @@
 ---
 import { render } from 'astro:content';
 import NewYearCard from '../../components/blog/NewYearCard.astro';
+import UbuntuCover from '../../components/blog/UbuntuCover.astro';
 import ReadingLayout from '../../layouts/ReadingLayout.astro';
 import { getPublishedPosts } from '../../lib/blog';
 import type { BlogPost } from '../../lib/blog';
@@ -39,5 +40,6 @@ const formatDate = (date: Date) =>
   article
 >
   {post.id === 'chao-nam-moi-2027' && <NewYearCard slot="cover" />}
+  {post.id === 'cai-bo-go-tieng-viet-ubuntu' && <UbuntuCover slot="cover" />}
   <Content />
 </ReadingLayout>

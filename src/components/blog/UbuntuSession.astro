@@ -1,0 +1,66 @@
+---
+interface Props {
+  session: 'wayland' | 'x11';
+}
+const { session } = Astro.props;
+---
+
+<details name="ubuntu-session">
+  <summary>
+    <span>{session === 'wayland' ? 'GNOME trên Wayland' : 'X11'}</span>
+    <span class="output">{session === 'wayland' ? 'wayland\nubuntu:GNOME' : 'x11'}</span>
+  </summary>
+  <div>
+    <slot />
+  </div>
+</details>
+
+<style>
+  details {
+    margin-block: 12px;
+    border: 1px solid var(--example-border);
+    border-radius: 12px;
+    background: var(--card);
+  }
+  summary {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px 14px;
+    padding: 16px 18px;
+    border-radius: 11px;
+    background: var(--sage);
+    color: var(--ink);
+    font-weight: 600;
+    cursor: pointer;
+  }
+  summary::-webkit-details-marker {
+    display: none;
+  }
+  summary::before {
+    content: '+';
+    color: var(--link);
+    font-size: 21px;
+    line-height: 1;
+  }
+  details[open] summary {
+    border-radius: 11px 11px 0 0;
+  }
+  details[open] summary::before {
+    content: '−';
+  }
+  .output {
+    margin-left: auto;
+    white-space: pre-line;
+    color: var(--example-label);
+    font: 13px/1.6 monospace;
+  }
+  div {
+    padding-inline: clamp(12px, 3vw, 22px);
+  }
+  @media print {
+    details::details-content {
+      content-visibility: visible;
+    }
+  }
+</style>

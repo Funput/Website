@@ -1,0 +1,93 @@
+<svg
+  viewBox="0 0 660 428"
+  role="img"
+  aria-label="Gõ c h a o rồi nhấn f trong Telex để thêm dấu huyền vào chữ chào."
+  class="ubuntu-cover"
+>
+  <defs>
+    <linearGradient id="ubuntu-paper" x1="0" y1="1" x2=".94" y2=".06">
+      <stop stop-color="#351537" />
+      <stop offset=".48" stop-color="#812457" />
+      <stop offset="1" stop-color="#ff682d" />
+    </linearGradient>
+    <linearGradient id="ubuntu-key" x2="0" y2="1">
+      <stop stop-color="#fffefb" />
+      <stop offset="1" stop-color="#f7efe4" />
+    </linearGradient>
+    <pattern id="ubuntu-dots" width="15" height="15" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1.2" fill="#fff" opacity=".2" />
+    </pattern>
+  </defs>
+  <rect width="660" height="428" fill="url(#ubuntu-paper)" />
+  <path d="M0 0h415L0 340z" fill="#260b2e" opacity=".22" />
+  <path d="M660 80 248 428h412z" fill="#fe6035" opacity=".3" />
+  <path d="M660 206 395 428h265z" fill="#ffab61" opacity=".28" />
+  <path d="M0 138 168 0H0zM660 270 475 428h185z" fill="url(#ubuntu-dots)" />
+  <g fill="none" stroke="#ffd6b4" opacity=".28">
+    <circle cx="336" cy="210" r="298" />
+    <circle cx="336" cy="210" r="280" />
+  </g>
+  <g transform="translate(85 60)" class="editor">
+    <rect width="490" height="228" fill="#fffaf1" rx="19" />
+    <path fill="#301b30" d="M0 19Q0 0 19 0H471Q490 0 490 19V49H0Z" />
+    <image href="/funput.svg" x="18" y="11" width="26" height="27" />
+    <g font-size="17" font-weight="600" fill="#fff7e9">
+      <text x="240" y="31" text-anchor="end">
+        Funput
+      </text>
+      <path d="M252 16v17" stroke="#ab8fa3" />
+      <text x="264" y="31">
+        Telex
+      </text>
+    </g>
+    <path
+      d="M394 28h10m15-8h10v10h-10zM451 19l11 11m-11 0 11-11"
+      fill="none"
+      stroke="#ffeadb"
+      stroke-width="1.8"
+    />
+    <text
+      x="236"
+      y="163"
+      text-anchor="middle"
+      font-size="80"
+      font-weight="700"
+      letter-spacing="-4"
+      fill="#301b30"
+    >
+      Xin ch<tspan fill="#cf401c">à</tspan>o
+    </text>
+    <path d="M411 96V174" stroke="#e94e25" stroke-width="4" />
+  </g>
+  {['c', 'h', 'a', 'o', 'f'].map((key, i) => (
+    <g class="key" transform={`translate(${122 + i * 85} ${i === 4 ? 284 : 276})`}>
+      <rect width="76" height="81" rx="14" fill={i === 4 ? '#962613' : '#bdaba4'} />
+      <rect width="76" height="71" rx="14" fill={i === 4 ? '#ee5224' : 'url(#ubuntu-key)'} />
+      <text
+        x="38"
+        y="48"
+        font-size="35"
+        font-weight="600"
+        fill={i === 4 ? 'white' : '#3a2339'}
+        text-anchor="middle"
+      >
+        {key}
+      </text>
+    </g>
+  ))}
+</svg>
+
+<style>
+  .ubuntu-cover {
+    display: block;
+    width: 100%;
+    border-radius: 18px;
+    font-family: var(--font-sans);
+  }
+  .editor {
+    filter: drop-shadow(0 12px 15px #27052452);
+  }
+  .key {
+    filter: drop-shadow(0 7px 5px #23051e59);
+  }
+</style>

@@ -1,0 +1,208 @@
+---
+title: 'Cách cài bộ gõ tiếng Việt trên Ubuntu'
+seoTitle: 'Cài bộ gõ tiếng Việt trên Ubuntu với Fcitx5 hoặc IBus | Funput'
+description: 'Cài Funput với Fcitx5 hoặc IBus trên Ubuntu. Làm theo các bước cho Wayland hay X11, chọn Telex hoặc VNI rồi gõ thử ngay trong bài.'
+pubDate: 2026-12-22
+tags:
+  - linux
+  - ubuntu
+  - huong-dan
+---
+
+import UbuntuSession from '../../components/blog/UbuntuSession.astro';
+import UbuntuTerminal from '../../components/blog/UbuntuTerminal.astro';
+import UbuntuTypingCheck from '../../components/blog/UbuntuTypingCheck.astro';
+
+Mở **Text Editor** trên Ubuntu. Gõ `xin chaof` nếu bạn quen Telex, hoặc `xin chao2` nếu bạn dùng VNI, rồi nhấn phím cách. Nếu màn hình vẫn hiện nguyên các phím bạn vừa gõ, hãy thử cài [Funput cho Linux](/linux/) theo các bước dưới đây.
+
+## Chọn Fcitx5 hay IBus?
+
+Funput đặt dấu tiếng Việt khi bạn gõ. Fcitx5 và IBus là hai cách để đưa chữ đã có dấu vào ứng dụng. Bạn chỉ cần chọn **một** trong hai cách cài.
+
+- **Fcitx5** phù hợp nếu máy đã dùng Fcitx5 hoặc bạn thường soạn văn bản trong WPS Office. Nếu cài lần đầu, bạn sẽ cần đăng xuất một lần.
+- **IBus** tiện hơn nếu bạn muốn tiếp tục chuyển bàn phím trong mục **Nguồn nhập** của Ubuntu GNOME. Sau khi thêm kho bên dưới, đi thẳng đến [cài với IBus](#cài-với-ibus).
+
+Nếu Text Editor đã hiện **xin chào** mà trình duyệt hay trình soạn mã vẫn mất dấu, hãy [kiểm tra Chrome hoặc VS Code](/blog/khong-go-duoc-tieng-viet-ubuntu/) trước khi đổi bộ gõ.
+
+## Thêm kho Funput vào Ubuntu
+
+Kho phần mềm giúp Ubuntu tìm đúng gói cài đặt và nhận các bản cập nhật sau này. Nếu đã thêm `repo.funput.app`, bạn có thể chuyển đến [Fcitx5](#cài-với-fcitx5) hoặc [IBus](#cài-với-ibus).
+
+Nhấn **Ctrl + Alt + T** để mở Terminal. Sao chép cả khối lệnh dưới đây, dán bằng **Ctrl + Shift + V** rồi nhấn **Enter**. Khi `sudo` hỏi mật khẩu, cứ nhập mật khẩu đăng nhập và nhấn **Enter** dù không thấy ký tự nào hiện ra.
+
+<UbuntuTerminal label="Thêm kho">
+
+```bash
+sudo install -d /usr/share/keyrings
+curl -fsSL https://repo.funput.app/funput.asc | sudo tee /usr/share/keyrings/funput.asc >/dev/null
+sudo tee /etc/apt/sources.list.d/funput.sources >/dev/null <<'REPO'
+Types: deb
+URIs: https://repo.funput.app/deb
+Suites: ./
+Signed-By: /usr/share/keyrings/funput.asc
+REPO
+sudo apt update
+```
+
+</UbuntuTerminal>
+
+Đợi `apt update` chạy xong. Nếu thấy `curl: command not found`, chạy `sudo apt install curl` rồi làm lại bước trên. Nếu APT báo lỗi, hãy [kiểm tra kho và các gói phụ thuộc](https://docs.funput.app/docs/install/linux/troubleshooting/#apt-dependency-error) trước khi tiếp tục.
+
+## Cài với Fcitx5
+
+### 1. Cài gói Funput
+
+<UbuntuTerminal label="Fcitx5">
+
+```bash
+sudo apt install funput
+```
+
+</UbuntuTerminal>
+
+Nếu bạn đã dùng Fcitx5 để gõ ngôn ngữ khác, hãy giữ nguyên cấu hình đang chạy. Lưu công việc, đăng xuất rồi đăng nhập lại để Fcitx5 nạp Funput và chuyển đến [bước 3](#3-thêm-funput-vào-fcitx5).
+
+### 2. Chọn cách khởi động Fcitx5
+
+Hai máy cùng chạy Ubuntu có thể dùng hai kiểu phiên đăng nhập khác nhau. Mở Terminal ngay trên màn hình làm việc của bạn và chạy hai dòng sau.
+
+<UbuntuTerminal label="Kiểm tra phiên">
+
+```bash
+echo "$XDG_SESSION_TYPE"
+echo "$XDG_CURRENT_DESKTOP"
+```
+
+</UbuntuTerminal>
+
+Nếu dòng đầu là `wayland` và dòng sau có chữ `GNOME`, mở mục **GNOME trên Wayland**. Nếu dòng đầu là `x11`, chỉ làm theo mục **X11**.
+
+<UbuntuSession session="wayland">
+
+**Cho Fcitx5 chạy mỗi khi đăng nhập.** Lệnh dưới đây giữ lại tệp tự khởi động nếu bạn đã có sẵn.
+
+<UbuntuTerminal label="Tự khởi động">
+
+```bash
+mkdir -p ~/.config/autostart
+cp -n /usr/share/applications/org.fcitx.Fcitx5.desktop ~/.config/autostart/
+```
+
+</UbuntuTerminal>
+
+**Thiết lập cho ứng dụng.** Mở thư mục `~/.config/environment.d` bằng cách nhấn **Ctrl + L** trong ứng dụng Tệp rồi dán đường dẫn. Nếu đã có `fcitx5.conf`, hãy mở tệp và sửa hoặc thêm hai dòng bắt đầu bằng `XMODIFIERS` và `QT_IM_MODULE` như bên dưới. Giữ các thiết lập khác và để trống `GTK_IM_MODULE` cho phiên này.
+
+Nếu chưa có thư mục hoặc tệp, chạy khối lệnh sau. Lệnh sẽ dừng trước khi ghi đè tệp có sẵn.
+
+<UbuntuTerminal label="Wayland">
+
+```bash
+mkdir -p ~/.config/environment.d
+(
+  set -C
+  cat > ~/.config/environment.d/fcitx5.conf <<'CONF'
+XMODIFIERS=@im=fcitx
+QT_IM_MODULE=fcitx
+CONF
+)
+```
+
+</UbuntuTerminal>
+
+Nếu không thấy khung chữ đang gõ trong WPS Office hoặc ô tìm kiếm của GNOME, hãy cài thêm tiện ích [Input Method Panel (Kimpanel)](https://extensions.gnome.org/extension/261/kimpanel/).
+
+</UbuntuSession>
+
+<UbuntuSession session="x11">
+
+Dùng công cụ `im-config` của Ubuntu để chọn Fcitx5 cho lần đăng nhập tiếp theo.
+
+<UbuntuTerminal label="X11">
+
+```bash
+im-config -n fcitx5
+```
+
+</UbuntuTerminal>
+
+Nếu Terminal báo không tìm thấy `im-config`, chạy `sudo apt install im-config` rồi thử lại lệnh trên.
+
+</UbuntuSession>
+
+Nếu bạn dùng Kubuntu và thấy `wayland` cùng `KDE`, hãy [bật Fcitx5 trong Virtual Keyboard của KDE Plasma](/blog/khong-go-duoc-tieng-viet-kde-plasma-wayland/#không-thấy-funput-trong-danh-sách).
+
+> **Lưu công việc rồi đăng xuất và đăng nhập lại.** Chỉ đóng Terminal sẽ không nạp cấu hình mới. Bạn có thể đánh dấu trang này để quay lại bước 3.
+
+### 3. Thêm Funput vào Fcitx5
+
+1. Mở **Fcitx 5 Configuration** từ danh sách ứng dụng hoặc chạy `fcitx5-configtool`.
+2. Ở cột bên phải, bỏ chọn **Only Show Current Language** để thấy cả những ngôn ngữ khác. Gõ `funput` vào ô tìm kiếm.
+3. Chọn **Funput** trong nhóm **Vietnamese** rồi nhấn mũi tên **←** để đưa Funput sang cột bên trái. Bấm **Apply** hoặc **OK**.
+4. Mở lại **Text Editor**. Từ biểu tượng Fcitx5 gần đồng hồ, chọn **Funput**.
+
+Khi đã thấy Funput trong danh sách bên trái, bạn có thể [chọn Telex hoặc VNI](#chọn-telex-hoặc-vni) ngay. Bỏ qua phần IBus bên dưới.
+
+## Cài với IBus
+
+Nếu đang dùng **Nguồn nhập** của GNOME, bạn có thể thêm Funput ngay cạnh bàn phím tiếng Anh. Sau khi [thêm kho](#thêm-kho-funput-vào-ubuntu), cài gói `funput-ibus` và khởi động lại IBus.
+
+<UbuntuTerminal label="IBus">
+
+```bash
+sudo apt install funput-ibus && ibus restart
+```
+
+</UbuntuTerminal>
+
+1. Vào **Settings → Keyboard** (Cài đặt → Bàn phím). Trong **Input Sources** (Nguồn nhập), bấm **Add Input Source** hoặc dấu **+**.
+2. Chọn **Vietnamese**. Nếu chưa thấy, bấm dấu ba chấm ở cuối danh sách rồi tìm lại.
+3. Chọn **Vietnamese (Funput)** và bấm **Add**.
+4. Mở **Text Editor**, nhấn **Super + Space** để chuyển sang Funput. Phím **Super** thường có logo Windows.
+
+Nếu danh sách chưa cập nhật, đóng rồi mở lại Cài đặt. Bạn cũng có thể đăng xuất và đăng nhập lại để IBus nhận bộ gõ mới.
+
+## Chọn Telex hoặc VNI
+
+Mở ứng dụng **Funput** từ danh sách ứng dụng của Ubuntu, chọn **Cách gõ → Phương thức**. Hãy chọn theo cách bạn vẫn đặt dấu khi nhắn tin.
+
+- **Telex** dùng chữ cái. Gõ `chaof`, phím `f` thêm dấu huyền.
+- **VNI** dùng chữ số. Gõ `chao2`, phím `2` cũng thêm dấu huyền.
+
+<figure>
+  <img
+    src="/brand/screenshots/linux.png"
+    width="960"
+    height="878"
+    loading="lazy"
+    alt="Cửa sổ Funput trên Linux, mục Cách gõ đang chọn Telex. Tùy chọn VNI nằm dưới Telex nâng cao."
+  />
+  <figcaption>
+    Trong mục Cách gõ, bạn có thể chuyển từ Telex sang VNI mà không cần cài lại Funput.
+  </figcaption>
+</figure>
+
+Khi đang chọn Funput, nhấn <kbd>Ctrl</kbd> + <kbd>{'`'}</kbd> để bật hoặc tắt tiếng Việt. Bạn có thể đổi tổ hợp này trong **Funput → Phím tắt**. Với IBus, **Super + Space** đổi nguồn nhập của GNOME, còn phím tắt của Funput chỉ đổi chế độ gõ.
+
+## Gõ thử tiếng Việt
+
+Quay lại **Text Editor**, gõ lại câu lúc đầu rồi nhấn phím cách. Khi đã thấy **xin chào**, thử thêm một lần trong ô dưới đây để kiểm tra trình duyệt. Hai nút **Telex** và **VNI** trong ô thử chỉ thay đổi câu mẫu. Để đổi kiểu gõ, hãy mở lại Funput.
+
+<UbuntuTypingCheck />
+
+Nếu cả hai nơi đều hiện **xin chào**, hãy thử gõ tên của bạn trong ứng dụng thường dùng. Khi cần xem lại cách gõ dấu, bạn có thể mở [bảng phím Telex và VNI](/blog/telex-vni-va-telex-nang-cao/).
+
+## Câu hỏi thường gặp
+
+### Vì sao tìm mãi vẫn không thấy Funput?
+
+Nếu cài gói `funput`, hãy tìm Funput trong **Fcitx 5 Configuration**. Nếu cài `funput-ibus`, hãy tìm trong **Nguồn nhập** của GNOME. Nếu thiếu cửa sổ cấu hình Fcitx5, cài bằng `sudo apt install fcitx5-config-qt` rồi mở lại. [Kiểm tra khi Funput chưa xuất hiện](https://docs.funput.app/docs/install/linux/troubleshooting/#not-listed)
+
+### Vì sao vẫn thấy nguyên chữ chaof hoặc chao2?
+
+Kiểm tra bạn đã chọn **Funput** trong cửa sổ đang gõ và kiểu gõ có khớp với câu mẫu chưa. Trên Fcitx5, logo Funput có màu khi bật tiếng Việt và chuyển trắng khi tắt. Nếu logo trắng, dùng phím tắt trong **Funput → Phím tắt** rồi gõ lại.
+
+### Text Editor gõ đúng nhưng Chrome hoặc VS Code mất dấu thì sao?
+
+Giữ nguyên cấu hình bộ gõ và [kiểm tra riêng Chrome hoặc VS Code trên Ubuntu](/blog/khong-go-duoc-tieng-viet-ubuntu/). Nếu phím bị lặp ở mọi nơi, hãy [kiểm tra xem Fcitx5 và IBus có cùng nhận phím không](https://docs.funput.app/docs/install/linux/troubleshooting/#two-frameworks).
+
+Các bước cài đặt dựa trên hướng dẫn [Funput với Fcitx5](https://docs.funput.app/docs/install/linux/fcitx5/) và [Funput với IBus](https://docs.funput.app/docs/install/linux/ibus/). Tên nút có thể khác đôi chút tùy phiên bản và ngôn ngữ giao diện Ubuntu.
