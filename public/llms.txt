@@ -49,6 +49,7 @@ Funput runs on:
 - [Blog](https://funput.app/blog/): Published updates from Funput.
 - [Move from Windows to Linux](https://funput.app/blog/chuyen-windows-sang-linux-go-tieng-viet/): Keep familiar Telex/VNI typing with Funput, configure Fcitx5 or IBus and verify everyday workflows.
 - [A modern Vietnamese input method for Linux](https://funput.app/blog/bo-go-tieng-viet-linux-hien-dai/): Funput features, package updates, maintenance evaluation and practical migration checks.
+- [Set up Vietnamese typing on Ubuntu](https://funput.app/blog/cai-bo-go-tieng-viet-ubuntu/): Install Funput with Fcitx5 or IBus, configure GNOME on Wayland or X11, and test Telex or VNI in Text Editor and the browser.
 - [Choose a Vietnamese input method](https://funput.app/blog/chon-bo-go-tieng-viet/): Device compatibility, Telex/VNI, practical typing checks and official Funput downloads.
 - [Set up Funput on Android](https://funput.app/blog/cai-ban-phim-tieng-viet-android/): Enable and select the keyboard, choose Telex/VNI, adjust layout and troubleshoot setup.
 - [Unicode, TCVN3 and VNI-Windows](https://funput.app/blog/unicode-tcvn3-vni-windows/): Distinguish typing methods, encodings and fonts; convert Vietnamese text with Funput desktop.
