@@ -1,0 +1,207 @@
+---
+import TetPetalGradients from './TetPetalGradients.astro';
+---
+
+<!-- Separate brush strokes reproduce the five Telex states T, Te, Tê, Têt, Tết. -->
+<svg class="ink" viewBox="0 0 360 305" role="img" aria-label="Tết" lang="vi">
+  <defs>
+    <TetPetalGradients fillId="tet-accent-silk" edgeId="tet-accent-edge" />
+    <linearGradient id="tet-lacquer" x2=".22" y2="1">
+      <stop stop-color="#ff6928" />
+      <stop offset=".46" stop-color="#e62031" />
+      <stop offset="1" stop-color="#aa0937" />
+    </linearGradient>
+    <linearGradient id="tet-gilding" x2=".4" y2="1">
+      <stop stop-color="#fff9bd" />
+      <stop offset=".65" stop-color="#ffcd62" />
+      <stop offset="1" stop-color="#ff985d" />
+    </linearGradient>
+  </defs>
+  <g class="brush" stroke-linejoin="round" paint-order="stroke fill">
+    <g class="stroke" style="--time:.58s">
+      <path d="M65 246Q49 234 65 191L102 77L134 66Q120 93 92 206Q84 251 102 232Q83 265 65 246Z" />
+      <path d="M9 81C50 76 134 16 188 38Q202 46 195 59C145 44 55 106 25 112Q8 109 9 81Z" />
+    </g>
+    <path
+      class="stroke"
+      style="--time:.91s"
+      fill-rule="evenodd"
+      d="M123 190C120 151 178 97 205 126C226 149 184 182 151 190C146 222 199 199 232 160C216 202 142 257 125 209L100 212ZM153 174C184 162 196 141 188 139Q176 137 153 174Z"
+    />
+    <path
+      class="stroke"
+      style="--time:1.25s"
+      d="M146 117Q156 97 189 77Q205 82 216 108Q199 105 187 98Q165 106 146 117Z"
+    />
+    <path
+      class="stroke"
+      style="--time:1.55s"
+      d="M200 138Q211 123 243 113L268 56Q278 40 298 52L274 103Q307 94 337 95L328 102L337 103L265 126C198 282 329 117 349 154Q309 164 279 195C237 235 192 221 234 135L212 145Z"
+    />
+    <g class="accent">
+      <path d="M204 75Q212 56 226 34C239 18 254 37 240 49Q226 64 204 75Z" />
+    </g>
+    <path
+      class="finish"
+      d="M53 279C98 245 222 216 299 229L275 234L321 237C195 235 117 276 80 287Q61 292 53 279Z"
+    />
+  </g>
+  <path
+    class="falling"
+    d="M204 75C197 42 218 13 239 24C260 38 243 62 204 75Z"
+    fill="url(#tet-accent-silk)"
+    stroke="url(#tet-accent-edge)"
+    stroke-width="2"
+  />
+  <path
+    class="flare"
+    d="M226 0Q229 44 276 46Q229 49 226 93Q223 49 176 46Q223 44 226 0"
+    fill="#fff5b7"
+  />
+</svg>
+<style>
+  .ink {
+    display: none;
+    position: absolute;
+  }
+  :global(:is([data-tet='festival'], [data-tet='spring'])) .ink {
+    display: block;
+    left: 32%;
+    top: 56%;
+    width: 33%;
+    overflow: visible;
+    pointer-events: none;
+    filter: drop-shadow(0 4px 3px #9e253422);
+  }
+  .brush {
+    fill: url(#tet-lacquer);
+    stroke: #fff5da;
+    stroke-width: 10px;
+  }
+  :global([data-theme='dark']) .brush {
+    fill: url(#tet-gilding);
+    stroke: #801130;
+  }
+  .falling,
+  .flare {
+    opacity: 0;
+    transform-origin: 226px 46px;
+  }
+  @media screen and (prefers-reduced-motion: no-preference) {
+    :global([data-playing]) .brush {
+      animation: ink var(--tet-cycle) infinite;
+    }
+    :global([data-playing]) .stroke {
+      animation: press var(--tet-cycle) var(--time) ease-out infinite both;
+      transform-box: fill-box;
+      transform-origin: center;
+    }
+    :global([data-playing]) .falling {
+      animation: land var(--tet-cycle) cubic-bezier(0.32, 0.12, 0.52, 1) infinite;
+    }
+    :global([data-playing]) .accent {
+      animation: write var(--tet-cycle) infinite;
+    }
+    :global([data-playing]) .flare {
+      animation: glow var(--tet-cycle) infinite;
+    }
+    :global([data-playing]) .finish {
+      animation: swash var(--tet-cycle) infinite;
+    }
+    :global([data-tet-idle]) .ink * {
+      animation-play-state: paused;
+    }
+    @keyframes ink {
+      0%,
+      87%,
+      100% {
+        opacity: 0;
+      }
+      6%,
+      80% {
+        opacity: 1;
+      }
+    }
+    @keyframes press {
+      0%,
+      82%,
+      100% {
+        opacity: 0;
+        transform: translateY(10px) scale(0.73);
+      }
+      2% {
+        transform: scale(1.08);
+      }
+      3.3%,
+      81% {
+        opacity: 1;
+        transform: none;
+      }
+    }
+    @keyframes land {
+      0%,
+      6% {
+        transform: translate(-284px, -416px) rotate(44deg) scale(0.75);
+        opacity: 0;
+      }
+      10% {
+        opacity: 1;
+        transform: translate(-92px, -498px) rotate(-48deg) scale(1.16);
+      }
+      16% {
+        transform: translate(145px, -312px) rotate(-148deg) scale(0.72, 1);
+      }
+      21% {
+        transform: translate(30px, -137px) rotate(-264deg) scale(1, 0.65);
+      }
+      24.6% {
+        opacity: 1;
+      }
+      25.5%,
+      100% {
+        transform: translate(0, 0) rotate(-360deg);
+        opacity: 0;
+      }
+    }
+    @keyframes glow {
+      0%,
+      24% {
+        opacity: 0;
+        transform: scale(0);
+      }
+      26% {
+        opacity: 1;
+      }
+      31%,
+      100% {
+        opacity: 0;
+        transform: rotate(75deg) scale(1.65);
+      }
+    }
+    @keyframes write {
+      0%,
+      24.6% {
+        opacity: 0;
+      }
+      26%,
+      100% {
+        opacity: 1;
+      }
+    }
+    @keyframes swash {
+      0%,
+      26% {
+        clip-path: inset(0 100% 0 0);
+      }
+      32%,
+      100% {
+        clip-path: inset(0 -10% 0 -10%);
+      }
+    }
+  }
+  @media print {
+    .ink {
+      display: none !important;
+    }
+  }
+</style>

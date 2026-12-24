@@ -2,6 +2,9 @@
 import { readFileSync } from 'node:fs';
 import type { Locale } from '../lib/locales';
 import SantaHat from './SantaHat.astro';
+import TetBlossom from './tet/TetBlossom.astro';
+import TetLettering from './tet/TetLettering.astro';
+import TetEnvelope from './tet/TetEnvelope.astro';
 import { HOME_COPY } from '../lib/home-copy';
 
 interface Props {
@@ -139,7 +142,8 @@ const ribbons = [
         </svg>
       </a>
     </div>
-    <div class="stage">
+    <div class="stage" data-tet-stage>
+      <canvas class="fireworks" aria-hidden="true"></canvas>
       <svg class="mark" viewBox="38 0 1048 1048" aria-hidden="true">
         <defs>
           <Fragment set:html={gradients} />
@@ -182,6 +186,9 @@ const ribbons = [
           d="M852 62Q855 140 942 147Q855 150 852 232Q848 150 762 147Q848 140 852 62Z"
         />
       </svg>
+      <TetBlossom />
+      <TetLettering />
+      <TetEnvelope locale={locale} />
     </div>
   </div>
 </section>
@@ -291,6 +298,75 @@ const ribbons = [
   .stage {
     position: relative;
     aspect-ratio: 1;
+  }
+  .fireworks {
+    position: absolute;
+    inset: -12%;
+    width: 124%;
+    height: 124%;
+    pointer-events: none;
+    display: none;
+  }
+  :global([data-tet='festival']) .stage[data-playing] .fireworks {
+    display: block;
+  }
+  :global([data-tet]) .mark {
+    transform: translate(-6%, 2%) scale(0.81);
+  }
+  :global([data-tet]) .ribbon-hero {
+    --tet-cycle: 9s;
+    --cycle: var(--tet-cycle);
+  }
+  /* Use a smaller opening gesture so the ribbons stay clear of the packet. */
+  :global([data-tet]) .stage .leaf,
+  :global([data-tet]) .stage .spine {
+    animation: none;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    :global([data-tet]) .stage[data-playing] .leaf {
+      animation: settle var(--tet-cycle) ease-in-out var(--delay) infinite both;
+    }
+    :global([data-tet]) .stage[data-playing] .spine {
+      animation: connect var(--tet-cycle) infinite;
+    }
+    @keyframes settle {
+      0%,
+      100% {
+        opacity: 0.84;
+        transform: translate(calc(var(--x) * 0.38), calc(var(--y) * 0.38))
+          rotate(calc(var(--angle) * 0.44)) scale(0.88);
+      }
+      12% {
+        transform: scale(1.025);
+        opacity: 1;
+      }
+      17%,
+      84% {
+        transform: none;
+        opacity: 1;
+      }
+    }
+    @keyframes connect {
+      0%,
+      10%,
+      93%,
+      100% {
+        opacity: 0;
+      }
+      15%,
+      86% {
+        opacity: 1;
+      }
+    }
+  }
+  .stage[data-tet-idle] .mark *,
+  .stage[data-tet-idle]::before {
+    animation-play-state: paused !important;
+  }
+  @media print {
+    .fireworks {
+      display: none !important;
+    }
   }
   .stage::before {
     content: '';

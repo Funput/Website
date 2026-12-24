@@ -20,6 +20,12 @@ pnpm dev --background
 
 Open [http://localhost:4321](http://localhost:4321).
 
+### Preview Tết 2027
+
+On the dev server, open [New Year's Eve](http://localhost:4321/?tet=2027-02-05T23:59:52) to cross midnight in eight seconds or [mùng 1](http://localhost:4321/?tet=2027-02-06) to see the fireworks immediately. The animation loops while the hero is visible. The selector lets you explore all four chapters and the 17 daily envelopes in Vietnam time (UTC+7). Remove `?tet=…` to return to the real clock. The production build ignores this parameter.
+
+Run `node --experimental-strip-types --test scripts/tet-calendar.test.mjs` to check date boundaries and bilingual wishes.
+
 ## Scripts
 
 | Command             | Description                       |

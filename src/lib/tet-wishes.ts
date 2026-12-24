@@ -1,0 +1,105 @@
+// One shared sequence for both languages, from 23 tháng Chạp through mùng 10.
+export const TET_WISHES = [
+  {
+    word: 'Về',
+    meaning: 'Homecoming',
+    vi: 'Sau một năm gõ bao nhiêu dòng tin nhắn, mong bạn sớm được gõ câu “Con sắp về rồi!”.',
+    en: 'Of all the messages you type this year, may one of the next be “I’m on my way home!”',
+  },
+  {
+    word: 'Nhà',
+    meaning: 'Home',
+    vi: 'Chúc bạn luôn có một nơi mà chỉ cần nhắn “Tối nay về” là trên mâm đã có thêm đôi đũa.',
+    en: 'May you always have a place where “I’ll be home tonight” puts another pair of chopsticks on the table.',
+  },
+  {
+    word: 'Thương',
+    meaning: 'Affection',
+    vi: 'Mong câu “Thương cả nhà” bạn gõ rồi xóa mấy lần, hôm nay sẽ được gửi đi.',
+    en: 'That “Love you all” you’ve typed and erased a dozen times? May today be the day you hit send.',
+  },
+  {
+    word: 'Nhớ',
+    meaning: 'Remembrance',
+    vi: 'Chúc bạn vừa định nhắn cho người bạn cũ thì thấy tên người ấy hiện lên trên màn hình.',
+    en: 'May an old friend’s name light up your screen just as you reach out to them.',
+  },
+  {
+    word: 'Bếp',
+    meaning: 'Hearth',
+    vi: 'Mong một công thức viết vội trong nhóm gia đình cũng đủ mang hương Tết đến căn bếp của bạn.',
+    en: 'May a recipe dashed off in the family chat fill your kitchen with the scents of Tết.',
+  },
+  {
+    word: 'Gần',
+    meaning: 'Closeness',
+    vi: 'Dù cách nhau mấy múi giờ, chúc cả nhà vẫn kịp nâng ly cùng nhau qua một cuộc gọi.',
+    en: 'However many time zones lie between you, may the whole family raise a glass together on one call.',
+  },
+  {
+    word: 'Đủ',
+    meaning: 'Contentment',
+    vi: 'Chiều cuối năm, mong bạn gấp máy sớm. Việc có thể còn, nhưng người quanh mâm cơm đã đủ.',
+    en: 'May you close your laptop early on New Year’s Eve. Work can wait. Everyone’s at the table.',
+  },
+  {
+    word: 'An',
+    meaning: 'Peace',
+    vi: 'Mong những tin nhắn “Về đến nhà rồi” luôn đến trước khi bạn kịp lo.',
+    en: 'May every “I’m home safe” reach you before you start to worry.',
+  },
+  {
+    word: 'Duyên',
+    meaning: 'Serendipity',
+    vi: 'Mong một lời “Chào bạn” tình cờ mở đầu cho một câu chuyện thật dài.',
+    en: 'May a chance “Hello” start a conversation that lasts for years.',
+  },
+  {
+    word: 'Vui',
+    meaning: 'Joy',
+    vi: 'Chúc bạn có thật nhiều ngày vừa gõ “haha” vừa cười thành tiếng.',
+    en: 'May you laugh out loud as often as you type “haha”.',
+  },
+  {
+    word: 'Khỏe',
+    meaning: 'Health',
+    vi: 'Chúc bạn đôi tay khỏe để gõ, đôi chân khỏe để đi và thật nhiều ngày được nghỉ cả hai.',
+    en: 'Wishing you strong hands for typing, strong legs for exploring and plenty of days to rest both.',
+  },
+  {
+    word: 'Bền',
+    meaning: 'Perseverance',
+    vi: 'Mỗi ngày thêm một dòng, chúc bạn viết xong điều mình từng nghĩ dài quá, chắc chẳng làm nổi.',
+    en: 'One line a day, may you finish the piece you once thought was too long to write.',
+  },
+  {
+    word: 'Mở',
+    meaning: 'Possibility',
+    vi: 'Mong email đầu tiên bạn gửi sau Tết mở ra một cánh cửa mà bạn đã muốn bước qua từ lâu.',
+    en: 'May your first email after Tết open a door you’ve long wanted to walk through.',
+  },
+  {
+    word: 'Mơ',
+    meaning: 'Dreams',
+    vi: 'Chúc một dòng trong danh sách “Một ngày nào đó” của bạn sớm có ngày hẹn trên lịch.',
+    en: 'May something on your “Someday” list soon have a date on the calendar.',
+  },
+  {
+    word: 'May',
+    meaning: 'Luck',
+    vi: 'Chúc bạn gõ nhầm thì kịp sửa, gửi nhầm thì gặp đúng người dễ thương.',
+    en: 'May you catch every typo in time, and may every message sent by mistake land with someone kind.',
+  },
+  {
+    word: 'Sáng',
+    meaning: 'Inspiration',
+    vi: 'Mong ý tưởng hay nhất của bạn năm nay đến đúng lúc trong tay có sẵn bàn phím.',
+    en: 'May your best idea of the year arrive with a keyboard right at your fingertips.',
+  },
+  {
+    word: 'Lộc',
+    meaning: 'Prosperity',
+    vi: 'Chúc bạn gõ ít số khi thanh toán, đếm nhiều số khi nhận tiền. Mùng 10 rủng rỉnh nhé!',
+    en: 'May the sums you pay have fewer digits than the sums you receive. Here’s to a prosperous year!',
+  },
+] as const;
