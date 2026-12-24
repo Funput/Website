@@ -21,12 +21,12 @@ const { locale } = Astro.props;
         <stop offset=".5" stop-color="#ef2736" />
         <stop offset="1" stop-color="#a60833" />
       </linearGradient>
-      <linearGradient id="packet-mai" x2=".3" y2="1">
+      <linearGradient id="packet-blossom" x2=".3" y2="1">
         <stop stop-color="#fff59a" />
         <stop offset=".48" stop-color="#ffdc25" />
         <stop offset="1" stop-color="#ff9200" />
       </linearGradient>
-      <g id="packet-flower" fill="url(#packet-mai)">
+      <g id="packet-flower" fill="url(#packet-blossom)">
         {[0, 72, 144, 216, 288].map((deg) => (
           <path transform={`rotate(${deg})`} d="M0 1C-4-2-7-7-5-10C-3-14 4-14 5-9C6-5 3-1 0 1Z" />
         ))}
@@ -54,7 +54,7 @@ const { locale } = Astro.props;
         <use href="#packet-flower" transform="translate(56 26) rotate(20)" />
         <use href="#packet-flower" transform="translate(21 22) scale(.65)" />
         <use href="#packet-flower" transform="translate(78 40) scale(.65)" />
-        <ellipse transform="translate(75 8) rotate(51)" rx="3" ry="5" fill="url(#packet-mai)" />
+        <ellipse transform="translate(75 8) rotate(51)" rx="3" ry="5" fill="url(#packet-blossom)" />
       </g>
     </defs>
     <path d="M60 28C20-4 100-4 60 28" stroke="#c44123" stroke-width="5" />

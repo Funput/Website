@@ -1,6 +1,11 @@
+---
+import TetPetalGradients from './TetPetalGradients.astro';
+---
+
 <!-- Separate brush strokes reproduce the five Telex states T, Te, Tê, Têt, Tết. -->
 <svg class="ink" viewBox="0 0 360 305" role="img" aria-label="Tết" lang="vi">
   <defs>
+    <TetPetalGradients fillId="tet-accent-silk" edgeId="tet-accent-edge" />
     <linearGradient id="tet-lacquer" x2=".22" y2="1">
       <stop stop-color="#ff6928" />
       <stop offset=".46" stop-color="#e62031" />
@@ -44,8 +49,8 @@
   <path
     class="falling"
     d="M204 75C197 42 218 13 239 24C260 38 243 62 204 75Z"
-    fill="url(#mai-silk)"
-    stroke="url(#mai-edge)"
+    fill="url(#tet-accent-silk)"
+    stroke="url(#tet-accent-edge)"
     stroke-width="2"
   />
   <path

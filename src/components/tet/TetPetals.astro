@@ -79,8 +79,16 @@
 <script>
   const layer = document.querySelector<HTMLElement>('.tet-petals')!;
   const petal = layer.querySelector('template')!.content.firstElementChild!;
-  const mai = ['#ffbf12', '#ffdf39', '#ffa904', '#ffc727', '#ffe568', '#ffcf18', '#ffb927'];
-  const peach = ['#ff81af', '#ffacc4', '#ff6999', '#ff98a8', '#ff7599'];
+  const goldenPetalColors = [
+    '#ffbf12',
+    '#ffdf39',
+    '#ffa904',
+    '#ffc727',
+    '#ffe568',
+    '#ffcf18',
+    '#ffb927',
+  ];
+  const peachPetalColors = ['#ff81af', '#ffacc4', '#ff6999', '#ff98a8', '#ff7599'];
 
   function refreshPetals() {
     const { tet, tetIndex } = document.documentElement.dataset;
@@ -97,9 +105,9 @@
     for (let i = existing.length; i < count; i++) {
       const item = petal.cloneNode(true) as HTMLElement;
       const flower = i > 0 && i % 5 === 0;
-      // A pink pair on opposite edges keeps mai dominant even when mobile hides every other pair.
+      // Keep more gold than pink on both edges, even when mobile hides every other pair.
       const isPeach = i % 6 === 1 || i % 6 === 2;
-      const colors = isPeach ? peach : mai;
+      const colors = isPeach ? peachPetalColors : goldenPetalColors;
       const prefix = isPeach ? '#tet-peach' : '#tet';
       item.querySelector('use')!.setAttribute('href', `${prefix}-${flower ? 'flower' : 'petal'}`);
       // Stagger phases independently of the side, so each edge has a mix of depths.

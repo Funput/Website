@@ -1,0 +1,20 @@
+---
+// Each SVG owns its paint servers, even when both components appear on the same page.
+interface Props {
+  fillId: string;
+  edgeId: string;
+}
+const { fillId, edgeId } = Astro.props;
+---
+
+<linearGradient id={fillId} x1=".24" y1=".01" x2=".58" y2=".97">
+  <stop stop-color="#fff9b4" />
+  <stop offset=".28" stop-color="#ffe549" />
+  <stop offset=".6" stop-color="#ffca0b" />
+  <stop offset="1" stop-color="#ff7914" />
+</linearGradient>
+<linearGradient id={edgeId} x2=".22" y2="1">
+  <stop stop-color="#fffde0" />
+  <stop offset=".5" stop-color="#fff297" stop-opacity=".68" />
+  <stop offset="1" stop-color="#ffc629" stop-opacity="0" />
+</linearGradient>

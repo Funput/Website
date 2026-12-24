@@ -6,7 +6,7 @@ const ruby = ['#ff4779', '#ff8639', '#ffda67'];
 const iris = ['#a266ff', '#ff5dc6', '#ffbe5d'];
 const azure = ['#159fff', '#5ce4ff', '#c38aff'];
 
-type Shape = 'peony' | 'mai' | 'willow' | 'spark';
+type Shape = 'peony' | 'blossom' | 'willow' | 'spark';
 function cue(at: number, x: number, y: number, r: number, shape: Shape, colors: string[]) {
   return { at, x, y, r, shape, colors };
 }
@@ -23,7 +23,7 @@ const sequence = [
   cue(1770, 688, 185, 101, 'spark', gold),
 
   // The accent lands. Five gold petals open, followed by a halo of sparks.
-  cue(2250, 941, 426, 259, 'mai', gold),
+  cue(2250, 941, 426, 259, 'blossom', gold),
   cue(2370, 263, 620, 207, 'peony', ruby),
   cue(2580, 1020, 209, 91, 'spark', ruby),
   cue(2730, 1096, 590, 94, 'spark', iris),
@@ -37,7 +37,7 @@ const sequence = [
   cue(4370, 968, 358, 199, 'willow', gold),
   cue(4610, 739, 224, 119, 'spark', ruby),
   cue(4870, 525, 197, 102, 'spark', iris),
-  cue(5160, 264, 459, 212, 'mai', gold),
+  cue(5160, 264, 459, 212, 'blossom', gold),
   cue(5460, 1067, 569, 118, 'peony', ruby),
   cue(5880, 146, 637, 85, 'spark', iris),
   cue(6120, 843, 279, 199, 'peony', azure),
@@ -46,7 +46,7 @@ const sequence = [
   cue(6440, 196, 282, 135, 'peony', ruby),
   cue(6610, 1050, 385, 138, 'peony', iris),
   cue(6810, 394, 191, 104, 'spark', gold),
-  cue(7040, 624, 277, 195, 'mai', gold),
+  cue(7040, 624, 277, 195, 'blossom', gold),
   cue(7220, 254, 636, 218, 'willow', gold),
   cue(7390, 947, 526, 236, 'willow', gold),
   cue(7760, 139, 464, 97, 'spark', ruby),
@@ -57,14 +57,14 @@ const sequence = [
   cue(8890, 1041, 451, 99, 'spark', gold),
 ];
 
-// Store the launch directions once. The outer mai shell traces five rounded
+// Store the launch directions once. The outer blossom shell traces five rounded
 // lobes while the shorter inner shell outlines their centre.
 function shell(shape: Shape, counts: number[], duration: number) {
   return counts.flatMap((count, layer) =>
     Array.from({ length: count }, (_, i) => {
       const angle = (i / count) * Math.PI * 2 - Math.PI / 2 + layer * 0.14;
       const spread =
-        shape === 'mai' && layer < 2
+        shape === 'blossom' && layer < 2
           ? 0.54 + 0.46 * Math.sqrt((1 - Math.sin(5 * angle)) / 2)
           : 0.93 + 0.07 * Math.cos(i * 13);
       const length = (1 - layer * 0.3) * spread;
@@ -80,7 +80,7 @@ function shell(shape: Shape, counts: number[], duration: number) {
 
 const shells = {
   peony: shell('peony', [44, 28, 14], 1630),
-  mai: shell('mai', [80, 40, 14], 1880),
+  blossom: shell('blossom', [80, 40, 14], 1880),
   willow: shell('willow', [38, 22, 16], 2340),
   spark: shell('spark', [20, 10], 960),
 };
@@ -142,7 +142,7 @@ export function launch(canvas: HTMLCanvasElement) {
       if (age < 320) glow(x, y, r * 0.38, '#ffda5e', 1 - age / 320);
       const rays = shells[shape];
       const willow = shape === 'willow';
-      const fall = r * (willow ? 1.21 : shape === 'mai' ? 0.28 : 0.5);
+      const fall = r * (willow ? 1.21 : shape === 'blossom' ? 0.28 : 0.5);
       const tail = willow ? 0.14 : 0.071;
       const stride = width < 460 ? 2 : 1;
       for (let i = 0; i < rays.length; i += stride) {
