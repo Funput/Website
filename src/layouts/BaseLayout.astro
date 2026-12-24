@@ -1,6 +1,7 @@
 ---
 import '../styles/global.css';
 import ChristmasSnow from '../components/ChristmasSnow.astro';
+import TetPetals from '../components/tet/TetPetals.astro';
 import Header from '../components/layout/Header.astro';
 import Footer from '../components/layout/Footer.astro';
 import SeoHead from '../components/seo/SeoHead.astro';
@@ -93,5 +94,10 @@ const {
     </main>
     <Footer locale={locale} />
     <ChristmasSnow />
+    <TetPetals />
+    <script>
+      import { startTet } from '../lib/tet-season';
+      startTet();
+    </script>
   </body>
 </html>

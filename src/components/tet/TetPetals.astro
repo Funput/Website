@@ -1,0 +1,222 @@
+<div class="tet-petals" aria-hidden="true">
+  <svg width="0" height="0">
+    <defs>
+      <linearGradient id="tet-fold" x1=".6" x2=".4" y2="1">
+        <stop stop-color="#fff9ca" stop-opacity=".58" />
+        <stop offset=".44" stop-color="#fff269" stop-opacity=".06" />
+        <stop offset="1" stop-color="#f57906" stop-opacity=".84" />
+      </linearGradient>
+      <g id="tet-petal" fill="currentColor">
+        <path id="tet-blade" d="M6 35C5 22 8 5 21 3C34 1 40 16 30 25Q21 33 6 35Z" />
+        <use href="#tet-blade" fill="url(#tet-fold)" />
+        <path fill="#fffbd4" opacity=".57" d="M6 35Q17 24 20 5Q23 21 6 35Z" />
+        <path fill="#ed8502" opacity=".26" d="M6 35Q23 29 33 20Q27 32 6 35Z" />
+      </g>
+      <g id="tet-lobe" fill="currentColor">
+        <path id="tet-round" d="M20 21C14 17 9 11 12 5C15-1 26-1 28 6C30 12 25 18 20 21Z" />
+        <use href="#tet-round" fill="url(#tet-fold)" />
+        <path d="M20 20Q15 12 19 2Q18 12 20 20" fill="#fffcd5" opacity=".54" />
+      </g>
+      <g id="tet-flower">
+        {[0, 72, 144, 216, 288].map((angle) => (
+          <use href="#tet-lobe" transform={`rotate(${angle} 20 20)`} />
+        ))}
+        <circle cx="20" cy="20" r="4" fill="#eb7700" />
+        {[0, 72, 144, 216, 288].map((angle) => (
+          <g transform={`rotate(${angle} 20 20)`}>
+            <path
+              d="M20 20Q17 16 19 12M20 20L23 15"
+              stroke="#ffec77"
+              stroke-width="1.2"
+              fill="none"
+            />
+            <circle cx="19" cy="12" r="1.5" fill="#c86408" />
+            <circle cx="23" cy="15" r="1.1" fill="#fffad3" />
+          </g>
+        ))}
+        <circle cx="20" cy="20" r="1.8" fill="#fff5b5" />
+      </g>
+      <linearGradient id="tet-peach-fold" x2=".8" y2="1">
+        <stop stop-color="#fff4e9" stop-opacity=".8" />
+        <stop offset=".52" stop-color="#fff5da" stop-opacity=".08" />
+        <stop offset="1" stop-color="#df2745" stop-opacity=".45" />
+      </linearGradient>
+      <g id="tet-peach-petal" fill="currentColor">
+        <path id="tet-peach-blade" d="M6 34C1 23 3 5 19 3Q24 2 26 8Q35 5 35 13C37 25 24 38 6 34Z" />
+        <use href="#tet-peach-blade" fill="url(#tet-peach-fold)" />
+        <path fill="#fff9e5" opacity=".5" d="M6 34Q19 29 26 8Q22 29 6 34Z" />
+        <path fill="#b42925" opacity=".18" d="M6 34Q18 32 30 24Q20 36 6 34Z" />
+      </g>
+      <g id="tet-peach-lobe" fill="currentColor">
+        <path id="tet-peach-tip" d="M20 21C2 10 13 -4 20 3C27 -4 39 10 20 21Z" />
+        <use href="#tet-peach-tip" fill="url(#tet-peach-fold)" />
+        <path d="M20 18L17 10L21 16L24 9Z" fill="#b11b49" opacity=".3" />
+      </g>
+      <g id="tet-peach-flower">
+        {[0, 72, 144, 216, 288].map((angle) => (
+          <use href="#tet-peach-lobe" transform={`rotate(${angle} 20 20)`} />
+        ))}
+        <circle cx="20" cy="20" r="4" fill="#cd3938" />
+        <path d="M20 13V27M14 16L26 24M14 24L26 16" stroke="#fff9b2" stroke-width="1.2" />
+        <path
+          d="M20 13h.1M20 27h.1M14 16h.1M26 24h.1M14 24h.1M26 16h.1M20 20h.1"
+          stroke="#ffe779"
+          stroke-width="3"
+          stroke-linecap="round"
+        />
+      </g>
+    </defs>
+  </svg>
+  <template>
+    <span>
+      <svg viewBox="0 0 40 40">
+        <use />
+      </svg>
+    </span>
+  </template>
+</div>
+
+<script>
+  const layer = document.querySelector<HTMLElement>('.tet-petals')!;
+  const petal = layer.querySelector('template')!.content.firstElementChild!;
+  const mai = ['#ffbf12', '#ffdf39', '#ffa904', '#ffc727', '#ffe568', '#ffcf18', '#ffb927'];
+  const peach = ['#ff81af', '#ffacc4', '#ff6999', '#ff98a8', '#ff7599'];
+
+  function refreshPetals() {
+    const { tet, tetIndex } = document.documentElement.dataset;
+    // Remove two petals per day after mùng 3. Keep the others on their existing paths.
+    const density: Record<string, number> = {
+      buds: 8,
+      bloom: 16,
+      festival: 24,
+      spring: 18 - (Number(tetIndex) - 10) * 2,
+    };
+    const count = density[tet ?? ''] ?? 0;
+    const existing = layer.querySelectorAll('span');
+    for (let i = count; i < existing.length; i++) existing[i].remove();
+    for (let i = existing.length; i < count; i++) {
+      const item = petal.cloneNode(true) as HTMLElement;
+      const flower = i > 0 && i % 5 === 0;
+      // A pink pair on opposite edges keeps mai dominant even when mobile hides every other pair.
+      const isPeach = i % 6 === 1 || i % 6 === 2;
+      const colors = isPeach ? peach : mai;
+      const prefix = isPeach ? '#tet-peach' : '#tet';
+      item.querySelector('use')!.setAttribute('href', `${prefix}-${flower ? 'flower' : 'petal'}`);
+      // Stagger phases independently of the side, so each edge has a mix of depths.
+      const inset = 2 + ((i * 3 + 1) % 11);
+      const fall = 13 + ((i * 5) % 9);
+      item.style.left = `${i % 2 ? 100 - inset : inset}%`;
+      item.style.color = colors[i % colors.length];
+      item.style.width = `${(flower ? 22 : 10) + ((i * 3) % 10)}px`;
+      item.style.setProperty('--fall', `${fall}s`);
+      item.style.setProperty('--phase', `${-fall * (((i * 61 + 23) % 100) / 100)}s`);
+      item.style.setProperty('--breeze', `${8 + ((i * 7) % 5)}s`);
+      item.style.setProperty('--drift', `${(i % 3 ? 1 : -1) * (2 + (i % 4))}vw`);
+      item.style.setProperty('--turn', flower ? '35deg' : '84deg');
+      layer.append(item);
+    }
+  }
+  document.addEventListener('tet:change', refreshPetals);
+  refreshPetals();
+</script>
+
+<style>
+  .tet-petals {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 1;
+    overflow: hidden;
+    pointer-events: none;
+    opacity: 0.87;
+    mask-image: linear-gradient(
+      90deg,
+      #000 2%,
+      #0006 10%,
+      transparent 25% 75%,
+      #0006 90%,
+      #000 98%
+    );
+  }
+  :global([data-theme='dark']) .tet-petals {
+    opacity: 0.68;
+  }
+  @media screen and (prefers-reduced-motion: no-preference) {
+    :global([data-tet]) .tet-petals {
+      display: block;
+    }
+    /* Keep both QR locations and the platform download buttons above the petals. */
+    :global([data-tet] :is(.showroom, .download-options, .desktop-hero .hero-copy)) {
+      position: relative;
+      z-index: 2;
+    }
+  }
+  span {
+    position: absolute;
+    top: 0;
+    animation:
+      petal-fall var(--fall) linear var(--phase) infinite,
+      petal-breeze var(--breeze) ease-in-out var(--phase) infinite;
+  }
+  span svg {
+    animation: petal-flutter calc(var(--breeze) * 0.63) linear var(--phase) infinite;
+  }
+  span:nth-of-type(3n) svg {
+    animation-direction: reverse;
+  }
+  @keyframes petal-fall {
+    from {
+      transform: translate(-50%, -120%);
+    }
+    to {
+      transform: translate(-50%, 118vh);
+    }
+  }
+  @keyframes petal-breeze {
+    0%,
+    100% {
+      translate: 0 0;
+    }
+    25% {
+      translate: calc(var(--drift) * -0.7) 0;
+    }
+    45% {
+      translate: 0 -1vh;
+    }
+    59% {
+      translate: var(--drift) -13vh;
+    }
+    87% {
+      translate: calc(var(--drift) * -0.3) -2vh;
+    }
+  }
+  @keyframes petal-flutter {
+    0% {
+      transform: rotate(0deg) rotateX(0deg);
+    }
+    25% {
+      transform: rotate(90deg) rotateX(var(--turn));
+    }
+    50% {
+      transform: rotate(180deg) rotateX(0deg);
+    }
+    75% {
+      transform: rotate(270deg) rotateX(calc(-1 * var(--turn)));
+    }
+    100% {
+      transform: rotate(360deg) rotateX(0deg);
+    }
+  }
+  @media (max-width: 760px) {
+    .tet-petals {
+      mask-image: linear-gradient(90deg, #000e, #0005 7%, transparent 16% 84%, #0005 93%, #000e);
+    }
+    span svg {
+      scale: 0.78;
+    }
+    span:nth-of-type(4n + 3),
+    span:nth-of-type(4n + 4) {
+      display: none;
+    }
+  }
+</style>

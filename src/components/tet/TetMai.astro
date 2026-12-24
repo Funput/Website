@@ -1,0 +1,159 @@
+<svg class="mai" viewBox="0 0 1000 1000" fill="none" aria-hidden="true">
+  <defs>
+    <linearGradient id="mai-silk" x1=".24" y1=".01" x2=".58" y2=".97">
+      <stop stop-color="#fff9b4" />
+      <stop offset=".28" stop-color="#ffe549" />
+      <stop offset=".6" stop-color="#ffca0b" />
+      <stop offset="1" stop-color="#ff7914" />
+    </linearGradient>
+    <linearGradient id="mai-fold" x1=".86" y1=".29" x2=".2" y2=".88">
+      <stop stop-color="#ffa310" stop-opacity=".08" />
+      <stop offset=".56" stop-color="#ff8a06" stop-opacity=".64" />
+      <stop offset="1" stop-color="#ff5c17" />
+    </linearGradient>
+    <linearGradient id="mai-edge" x2=".22" y2="1">
+      <stop stop-color="#fffde0" />
+      <stop offset=".5" stop-color="#fff297" stop-opacity=".68" />
+      <stop offset="1" stop-color="#ffc629" stop-opacity="0" />
+    </linearGradient>
+    <radialGradient id="mai-glow">
+      <stop stop-color="#ffbd26" stop-opacity=".51" />
+      <stop offset="1" stop-color="#ff8e1b" stop-opacity="0" />
+    </radialGradient>
+    <g id="mai-petal">
+      <path
+        d="M0 5C-15-5-49-33-46-63C-43-98 8-112 35-86C60-62 43-22 0 5Z"
+        fill="url(#mai-silk)"
+        stroke="url(#mai-edge)"
+        stroke-width="2"
+      />
+      <path d="M0 5C-4-44 53-45 35-86C60-62 43-22 0 5Z" fill="url(#mai-fold)" />
+      <path d="M-2-1C-41-36-49-85-8-94C-33-77-25-43-2-1Z" fill="url(#mai-edge)" opacity=".75" />
+      <path d="M1-6C6-38 51-54 37-82C55-56 11-32 1-6Z" fill="#fff7a3" opacity=".68" />
+    </g>
+    <path id="mai-glint" fill="url(#mai-silk)" d="M0-22Q2-2 19 0Q2 2 0 22Q-2 2-19 0Q-2-2 0-22" />
+  </defs>
+
+  <g transform="translate(255 213) rotate(-12)">
+    <g class="bloom">
+      <circle r="146" fill="url(#mai-glow)" />
+      {[0, 72, 144, 216, 288].map((angle, i) => (
+        <g transform={`rotate(${angle})`} class:list={{ inner: i === 2 || i === 4 }}>
+          <g class="spread" style={`--delay:${i * 0.11}s`}>
+            <use href="#mai-petal" />
+          </g>
+        </g>
+      ))}
+      <g>
+        {Array.from({ length: 14 }, (_, i) => (
+          <g transform={`rotate(${(i * 360) / 14}) scale(${i % 2 ? 0.72 : 1})`}>
+            <path d="M0 0Q-6-15 0-32" stroke="#fff2a0" stroke-width="2.2" />
+            <ellipse cy="-32" rx="2.9" ry="4.4" fill="#f56a0b" />
+          </g>
+        ))}
+        <circle r="9" fill="url(#mai-silk)" />
+      </g>
+    </g>
+  </g>
+  <g transform="translate(367 117)">
+    <use class="glint" href="#mai-glint" />
+  </g>
+  <g transform="translate(133 289) scale(.61)">
+    <use class="glint" href="#mai-glint" style="--delay:-2s" />
+  </g>
+  <g transform="translate(421 173)">
+    <g class="drift">
+      <use href="#mai-petal" transform="rotate(53) scale(.29 .42)" />
+    </g>
+  </g>
+</svg>
+
+<style>
+  .mai {
+    display: none;
+    pointer-events: none;
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+  @media screen {
+    :global([data-tet]) .mai {
+      display: block;
+    }
+  }
+  .bloom {
+    filter: drop-shadow(2px 7px 7px #a53b152b);
+  }
+  :global([data-tet='buds']) .bloom {
+    transform: scale(0.72);
+  }
+  :global([data-tet='buds']) .inner {
+    scale: 0.7;
+  }
+  :global([data-tet='buds']) .drift {
+    display: none;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    :global([data-playing]) :is(.spread, .glint, .drift) {
+      animation: mai-unfold var(--tet-cycle, 9s) ease-in-out var(--delay, 0s) infinite both;
+    }
+    :global([data-playing]) .glint {
+      animation-name: mai-twinkle;
+    }
+    :global([data-playing]) .drift {
+      animation-name: mai-float;
+    }
+    :global([data-tet-idle]) :is(.spread, .glint, .drift) {
+      animation-play-state: paused;
+    }
+    @keyframes mai-unfold {
+      0%,
+      100% {
+        transform: rotate(-9deg) scale(0.85, 0.79);
+      }
+      23% {
+        transform: rotate(2deg) scale(1.03);
+      }
+      37%,
+      78% {
+        transform: none;
+      }
+    }
+    @keyframes mai-twinkle {
+      0%,
+      58%,
+      100% {
+        opacity: 0.32;
+        transform: scale(0.52);
+      }
+      27%,
+      81% {
+        opacity: 1;
+        transform: scale(1);
+      }
+    }
+    @keyframes mai-float {
+      0%,
+      18% {
+        opacity: 0;
+        transform: translate(-90px, 4px) rotate(-68deg) scale(0.42);
+      }
+      36% {
+        opacity: 1;
+        transform: none;
+      }
+      54% {
+        transform: translate(63px, -46px) rotate(84deg) scale(0.6, 1);
+      }
+      73% {
+        opacity: 0.75;
+      }
+      92%,
+      100% {
+        opacity: 0;
+        transform: translate(141px, 37px) rotate(202deg) scale(0.92, 0.62);
+      }
+    }
+  }
+</style>

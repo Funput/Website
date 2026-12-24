@@ -1,0 +1,348 @@
+---
+import type { Locale } from '../../lib/locales';
+
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+---
+
+<button id="tet-open" type="button" aria-haspopup="dialog" aria-controls="tet-letter">
+  <svg viewBox="0 0 120 184" fill="none" aria-hidden="true">
+    <defs>
+      <linearGradient id="packet-gold" x2=".65" y2="1">
+        <stop stop-color="#fff3a6" />
+        <stop offset=".35" stop-color="#ffb746" />
+        <stop offset=".63" stop-color="#fff7b9" />
+        <stop offset="1" stop-color="#ffad46" />
+      </linearGradient>
+      <linearGradient id="packet-red" x2=".5" y2="1">
+        <stop stop-color="#ff6740" />
+        <stop offset=".5" stop-color="#ef2736" />
+        <stop offset="1" stop-color="#a60833" />
+      </linearGradient>
+      <linearGradient id="packet-mai" x2=".3" y2="1">
+        <stop stop-color="#fff59a" />
+        <stop offset=".48" stop-color="#ffdc25" />
+        <stop offset="1" stop-color="#ff9200" />
+      </linearGradient>
+      <g id="packet-flower" fill="url(#packet-mai)">
+        {[0, 72, 144, 216, 288].map((deg) => (
+          <path transform={`rotate(${deg})`} d="M0 1C-4-2-7-7-5-10C-3-14 4-14 5-9C6-5 3-1 0 1Z" />
+        ))}
+        <circle r="3.5" fill="#ed7b09" />
+        {[0, 72, 144, 216, 288].map((deg) => (
+          <g transform={`rotate(${deg})`}>
+            <path d="M0 0Q-2-2 0-5" fill="none" stroke="#fff5ae" stroke-width=".9" />
+            <circle cy="-5" r="1" fill="#cc6201" />
+          </g>
+        ))}
+        <circle r="1.5" fill="#fff5ae" />
+      </g>
+      <g id="packet-sprig">
+        <path
+          d="M0 83Q37 72 55 28L76 7M28 65L32 36L21 19M45 47L67 38L84 40"
+          stroke="url(#packet-gold)"
+          stroke-width="2"
+          fill="none"
+        />
+        <path
+          d="M42 51Q26 39 37 18Q50 31 42 51M46 57Q62 45 71 54Q58 63 46 57"
+          fill="url(#packet-gold)"
+        />
+        <use href="#packet-flower" transform="translate(23 67) scale(1.35)" />
+        <use href="#packet-flower" transform="translate(56 26) rotate(20)" />
+        <use href="#packet-flower" transform="translate(21 22) scale(.65)" />
+        <use href="#packet-flower" transform="translate(78 40) scale(.65)" />
+        <ellipse transform="translate(75 8) rotate(51)" rx="3" ry="5" fill="url(#packet-mai)" />
+      </g>
+    </defs>
+    <path d="M60 28C20-4 100-4 60 28" stroke="#c44123" stroke-width="5" />
+    <path d="M60 28C20-4 100-4 60 28" stroke="url(#packet-gold)" stroke-width="2" />
+    <rect
+      x="5"
+      y="23"
+      width="110"
+      height="157"
+      rx="10"
+      fill="url(#packet-red)"
+      stroke="#bc2934"
+      stroke-width="2"
+    />
+    <rect x="10" y="28" width="100" height="147" rx="6" stroke="url(#packet-gold)" />
+    <path
+      d="M5 39Q60 107 115 39V33Q115 23 105 23H15Q5 23 5 33Z"
+      fill="#fb4430"
+      stroke="url(#packet-gold)"
+      stroke-width="2"
+    />
+    <circle cx="60" cy="69" r="21" fill="#ac1428" stroke="url(#packet-gold)" />
+    <circle cx="60" cy="69" r="17" fill="url(#packet-gold)" />
+    <!-- Reuse the hero's logo outline for the seal. -->
+    <g transform="translate(43 53) scale(.031)">
+      <rect width="1024" height="1024" clip-path="url(#silhouette)" fill="#ae1525" />
+    </g>
+    <use href="#packet-sprig" x="10" y="90" />
+    <path
+      d="M90 148q1 9 9 10q-8 0-9 10q-1-10-9-10q8-1 9-10M26 76q1 5 6 6q-5 0-6 6q-1-6-6-6q5-1 6-6"
+      fill="#fff4bf"
+    />
+  </svg>
+  <span>{locale === 'vi' ? 'Mở lì xì' : 'Open red envelope'}</span>
+</button>
+
+<dialog id="tet-letter" aria-labelledby="tet-heading" aria-describedby="tet-day tet-wish">
+  <article>
+    <svg viewBox="0 0 96 96" class="sprig" aria-hidden="true">
+      <use href="#packet-sprig" />
+    </svg>
+    <svg viewBox="0 0 96 96" class="sprig opposite" aria-hidden="true">
+      <use href="#packet-sprig" />
+    </svg>
+    <div class="signature">Funput</div>
+    <p id="tet-day"></p>
+    <h2 id="tet-heading">
+      <span id="tet-word" lang="vi"></span>
+      {locale === 'en' && <small id="tet-meaning"></small>}
+      {Array.from({ length: 12 }, (_, i) => (
+        <i aria-hidden="true" style={`--angle:${i * 30}deg;--distance:${90 + (i % 3) * 26}px`} />
+      ))}
+    </h2>
+    <p id="tet-wish"></p>
+    <form method="dialog">
+      <button id="tet-close" type="submit">
+        {locale === 'vi' ? 'Gấp lại' : 'Close'}
+      </button>
+    </form>
+  </article>
+</dialog>
+
+<script>
+  import { TET_WISHES } from '../../lib/tet-wishes';
+
+  const root = document.documentElement;
+  const letter = document.querySelector<HTMLDialogElement>('#tet-letter')!;
+  document.querySelector('#tet-open')!.addEventListener('click', () => {
+    const index = Number(root.dataset.tetIndex);
+    const wish = TET_WISHES[index];
+    if (!wish) return;
+    const day = index < 7 ? index + 23 : index - 6;
+    const isEnglish = root.lang === 'en';
+    const before = isEnglish
+      ? `${7 - index} ${index === 6 ? 'day' : 'days'} until Tết`
+      : `${day} tháng Chạp`;
+    const after = isEnglish ? `Day ${day} of Tết` : `Mùng ${day} Tết`;
+    letter.querySelector('#tet-day')!.textContent = index < 7 ? before : after;
+    letter.querySelector('#tet-word')!.textContent = wish.word;
+    if (isEnglish) letter.querySelector('#tet-meaning')!.textContent = wish.meaning;
+    letter.querySelector('#tet-wish')!.textContent = isEnglish ? wish.en : wish.vi;
+    letter.showModal();
+  });
+  letter.addEventListener('click', (event) => {
+    if (event.target === letter) letter.close();
+  });
+  // Keep an open letter intact across midnight, until the season ends.
+  document.addEventListener('tet:change', () => {
+    if (letter.open && !root.hasAttribute('data-tet-index')) letter.close();
+  });
+</script>
+
+<style>
+  button {
+    cursor: pointer;
+  }
+  #tet-open {
+    display: none;
+    position: absolute;
+    left: 60%;
+    top: 52%;
+    width: 34%;
+    height: 42%;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 7px;
+    z-index: 2;
+    border-radius: 20%;
+  }
+  :global(html[data-tet-index]) #tet-open {
+    display: flex;
+  }
+  #tet-open svg {
+    min-height: 0;
+    width: clamp(55px, 54%, 102px);
+    rotate: 8deg;
+    transform-origin: 50% 15%;
+    filter: drop-shadow(1px 6px 5px #84192744);
+  }
+  #tet-open span {
+    border: 1px solid #e9b779;
+    border-radius: 18px;
+    padding: 5px 10px;
+    font-size: clamp(11px, 1vw, 14px);
+    font-weight: 600;
+    line-height: 1.3;
+    color: #a31c27;
+    background: #fff7df;
+    text-wrap: balance;
+    box-shadow: 0 3px 8px #81142516;
+  }
+  #tet-open:is(:hover, :focus-visible) span {
+    background: #ae1b26;
+    color: #fff5dc;
+  }
+  #tet-letter {
+    width: min(410px, 92vw);
+    max-width: none;
+    max-height: 92dvh;
+    margin: auto;
+    border-radius: 23px;
+    padding: 7px;
+    background: linear-gradient(135deg, #ff6652, #b40930 65%, #e5322c);
+    box-shadow: 0 16px 75px #26051e55;
+    text-align: center;
+    overscroll-behavior: contain;
+    --carmine: #a91828;
+    --sentence: #502120;
+    --wash: #ffe5c9;
+    --base: #fff9ea;
+  }
+  :global(html[data-theme='dark']) #tet-letter {
+    --carmine: #ffd79b;
+    --sentence: #fff6e4;
+    --wash: #652128;
+    --base: #39171f;
+  }
+  #tet-letter::backdrop {
+    background: #250b23a6;
+    backdrop-filter: blur(6px);
+  }
+  article {
+    position: relative;
+    overflow: hidden;
+    padding: 38px 8% 34px;
+    border: 2px solid #f4ba61;
+    border-radius: 17px;
+    background: radial-gradient(ellipse at center, var(--base) 43%, var(--wash));
+    color: var(--carmine);
+  }
+  article::before {
+    content: '';
+    position: absolute;
+    inset: 7px;
+    border: 1px solid #cb852b80;
+    border-radius: 11px;
+    pointer-events: none;
+  }
+  .sprig {
+    position: absolute;
+    width: 31%;
+    left: -2%;
+    bottom: -2%;
+    pointer-events: none;
+  }
+  .opposite {
+    rotate: 180deg;
+    inset: -2% -2% auto auto;
+  }
+  .signature {
+    font: 800 22px/1.3 var(--font-display);
+    letter-spacing: -0.05em;
+  }
+  #tet-day {
+    margin: 10px 0 16px;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+  }
+  h2 {
+    position: relative;
+    font:
+      italic clamp(54px, 17vw, 76px)/1.22 Georgia,
+      'Times New Roman',
+      serif;
+  }
+  small {
+    display: block;
+    font: 500 15px/1.4 var(--font-sans);
+  }
+  h2::after {
+    content: '';
+    display: block;
+    margin: 12px auto 20px;
+    width: 86px;
+    height: 5px;
+    border-radius: 100% 3% 100% 0;
+    background: linear-gradient(90deg, #d08637, #f5be62, #e67e41);
+  }
+  #tet-wish {
+    font-size: clamp(15px, 4.6vw, 18px);
+    line-height: 1.65;
+    text-wrap: balance;
+    color: var(--sentence);
+  }
+  #tet-close {
+    background: #b41928;
+    color: #fffae7;
+    font-size: 15px;
+    font-weight: 600;
+    border-radius: 30px;
+    margin-top: 28px;
+    padding: 13px 27px;
+  }
+  #tet-close:hover {
+    background: #8f1224;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    #tet-open svg {
+      transition: rotate 320ms ease-out;
+    }
+    #tet-open:is(:hover, :focus-visible) svg {
+      rotate: -5deg;
+    }
+    #tet-letter[open] {
+      animation: unfold 480ms backwards;
+    }
+    h2 i {
+      position: absolute;
+      left: 50%;
+      top: 45%;
+      width: 9px;
+      height: 13px;
+      border-radius: 65% 65% 70% 70% / 42% 42% 90% 90%;
+      background: linear-gradient(160deg, #fff4a3, #ffda1e 48%, #ff900b);
+      rotate: var(--angle);
+      pointer-events: none;
+      animation: scatter 900ms 120ms ease-out both;
+    }
+    h2 i:nth-child(odd) {
+      background: linear-gradient(160deg, #ffe658, #ffb109 58%, #ff8200);
+    }
+    @keyframes scatter {
+      0% {
+        opacity: 0;
+        transform: translateY(25px) scale(0);
+      }
+      38% {
+        opacity: 1;
+      }
+      100% {
+        opacity: 0;
+        transform: translateY(var(--distance)) rotate(210deg) scale(0.5);
+      }
+    }
+    @keyframes unfold {
+      from {
+        opacity: 0;
+        transform: perspective(600px) translateY(10%) rotateX(35deg);
+      }
+    }
+  }
+  @media print {
+    :global(html[data-tet-index]) #tet-open,
+    #tet-letter {
+      display: none;
+    }
+  }
+</style>
