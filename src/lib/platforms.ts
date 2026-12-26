@@ -53,9 +53,10 @@ export const PLATFORMS: Platform[] = [
     iconSrc: '/windows.svg',
     iconAlt: 'Windows',
     screenshotSrc: '/brand/screenshots/windows.png',
-    screenshotAlt: 'Giao diện Funput trên Windows',
-    screenshotWidth: 960,
-    screenshotHeight: 756,
+    screenshotAlt:
+      'Tổng quan Funput trên Windows với nút chuyển Anh – Việt và các kiểu gõ Telex, Telex+, VNI',
+    screenshotWidth: 1600,
+    screenshotHeight: 1113,
     ctaLabel: 'Tải trên Microsoft Store',
     ctaHref: FUNPUT_CONSTANTS.WINDOWS_STORE_URL,
   },

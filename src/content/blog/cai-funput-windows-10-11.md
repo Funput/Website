@@ -37,10 +37,10 @@ Nếu đang dùng bản portable hoặc một bộ gõ tiếng Việt khác, hã
 
 ## Bước 3: Chọn kiểu gõ và thử tiếng Việt
 
-Nhấp trái biểu tượng Funput ở khay hệ thống để mở **Control Center**, bật chế độ tiếng Việt và chọn **Telex**, **Telex+** hoặc **VNI**. Bạn cũng có thể nhấp phải biểu tượng, chọn **Cài đặt&#46;&#46;&#46;** rồi mở **Cách gõ**.
+Nhấp trái biểu tượng Funput ở khay hệ thống để mở **Control Center**, bật chế độ tiếng Việt và chọn **Telex**, **Telex+** hoặc **VNI**. Bạn cũng có thể nhấp phải biểu tượng, chọn **Cài đặt&#46;&#46;&#46;** rồi mở **Tổng quan**.
 
 <figure>
-  <img src="/brand/screenshots/windows.png" width="960" height="756" alt="Cửa sổ cài đặt Funput trên Windows với lựa chọn Telex, Telex+ và VNI" loading="lazy" />
+  <img src="/brand/screenshots/windows.png" width="1600" height="1113" alt="Tổng quan Funput trên Windows với nút chuyển Anh – Việt và các kiểu gõ Telex, Telex+, VNI" loading="lazy" />
   <figcaption>Giao diện Funput dành cho Windows. Chọn kiểu gõ phù hợp với thói quen của bạn.</figcaption>
 </figure>
 
