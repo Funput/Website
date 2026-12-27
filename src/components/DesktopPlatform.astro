@@ -1,4 +1,5 @@
 ---
+import SupportCard from './SupportCard.astro';
 import WindowsScreenshot from './WindowsScreenshot.astro';
 import TypingPreview from './TypingPreview.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
@@ -150,6 +151,7 @@ const downloadLabel = en
     )}
     <PlatformLinks current={id} locale={locale} />
   </article>
+  <SupportCard locale={locale} />
 </BaseLayout>
 <style>
   .windows-actions {

@@ -1,0 +1,60 @@
+---
+const heart = [
+  '01110001110',
+  '11111011111',
+  '11111111111',
+  '11111111111',
+  '01111111110',
+  '00111111100',
+  '00011111000',
+  '00001110000',
+  '00000100000',
+];
+---
+
+<svg viewBox="0 0 374 218" aria-hidden="true">
+  <defs>
+    <linearGradient
+      id="contributions"
+      gradientUnits="userSpaceOnUse"
+      x1="96"
+      y1="40"
+      x2="250"
+      y2="174"
+    >
+      <stop stop-color="#ff9929" />
+      <stop offset=".38" stop-color="#ff496e" />
+      <stop offset=".7" stop-color="#ec12a0" />
+      <stop offset="1" stop-color="#7245ff" />
+    </linearGradient>
+    <pattern id="cells" width="17" height="17" patternUnits="userSpaceOnUse">
+      <rect width="13" height="13" rx="3.5" fill="currentColor" opacity=".075" />
+    </pattern>
+  </defs>
+  <rect x="8.5" y="0" width="357" height="218" fill="url(#cells)" transform="translate(8.5 0)" />
+  <g fill="url(#contributions)">
+    {heart.map((row, y) =>
+      Array.from(
+        row,
+        (bit, x) =>
+          bit === '1' && (
+            <rect
+              x={93.5 + x * 17}
+              y={34 + y * 17}
+              width="13"
+              height="13"
+              rx="3.5"
+              opacity={1 - ((x * 37 + y * 23 + x * y) % 7) * 0.055}
+            />
+          ),
+      ),
+    )}
+  </g>
+</svg>
+<style>
+  svg {
+    width: 100%;
+    max-width: 374px;
+    mask-image: radial-gradient(ellipse closest-side, black 63%, transparent 116%);
+  }
+</style>

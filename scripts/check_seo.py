@@ -9,7 +9,8 @@ ROOT = Path(__file__).resolve().parents[1]
 DIST = ROOT / "dist"
 SITE = "https://funput.app"
 PLATFORMS = ("macos", "windows", "linux", "ios", "android")
-LOCALIZED_ROUTES = ("/", "/privacy/", *(f"/{platform}/" for platform in PLATFORMS))
+SPONSOR_IMAGES = {"/donate/qr.png", "/donate/qr-dark.png"}
+LOCALIZED_ROUTES = ("/", "/privacy/", "/sponsor/", *(f"/{platform}/" for platform in PLATFORMS))
 ENGLISH_ROUTES = {f"/en{route}" for route in LOCALIZED_ROUTES}
 
 
@@ -123,6 +124,11 @@ for route, page in pages.items():
         assert webpage["name"] == page.titles[0], route
     privacy = "/en/privacy/" if language == "en" else "/privacy/"
     assert privacy in page.links, f"Missing localized privacy link: {route}"
+    sponsor = "/en/sponsor/" if language == "en" else "/sponsor/"
+    assert sponsor in page.links, f"Missing localized sponsor link: {route}"
+    if route == sponsor:
+        assert "https://github.com/sponsors/Funput" in page.links
+        assert SPONSOR_IMAGES.issubset(page.links), route
     for href in page.links:
         url = urlsplit(href)
         if url.scheme in ("mailto", "tel") or (url.netloc and url.netloc != "funput.app"):
@@ -130,10 +136,10 @@ for route, page in pages.items():
         target = url.path or route
         # Public navigation uses root-relative paths.
         assert target.startswith("/"), f"Unexpected relative link: {route} {href}"
-        if target in {f"/brand/screenshots/{name}.png" for name in PLATFORMS} or (
+        if target in SPONSOR_IMAGES or target in {f"/brand/screenshots/{name}.png" for name in PLATFORMS} or (
             target.startswith("/blog/") and target.endswith(".webp")
         ):
-            assert (DIST / target.lstrip("/")).is_file(), f"Missing screenshot: {route} -> {href}"
+            assert (DIST / target.lstrip("/")).is_file(), f"Missing asset: {route} -> {href}"
             continue
         target = target if target in pages else target.rstrip("/") + "/"
         assert target in pages, f"Broken internal link: {route} -> {href}"

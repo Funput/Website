@@ -1,0 +1,246 @@
+---
+import { sponsorPaths, type Locale } from '../lib/locales';
+interface Props {
+  locale: Locale;
+  compact?: boolean;
+}
+const { locale, compact = false } = Astro.props;
+const en = locale === 'en';
+---
+
+<div class={compact ? 'article-support' : 'site-wrap'}>
+  <section id="support" class="support">
+    <div class="copy">
+      <h2>{en ? 'Enjoying Funput?' : 'Bạn yêu thích Funput?'}</h2>
+      <p>
+        {en
+          ? 'Your support helps Funput grow and stay free for everyone.'
+          : 'Sự ủng hộ của bạn giúp Funput tiếp tục phát triển và duy trì miễn phí cho mọi người.'}
+      </p>
+      <a href={sponsorPaths[locale]}>
+        {en ? 'Support Funput' : 'Ủng hộ Funput'}
+        <svg
+          width="20"
+          height="20"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <path d="M4 12h15m-6-6 6 6-6 6" />
+        </svg>
+      </a>
+    </div>
+    <div class="art" aria-hidden="true">
+      <svg class="wave" viewBox="0 0 600 320" preserveAspectRatio="none" fill="none">
+        <defs>
+          <linearGradient id="support-wave">
+            <stop stop-color="#ff9148" stop-opacity="0" />
+            <stop offset=".4" stop-color="#ff5573" />
+            <stop offset=".7" stop-color="#e22fff" />
+            <stop offset="1" stop-color="#15aaff" />
+          </linearGradient>
+        </defs>
+        {Array.from({ length: 30 }, (_, i) => (
+          <path
+            stroke="url(#support-wave)"
+            d={`M0 ${215 + i * 3} C200 ${30 - i * 2} 340 ${400 - i * 6} 610 ${28 + i * 4}`}
+          />
+        ))}
+      </svg>
+      <div class="keys">
+        <span class="ctrl">Ctrl</span>
+        <span class="plus">+</span>
+        <span class="heart">
+          <svg width="57" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 21C8 18 2 13.5 2 8.5A5.5 5.5 0 0 1 12 5a5.5 5.5 0 0 1 10 3.5C22 13.5 16 18 12 21Z" />
+          </svg>
+        </span>
+      </div>
+    </div>
+  </section>
+</div>
+<style>
+  .site-wrap {
+    margin-bottom: clamp(56px, 7vw, 104px);
+  }
+  .support {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    border-radius: 36px;
+    background: linear-gradient(112deg, #fff0dc, #ffe6eb 54%, #e6e1ff 88%, #d6edff);
+  }
+  :global([data-theme='dark']) .support {
+    background: linear-gradient(112deg, #322325, #362034 54%, #262248 88%, #192b42);
+  }
+  .copy {
+    width: 55%;
+    padding: clamp(40px, 4.4vw, 68px) 0 clamp(40px, 4.4vw, 68px) clamp(40px, 5vw, 76px);
+  }
+  .support .copy h2 {
+    font: 800 clamp(32px, 3.6vw, 50px)/1.17 var(--font-display);
+    letter-spacing: -0.05em;
+    text-wrap: balance;
+  }
+  p {
+    max-width: 490px;
+    text-wrap: pretty;
+    color: var(--body-copy);
+    font-size: 16px;
+    line-height: 1.7;
+    margin: 16px 0 26px;
+  }
+  a {
+    display: inline-flex;
+    align-items: center;
+    gap: 16px;
+    padding: 14px 23px;
+    border-radius: 100px;
+    background: var(--action);
+    color: var(--on-action);
+    font-size: 15px;
+    font-weight: 600;
+  }
+  a:hover {
+    background: var(--action-hover);
+  }
+  .art {
+    position: absolute;
+    inset: 0 0 0 53%;
+    display: grid;
+    place-items: center;
+    z-index: -1;
+  }
+  .wave {
+    position: absolute;
+    right: 0;
+    width: 120%;
+    height: 100%;
+    opacity: 0.37;
+  }
+  .keys {
+    display: flex;
+    align-items: center;
+    gap: 0.62em;
+    font: 800 clamp(21px, 2.7vw, 38px)/1 var(--font-display);
+    transform: translate(-4%, -6%) rotate(-10deg);
+  }
+  .ctrl,
+  .heart {
+    display: grid;
+    place-items: center;
+    height: 3.25em;
+    border-radius: 0.85em;
+    border: 2px solid white;
+  }
+  .ctrl {
+    width: 4.2em;
+    letter-spacing: -0.05em;
+    color: #342839;
+    background: linear-gradient(145deg, #fff, #f6efff);
+    box-shadow:
+      0 0.09em #e5def1,
+      0 0.36em #d1c5e0,
+      0 0.43em #b6a5c7,
+      0 0.85em 0.75em #44266538;
+  }
+  .plus {
+    color: var(--ink);
+    font-size: 0.95em;
+  }
+  .heart {
+    width: 3.25em;
+    background: linear-gradient(140deg, #ffa042, #ff496d 48%, #ed009b);
+    color: white;
+    border-color: #ffadab;
+    box-shadow:
+      0 0.1em #fa487b,
+      0 0.36em #db1a64,
+      0 0.43em #b61860,
+      0 0.85em 0.85em #c0186640;
+    transform: rotate(17deg) translateY(-0.3em);
+  }
+  .heart svg {
+    width: 1.6em;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .heart,
+    a svg {
+      transition: transform 0.25s ease;
+    }
+    .copy:has(a:hover) + .art .heart {
+      transform: rotate(17deg) translateY(-0.12em);
+    }
+    a:hover svg {
+      transform: translateX(3px);
+    }
+  }
+  .article-support {
+    container-type: inline-size;
+    margin-top: 40px;
+  }
+  @media (min-width: 761px) {
+    .article-support .support {
+      border-radius: 26px;
+    }
+    .article-support .copy {
+      width: 54%;
+      padding: 5cqw 0 5cqw 5cqw;
+    }
+    .article-support .copy h2 {
+      font-size: 4.55cqw;
+    }
+    .article-support p {
+      font-size: 15px;
+      text-wrap: balance;
+      margin: 12px 0 20px;
+    }
+    .article-support .keys {
+      font-size: 3.35cqw;
+    }
+    .article-support a {
+      font-size: 14px;
+      padding: 12px 21px;
+    }
+  }
+  @media (max-width: 760px) {
+    .support {
+      display: flex;
+      flex-direction: column-reverse;
+      text-align: center;
+      border-radius: 26px;
+    }
+    .art {
+      position: relative;
+      inset: auto;
+      height: 176px;
+      padding-top: 24px;
+    }
+    .wave {
+      width: 110%;
+      height: 90%;
+      top: 15%;
+      mask-image: linear-gradient(black 75%, transparent);
+    }
+    .keys {
+      font-size: clamp(19px, 5.8vw, 26px);
+      transform: rotate(-10deg);
+    }
+    .copy {
+      width: auto;
+      padding: 8px 20px 36px;
+    }
+    .support .copy h2 {
+      font-size: clamp(23px, 6.8vw, 34px);
+    }
+    p {
+      margin: 12px auto 22px;
+      font-size: 15px;
+      text-wrap: balance;
+    }
+  }
+</style>

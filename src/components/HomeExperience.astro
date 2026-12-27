@@ -3,6 +3,7 @@ import RibbonHero from './RibbonHero.astro';
 import PlatformShowcase from './PlatformShowcase.astro';
 import FeatureShowcase from './FeatureShowcase.astro';
 import HomeFAQ from './HomeFAQ.astro';
+import SupportCard from './SupportCard.astro';
 import type { Locale } from '../lib/locales';
 
 interface Props {
@@ -16,6 +17,7 @@ const { locale = 'vi' } = Astro.props;
   <PlatformShowcase locale={locale} />
   <FeatureShowcase locale={locale} />
   <HomeFAQ locale={locale} />
+  <SupportCard locale={locale} />
 </div>
 <style>
   .landing {
