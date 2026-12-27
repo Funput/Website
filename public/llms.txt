@@ -59,6 +59,11 @@ Funput runs on:
 - [Fix Vietnamese typing on KDE Plasma Wayland](https://funput.app/blog/khong-go-duoc-tieng-viet-kde-plasma-wayland/): Select Fcitx 5 in Virtual Keyboard, add Funput, and test in Kate to distinguish session and app-specific input problems.
 - [Sitemap](https://funput.app/sitemap-index.xml): Index of public website pages.
 
+## Support Funput
+
+- [Ủng hộ Funput](https://funput.app/sponsor/): Bạn có thể ủng hộ dự án bằng cách chuyển khoản qua mã VietQR hoặc tài trợ qua GitHub Sponsors.
+- [Support Funput](https://funput.app/en/sponsor/): Sponsor Funput on GitHub with a one-time or monthly contribution, or donate by bank transfer using VietQR.
+
 ## Links
 
 - Website: https://funput.app

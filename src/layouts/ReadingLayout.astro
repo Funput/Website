@@ -1,4 +1,5 @@
 ---
+import SupportCard from '../components/SupportCard.astro';
 import BaseLayout from './BaseLayout.astro';
 import { articleJsonLd } from '../lib/seo';
 import { FUNPUT_CONSTANTS } from '../lib/constants';
@@ -123,6 +124,7 @@ const contents = headings.filter((heading) => heading.depth === 2);
         <div class="article-prose">
           <slot />
         </div>
+        {article && <SupportCard locale={locale} compact />}
         <footer class="article-end">
           <a href={backPath}>← {backLabel}</a>
           <a href="#main-content">{en ? 'Back to top ↑' : 'Lên đầu trang ↑'}</a>

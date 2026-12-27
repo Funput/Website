@@ -2,6 +2,7 @@
 import { FUNPUT_CONSTANTS as links } from '../../lib/constants';
 import {
   privacyPaths,
+  sponsorPaths,
   localizedDocsHome,
   localizedInstallDocs,
   localizedLandingPath,
@@ -71,6 +72,23 @@ const groups = [
         <img src="/brand/horizontal-lockup-gradient.png" width="2172" height="724" alt="Funput" />
       </a>
       <p>{english ? 'An open-source Vietnamese input method.' : 'Bộ gõ tiếng Việt mã nguồn mở.'}</p>
+      <a class="sponsor-link" href={sponsorPaths[locale]}>
+        <img src="/brand/sponsor-heart.svg" width="22" height="22" alt="" />
+        {english ? 'Support Funput' : 'Ủng hộ Funput'}
+        <svg
+          width="16"
+          height="16"
+          viewBox="0 0 20 20"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.6"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <path d="M3 10h14m-6-6 6 6-6 6" />
+        </svg>
+      </a>
     </div>
     <nav class="menu" aria-label={english ? 'Footer navigation' : 'Liên kết cuối trang'}>
       <div class="platforms">
@@ -152,6 +170,33 @@ const groups = [
   }
   .intro p {
     margin-top: 6px;
+  }
+  .sponsor-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    min-height: 44px;
+    margin-top: 12px;
+    font-weight: 600;
+    color: var(--ink);
+  }
+  .sponsor-link svg {
+    color: var(--muted);
+  }
+  .sponsor-link:is(:hover, :focus-visible) svg {
+    color: var(--ink);
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .sponsor-link svg,
+    .sponsor-link img {
+      transition: transform 0.2s ease;
+    }
+    .sponsor-link:is(:hover, :focus-visible) svg {
+      transform: translateX(3px);
+    }
+    .sponsor-link:is(:hover, :focus-visible) img {
+      transform: rotate(10deg) scale(1.1);
+    }
   }
   .menu {
     display: grid;
