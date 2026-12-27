@@ -3,7 +3,7 @@ title: 'Cách cài Funput trên Windows 10 và 11'
 seoTitle: 'Cách cài Funput trên Windows 10, Windows 11 và gõ tiếng Việt'
 description: 'Cài Funput miễn phí từ Microsoft Store trên Windows 10 và 11, chọn Telex, VNI hoặc Telex+. Hướng dẫn cập nhật qua Store và dùng bản portable khi cần.'
 pubDate: 2026-09-27T07:30:00Z
-updatedDate: 2026-09-29
+updatedDate: 2026-12-27
 draft: false
 tags:
   - huong-dan
@@ -14,6 +14,8 @@ tags:
 **Funput đã có trên [Microsoft Store](https://apps.microsoft.com/store/detail/9NR3WL5PD4ZS).** Bạn có thể cài miễn phí trên Windows 10 và 11, mở từ menu Start và nhận bản cập nhật qua Store.
 
 Bài này hướng dẫn từ lúc cài ứng dụng đến khi gõ được câu tiếng Việt đầu tiên, cùng những điều cần biết về khay hệ thống và cập nhật. Nếu cần dùng bản `.exe` portable, phần cuối bài có hướng dẫn riêng.
+
+Bạn muốn xem trước các màn hình thiết lập? [Khám phá giao diện mới của Funput trên Windows](/blog/giao-dien-moi-funput-windows/) qua ảnh chụp từng bước.
 
 ## Kiểm tra máy trước khi tải
 
