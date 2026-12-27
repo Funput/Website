@@ -113,7 +113,7 @@ const gradientId = 'ribbon-' + post.id;
   }
   .card {
     display: grid;
-    grid-template-columns: min(31%, 210px) 1fr;
+    grid-template-columns: min(31%, clamp(210px, 22%, 260px)) 1fr;
     min-height: 164px;
     height: 100%;
     position: relative;
