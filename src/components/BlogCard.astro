@@ -1,0 +1,310 @@
+---
+import type { BlogPost } from '../lib/blog';
+
+interface Props {
+  post: BlogPost;
+}
+
+const { post } = Astro.props;
+const { title, description, tags, pubDate } = post.data;
+const date = pubDate.toISOString().slice(0, 10);
+const year = title.match(/\b20(\d{2})\b/)?.[1];
+
+// Prefer the most specific topic, regardless of frontmatter tag order.
+const topics: Record<string, [string, string, string]> = {
+  'cong-dong': ['Cộng đồng', year ?? '✦', post.id.startsWith('chao-') ? 'rose' : 'peach'],
+  'kien-truc': ['Kỹ thuật', 'ƒ', 'violet'],
+  'kde-plasma': ['KDE', 'K', 'violet'],
+  ubuntu: ['Ubuntu', '❯_', 'blue'],
+  macos: ['macOS', '⌘', 'violet'],
+  ios: ['iOS', 'i', 'blue'],
+  android: ['Android', 'A', 'mint'],
+  windows: ['Windows', 'W', 'blue'],
+  linux: ['Linux', 'L', 'peach'],
+  'go-tieng-anh': ['Mẹo gõ', 'En', 'mint'],
+  'go-tat': ['Gõ tắt', '/', 'rose'],
+  'chinh-ta': ['Chính tả', 'à', 'peach'],
+  'goi-y': ['Gợi ý', 'T', 'blue'],
+  'tu-sua': ['Tự sửa', '↶', 'rose'],
+  unicode: ['Bảng mã', 'U', 'violet'],
+  telex: ['Kiểu gõ', 'T', 'blue'],
+  vni: ['VNI', 'ắ', 'mint'],
+  'xu-ly-loi': ['Trợ giúp', '?', 'peach'],
+  'huong-dan': ['Hướng dẫn', '✓', 'mint'],
+};
+const tag = Object.keys(topics).find((key) => tags.includes(key));
+const [topic, keycap, color] = tag ? topics[tag] : ['Funput', 'F', 'violet'];
+const reverse = color === 'blue' || color === 'violet';
+const gradientId = 'ribbon-' + post.id;
+---
+
+<a
+  href={`/blog/${post.id}/`}
+  class:list={['card', color, { reverse }]}
+  aria-labelledby={`title-${post.id}`}
+>
+  <div class="art" aria-hidden="true">
+    <svg viewBox="0 0 200 160" preserveAspectRatio="none">
+      <linearGradient id={gradientId}>
+        <stop stop-color="#ff9943" />
+        <stop offset=".32" stop-color="#ff2481" />
+        <stop offset=".66" stop-color="#ab15ed" />
+        <stop offset="1" stop-color="#20b7ff" />
+      </linearGradient>
+      <path
+        d={reverse ? 'M-5 42 C74 8 104 162 210 113' : 'M-5 122 C80 168 74 10 211 56'}
+        stroke={`url(#${gradientId})`}
+        fill="none"
+        stroke-width="17"
+      />
+    </svg>
+    <span class="key">
+      <span>{keycap}</span>
+    </span>
+  </div>
+  <div class="copy">
+    <div class="meta">
+      <span class="badge">{topic}</span>
+      <time datetime={date}>
+        <svg
+          aria-hidden="true"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.7"
+          stroke-linecap="round"
+        >
+          <rect x="3" y="5" width="18" height="16" rx="4" />
+          <path d="M7 3v4m10-4v4M3 10h18" />
+        </svg>
+        {date.split('-').reverse().join('/')}
+      </time>
+    </div>
+    <h3 id={`title-${post.id}`}>{title}</h3>
+    <p>{description}</p>
+  </div>
+</a>
+
+<style>
+  .peach {
+    --tint: #ffd3b7;
+    --tone: #a74817;
+    --glow: #ff9354;
+  }
+  .blue {
+    --tint: #cfeaff;
+    --tone: #175eac;
+    --glow: #54b4ff;
+  }
+  .rose {
+    --tint: #ffd2e5;
+    --tone: #ac2661;
+    --glow: #ff619d;
+  }
+  .violet {
+    --tint: #ddd2ff;
+    --tone: #7441ad;
+    --glow: #ae83ff;
+  }
+  .mint {
+    --tint: #c9efde;
+    --tone: #21745a;
+    --glow: #43deb0;
+  }
+  .card {
+    display: grid;
+    grid-template-columns: min(31%, clamp(210px, 22%, 260px)) 1fr;
+    min-height: 164px;
+    height: 100%;
+    position: relative;
+    overflow: hidden;
+    border: 1px solid white;
+    border-radius: 30px;
+    background:
+      radial-gradient(ellipse 54% 130% at 0% 95%, var(--tint), transparent),
+      linear-gradient(113deg, color-mix(in srgb, var(--tint) 72%, white), white 59%);
+    box-shadow:
+      0 5px 16px #40352c09,
+      0 1px 2px #40352c0b;
+    transition:
+      transform 0.24s,
+      border-color 0.24s;
+  }
+  :global([data-theme='dark']) .card {
+    --tone: color-mix(in srgb, var(--glow) 60%, white);
+    --tint: color-mix(in srgb, var(--glow) 24%, var(--card));
+    border-color: color-mix(in srgb, var(--glow) 14%, var(--line));
+    background:
+      radial-gradient(ellipse 50% 125% at 10% 68%, var(--tint), transparent),
+      linear-gradient(115deg, color-mix(in srgb, var(--glow) 9%, var(--card)), var(--card) 65%);
+    box-shadow:
+      inset 0 1px #ffffff08,
+      0 6px 20px #0002;
+  }
+  .art {
+    position: relative;
+    display: grid;
+    place-items: center;
+    isolation: isolate;
+  }
+  .art svg {
+    position: absolute;
+    width: 118%;
+    height: 90%;
+    left: -6%;
+    z-index: -1;
+    mask-image: linear-gradient(90deg, black 58%, transparent 88%);
+    filter: drop-shadow(0 6px 7px #7428ce37);
+  }
+  .art::before,
+  .art::after {
+    content: '✦';
+    position: absolute;
+    top: 12%;
+    right: 15%;
+    font-size: 24px;
+    color: var(--tone);
+    opacity: 0.76;
+  }
+  .art::after {
+    inset: auto auto 12% 17%;
+    font-size: 20px;
+    color: white;
+  }
+  .key {
+    display: grid;
+    place-items: center;
+    width: 84px;
+    height: 79px;
+    padding-bottom: 4px;
+    border-radius: 20px;
+    font: 800 38px/1 var(--font-display);
+    letter-spacing: -0.06em;
+    background: linear-gradient(155deg, white, #fffaf6, #f1ebff);
+    box-shadow:
+      inset 0 -3px 5px #faedff,
+      0 2px #f4effa,
+      0 6px #e9e2f1,
+      0 9px #cec3dd,
+      0 16px 14px #47175a33;
+    transform: rotate(-10deg);
+    transition: transform 0.24s;
+  }
+  .reverse .key {
+    transform: rotate(9deg);
+  }
+  .key span {
+    background: linear-gradient(125deg, #ff832f, #fa2478 35%, #ac0be4 65%, #166dff);
+    background-clip: text;
+    color: transparent;
+    padding: 0.1em;
+  }
+  :global([data-theme='dark']) .key {
+    background: linear-gradient(155deg, #494456, #262431 70%, #302940);
+    box-shadow:
+      inset 0 0 0 1px #ffffff30,
+      0 3px #393449,
+      0 7px #16151f,
+      0 16px 18px #100b2677,
+      0 0 32px color-mix(in srgb, var(--glow) 44%, transparent);
+  }
+  :global([data-theme='dark']) .key span {
+    background-image: linear-gradient(125deg, #ffb865, #ff78ae 35%, #db99ff 65%, #68d4ff);
+  }
+  .copy {
+    min-width: 0;
+    align-self: center;
+    padding: 22px 24px 23px 9px;
+  }
+  .meta,
+  time {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12px;
+    color: var(--muted);
+  }
+  .meta {
+    justify-content: space-between;
+    flex-wrap: wrap;
+  }
+  time svg {
+    width: 1.2em;
+    height: 1.2em;
+  }
+  .badge {
+    color: var(--tone);
+    font-weight: 600;
+    padding: 5px 12px;
+    border-radius: 40px;
+    background: color-mix(in srgb, var(--tint) 62%, var(--card));
+  }
+  h3 {
+    font: 800 22px/1.29 var(--font-display);
+    letter-spacing: -0.035em;
+    margin-top: 13px;
+    text-wrap: pretty;
+    overflow-wrap: anywhere;
+  }
+  p {
+    margin-top: 9px;
+    color: var(--article-copy);
+    font-size: 14px;
+    line-height: 1.55;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+  .card:focus-visible {
+    outline: 3px solid var(--tone);
+    outline-offset: 3px;
+  }
+  @media (hover: hover) {
+    .card:hover {
+      transform: translateY(-3px);
+      border-color: var(--tone);
+    }
+    .card:hover .key {
+      transform: translateY(-4px);
+    }
+    .card:hover h3 {
+      color: var(--tone);
+    }
+  }
+  @media (max-width: 550px) {
+    .card {
+      border-radius: 23px;
+      grid-template-columns: 28% 1fr;
+    }
+    .key {
+      width: 56px;
+      height: 53px;
+      font-size: 24px;
+      border-radius: 14px;
+    }
+    .art::before,
+    .art::after {
+      font-size: 16px;
+    }
+    .copy {
+      padding: 16px 14px 17px 6px;
+    }
+    h3 {
+      font-size: 17px;
+      margin-top: 10px;
+    }
+    p {
+      font-size: 12px;
+      margin-top: 7px;
+    }
+    .badge {
+      padding: 4px 8px;
+      font-size: 11px;
+    }
+    time {
+      font-size: 11px;
+      gap: 4px;
+    }
+  }
+</style>
