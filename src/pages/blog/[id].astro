@@ -2,6 +2,7 @@
 import { render } from 'astro:content';
 import NewYearCard from '../../components/blog/NewYearCard.astro';
 import UbuntuCover from '../../components/blog/UbuntuCover.astro';
+import WindowsShot from '../../components/blog/WindowsShot.astro';
 import ReadingLayout from '../../layouts/ReadingLayout.astro';
 import { getPublishedPosts } from '../../lib/blog';
 import type { BlogPost } from '../../lib/blog';
@@ -41,5 +42,12 @@ const formatDate = (date: Date) =>
 >
   {post.id === 'chao-nam-moi-2027' && <NewYearCard slot="cover" />}
   {post.id === 'cai-bo-go-tieng-viet-ubuntu' && <UbuntuCover slot="cover" />}
+  {post.id === 'giao-dien-moi-funput-windows' && (
+    <WindowsShot
+      slot="cover"
+      name="xin-chao"
+      alt="Funput trên Windows chào bạn bằng dòng chữ Xin chào và dãy phím Telex trên nền hoàng hôn"
+    />
+  )}
   <Content />
 </ReadingLayout>

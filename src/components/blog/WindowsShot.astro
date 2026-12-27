@@ -1,0 +1,96 @@
+---
+interface Props {
+  name: 'xin-chao' | 'kieu-go' | 'go-thu' | 'tong-quan' | 'go-tat' | 'chuyen-ma' | 'bang-nhanh';
+  alt: string;
+}
+const { name, alt } = Astro.props;
+const path = `/blog/giao-dien-moi-funput-windows/${name}`;
+const cover = name === 'xin-chao';
+const panel = name === 'bang-nhanh';
+const welcome = cover || name === 'kieu-go' || name === 'go-thu';
+---
+
+<figure class:list={['windows-shot', { cover, panel }]}>
+  <a href={`${path}.webp`} aria-label={`Xem ảnh lớn — ${alt}`}>
+    <img
+      src={`${path}.webp`}
+      srcset={panel ? undefined : `${path}-720.webp 720w, ${path}.webp 1600w`}
+      sizes={
+        panel
+          ? undefined
+          : cover
+            ? '(min-width: 960px) 50vw, 100vw'
+            : '(max-width: 800px) 100vw, 760px'
+      }
+      width={panel ? 674 : 1600}
+      height={panel ? 1294 : welcome ? 1097 : 1113}
+      alt={alt}
+      loading={cover ? 'eager' : 'lazy'}
+      fetchpriority={cover ? 'high' : 'auto'}
+    />
+  </a>
+  {Astro.slots.has('default') && (
+    <figcaption>
+      <slot />
+    </figcaption>
+  )}
+</figure>
+
+<style>
+  .windows-shot {
+    margin: 28px 0 36px;
+  }
+  .cover {
+    margin: 0;
+  }
+  .windows-shot a {
+    display: block;
+    cursor: zoom-in;
+  }
+  .windows-shot img {
+    display: block;
+    width: 100%;
+    margin: 0;
+    border-radius: clamp(10px, 2vw, 18px);
+    box-shadow:
+      0 12px 30px -14px #28165155,
+      0 0 0 1px #7664ad22;
+  }
+  .windows-shot figcaption {
+    margin: 14px 0 0;
+    font-size: 14px;
+    text-align: center;
+  }
+  .panel {
+    display: flex;
+    align-items: center;
+    gap: 8%;
+    padding: 5% 8%;
+    border-radius: 20px;
+    background:
+      radial-gradient(ellipse at top left, #ff68a732, transparent 65%),
+      linear-gradient(135deg, #9571fc24, #549fff25);
+  }
+  .panel a {
+    flex: 0 0 35%;
+  }
+  .panel figcaption {
+    margin: 0;
+    text-align: left;
+    color: var(--ink);
+    font-size: 16px;
+  }
+  @media (max-width: 560px) {
+    .panel {
+      flex-direction: column;
+      padding: 24px;
+      gap: 20px;
+    }
+    .panel a {
+      width: min(80%, 215px);
+    }
+    .panel figcaption {
+      font-size: 15px;
+    }
+  }
+</style>

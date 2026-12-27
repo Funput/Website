@@ -130,7 +130,9 @@ for route, page in pages.items():
         target = url.path or route
         # Public navigation uses root-relative paths.
         assert target.startswith("/"), f"Unexpected relative link: {route} {href}"
-        if target in {f"/brand/screenshots/{name}.png" for name in PLATFORMS}:
+        if target in {f"/brand/screenshots/{name}.png" for name in PLATFORMS} or (
+            target.startswith("/blog/") and target.endswith(".webp")
+        ):
             assert (DIST / target.lstrip("/")).is_file(), f"Missing screenshot: {route} -> {href}"
             continue
         target = target if target in pages else target.rstrip("/") + "/"
