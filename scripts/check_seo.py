@@ -163,8 +163,11 @@ for home in ("/", "/en/"):
     for platform in PLATFORMS:
         assert f"{home}{platform}/" in pages[home].links, home
 
-# Published articles must be discoverable and have complete article metadata.
 llms = (DIST / "llms.txt").read_text()
+for route in ("/sponsor/", "/en/sponsor/"):
+    assert f"]({SITE}{route})" in llms, f"Sponsor page missing from llms.txt: {route}"
+
+# Published articles must be discoverable and have complete article metadata.
 for route, page in pages.items():
     if route.startswith("/blog/") and route != "/blog/":
         article = next(node for node in page.schemas if node["@type"] == "BlogPosting")
