@@ -2,6 +2,7 @@
 import { render } from 'astro:content';
 import NewYearCard from '../../components/blog/NewYearCard.astro';
 import UbuntuCover from '../../components/blog/UbuntuCover.astro';
+import RecapLayout from '../../layouts/RecapLayout.astro';
 import ReadingLayout from '../../layouts/ReadingLayout.astro';
 import { getPublishedPosts } from '../../lib/blog';
 import type { BlogPost } from '../../lib/blog';
@@ -14,6 +15,7 @@ interface Props {
   post: BlogPost;
 }
 const { post } = Astro.props;
+const Layout = post.id === 'funput-2026-recap' ? RecapLayout : ReadingLayout;
 const { Content, headings } = await render(post);
 const formatDate = (date: Date) =>
   date.toLocaleDateString('vi-VN', {
@@ -24,7 +26,7 @@ const formatDate = (date: Date) =>
   });
 ---
 
-<ReadingLayout
+<Layout
   title={post.data.title}
   seoTitle={post.data.seoTitle ?? `${post.data.title} | Funput Blog`}
   description={post.data.description}
@@ -42,4 +44,4 @@ const formatDate = (date: Date) =>
   {post.id === 'chao-nam-moi-2027' && <NewYearCard slot="cover" />}
   {post.id === 'cai-bo-go-tieng-viet-ubuntu' && <UbuntuCover slot="cover" />}
   <Content />
-</ReadingLayout>
+</Layout>

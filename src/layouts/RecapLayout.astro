@@ -1,0 +1,162 @@
+---
+import BaseLayout from './BaseLayout.astro';
+import { articleJsonLd } from '../lib/seo';
+interface Props {
+  title: string;
+  seoTitle: string;
+  description: string;
+  canonicalPath: string;
+  articleImage?: string;
+  dateTime: string;
+  dateLabel: string;
+}
+const {
+  title,
+  seoTitle,
+  description,
+  canonicalPath,
+  articleImage: ogImage,
+  dateTime: publishedTime,
+  dateLabel,
+} = Astro.props;
+---
+
+<BaseLayout
+  title={seoTitle}
+  description={description}
+  canonicalPath={canonicalPath}
+  ogImage={ogImage}
+  ogType="article"
+  publishedTime={publishedTime}
+  modifiedTime={publishedTime}
+  jsonLd={articleJsonLd({ title, description, canonicalPath, ogImage, publishedTime })}
+>
+  <article class="recap">
+    <div class="folio">
+      <a href="/blog/">← Blog Funput</a>
+      <time datetime={publishedTime}>{dateLabel}</time>
+    </div>
+    <slot />
+    <div class="folio">
+      <a href="/blog/">← Tất cả bài viết</a>
+      <a href="#top">Lên đầu trang ↑</a>
+    </div>
+  </article>
+  <dialog aria-label="Xem ảnh tổng kết" id="photo">
+    <form method="dialog">
+      <button aria-label="Đóng ảnh">×</button>
+    </form>
+    <div class="view">
+      <button type="button" class="zoom" aria-label="Phóng to" aria-pressed="false">
+        <img alt="" width="1600" height="2000" />
+      </button>
+    </div>
+  </dialog>
+</BaseLayout>
+<script>
+  const dialog = document.querySelector<HTMLDialogElement>('#photo')!;
+  const image = dialog.querySelector('img')!;
+  const view = dialog.querySelector('.view')!;
+  const zoom = dialog.querySelector<HTMLButtonElement>('.zoom')!;
+  zoom.onclick = () => {
+    const large = zoom.getAttribute('aria-pressed') !== 'true';
+    zoom.setAttribute('aria-pressed', String(large));
+    view.scrollTo((view.scrollWidth - view.clientWidth) / 2, 0);
+  };
+  document.querySelectorAll<HTMLButtonElement>('.recap [data-zoom]').forEach((button) => {
+    button.onclick = () => {
+      image.alt = button.querySelector('img')!.alt;
+      image.src = button.dataset.zoom!;
+      zoom.setAttribute('aria-pressed', 'false');
+      dialog.showModal();
+      view.scrollTo((view.scrollWidth - view.clientWidth) / 2, 0);
+    };
+  });
+  dialog.onclick = (e) => {
+    if (e.target === dialog) dialog.close();
+  };
+</script>
+<style>
+  dialog {
+    margin: auto;
+    max-width: 100vw;
+    max-height: 100dvh;
+    background: #111116;
+    color: white;
+  }
+  dialog::backdrop {
+    background: #080811ee;
+  }
+  :global(html:has(#photo[open])) {
+    overflow: hidden;
+  }
+  .view {
+    max-height: 100dvh;
+    overflow: auto;
+    overscroll-behavior: contain;
+  }
+  .view img {
+    width: min(100vw, 900px);
+    max-width: none;
+    height: auto;
+  }
+  .zoom {
+    display: block;
+    cursor: zoom-in;
+  }
+  .zoom[aria-pressed='true'] {
+    cursor: zoom-out;
+  }
+  .zoom[aria-pressed='true'] img {
+    width: min(185vw, 1600px);
+  }
+  dialog form button {
+    position: fixed;
+    top: 12px;
+    right: 12px;
+    z-index: 1;
+    width: 46px;
+    height: 46px;
+    border-radius: 50%;
+    background: #292836ed;
+    font-size: 30px;
+    cursor: pointer;
+  }
+  .recap {
+    background: #101015;
+    color: #faf8ff;
+    overflow: clip;
+  }
+  .folio {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: #bfbacb;
+    font-size: 14px;
+    margin: auto;
+    width: min(90%, 1160px);
+    padding: 24px 0;
+  }
+  .folio a:hover {
+    color: white;
+    text-decoration: underline;
+  }
+  :global(html[data-theme='light']) .recap {
+    background: var(--paper);
+    color: var(--ink);
+  }
+  :global(html[data-theme='light']) .folio {
+    color: var(--article-copy);
+  }
+  :global(html[data-theme='light']) .folio a:hover {
+    color: var(--ink);
+  }
+  :global(html[data-theme='light']) dialog::backdrop {
+    background: #f7f5efed;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    :global(html:has(.recap)) {
+      scroll-behavior: auto;
+    }
+  }
+</style>

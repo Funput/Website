@@ -1,0 +1,303 @@
+---
+interface Props {
+  n: number;
+  label: string;
+  title: string;
+  accent: string;
+  alt: string;
+}
+const { n, label, title, accent, alt } = Astro.props;
+const Heading = n === 1 ? 'h1' : 'h2';
+const path = '/blog/funput-2026-recap/' + n;
+const [tint, lightInk] = [
+  ['#ff9991', '#a73538'],
+  ['#ffad63', '#9f450a'],
+  ['#8aceff', '#155d98'],
+  ['#66ead9', '#08685f'],
+  ['#d394ff', '#7633aa'],
+  ['#ff98be', '#a02a60'],
+  ['#99baff', '#3d50a6'],
+  ['#ff99ca', '#a32b65'],
+][n - 1];
+---
+
+<section
+  id={'anh-' + n}
+  aria-labelledby={'chuong-' + n}
+  class:list={['chapter', { hero: n === 1, reverse: n % 2 === 0 }]}
+  style={`--tint:${tint}; --light-ink:${lightInk}`}
+>
+  <div class="copy">
+    <p class="eyebrow">
+      <span>0{n} / 08</span>
+      {label}
+    </p>
+    <Heading id={'chuong-' + n}>
+      {title} <em>{accent}</em>
+    </Heading>
+    <div class="story">
+      <slot />
+    </div>
+    {n === 1 && (
+      <a class="start" href="#anh-2">
+        Đọc tiếp <span>↓</span>
+      </a>
+    )}
+  </div>
+  <button
+    type="button"
+    class="poster"
+    data-zoom={path + '-1600.webp'}
+    aria-label={'Phóng to ảnh ' + n + '. ' + alt}
+  >
+    <img
+      src={path + '-1080.webp'}
+      srcset={[640, 1080, 1600].map((w) => path + '-' + w + '.webp ' + w + 'w').join(', ')}
+      sizes="(max-width: 760px) min(92vw, 480px), (max-width: 1160px) 43vw, 500px"
+      width="1080"
+      height="1350"
+      alt={alt}
+      loading={n === 1 ? 'eager' : 'lazy'}
+      fetchpriority={n === 1 ? 'high' : 'auto'}
+    />
+    <span aria-hidden="true">⤢</span>
+  </button>
+</section>
+<style>
+  .chapter {
+    width: min(90%, 1160px);
+    margin: auto;
+    padding: clamp(64px, 8vw, 116px) 0;
+    display: grid;
+    grid-template-columns: 1fr min(43vw, 500px);
+    gap: 7%;
+    align-items: center;
+    border-bottom: 1px solid #ffffff21;
+    position: relative;
+    isolation: isolate;
+  }
+  .chapter::before {
+    content: '';
+    position: absolute;
+    inset: -5% -28%;
+    background: radial-gradient(
+      ellipse 40% 59% at 78% 50%,
+      color-mix(in srgb, var(--tint) 14%, transparent),
+      transparent
+    );
+    z-index: -1;
+    pointer-events: none;
+  }
+  .reverse::before {
+    transform: scaleX(-1);
+  }
+  .reverse {
+    grid-template-columns: min(43vw, 500px) 1fr;
+  }
+  .reverse .poster {
+    order: -1;
+  }
+  .hero {
+    padding-top: clamp(26px, 4vw, 62px);
+  }
+  .eyebrow,
+  .start {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--accent-ink, var(--tint));
+  }
+  .eyebrow span {
+    color: #aaa6bb;
+    letter-spacing: 0.06em;
+    font-variant-numeric: tabular-nums;
+  }
+  .eyebrow span::after {
+    content: '';
+    display: inline-block;
+    width: 37px;
+    height: 2px;
+    vertical-align: middle;
+    margin-left: 16px;
+    background: linear-gradient(90deg, #ff9e58, #fa5eaf, #8269ff, #51caff);
+  }
+  h1,
+  h2 {
+    font-weight: 700;
+    line-height: 1.15;
+    letter-spacing: -0.055em;
+    font-size: clamp(40px, 4.65vw, 67px);
+    margin: 24px 0;
+    text-wrap: balance;
+  }
+  h1 {
+    font-size: clamp(48px, 5.7vw, 82px);
+  }
+  em {
+    font-style: normal;
+    color: var(--accent-ink, var(--tint));
+    display: block;
+  }
+  .hero em,
+  .chapter:last-of-type em {
+    background: linear-gradient(107deg, #ffb06c, #ff80b9 42%, #c19bff 68%, #73dfff);
+    background-clip: text;
+    color: transparent;
+    padding-bottom: 0.1em;
+  }
+  .story {
+    font-size: clamp(17px, 1.42vw, 20px);
+    line-height: 1.75;
+    max-width: 48ch;
+    color: #cecad8;
+    text-wrap: pretty;
+  }
+  .story :global(p + p) {
+    margin-top: 1em;
+  }
+  .story :global(strong) {
+    color: #fff;
+  }
+  .story :global(a) {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+    color: var(--accent-ink, var(--tint));
+  }
+  .start {
+    margin-top: 36px;
+    width: fit-content;
+    color: white;
+    letter-spacing: 0;
+    text-transform: none;
+    font-size: 16px;
+  }
+  .start span {
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    width: 40px;
+    height: 40px;
+    border: 1px solid #ffffff50;
+    font-size: 22px;
+  }
+  .poster {
+    position: relative;
+    display: block;
+    cursor: zoom-in;
+    border: 0;
+    border-radius: 5%;
+    overflow: hidden;
+    box-shadow: 0 24px 65px #0005;
+  }
+  .poster img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+  .poster span {
+    position: absolute;
+    bottom: 3%;
+    left: 49%;
+    opacity: 0;
+    background: #252333;
+    border-radius: 50%;
+    width: 36px;
+    line-height: 36px;
+    text-align: center;
+  }
+  .poster:is(:hover, :focus-visible) span {
+    opacity: 1;
+  }
+  :global(html[data-theme='light']) .chapter {
+    --accent-ink: var(--light-ink);
+    border-bottom-color: var(--line);
+  }
+  :global(html[data-theme='light']) .eyebrow span {
+    color: #625f70;
+  }
+  :global(html[data-theme='light']) :is(.hero, .chapter:last-of-type) em {
+    background-image: linear-gradient(107deg, #b84116, #b11b66 42%, #7134b7 68%, #00649c);
+  }
+  :global(html[data-theme='light']) .story {
+    color: var(--article-copy);
+  }
+  :global(html[data-theme='light']) .story :global(strong),
+  :global(html[data-theme='light']) .start {
+    color: var(--ink);
+  }
+  :global(html[data-theme='light']) .start span {
+    border-color: #24251f40;
+  }
+  :global(html[data-theme='light']) .poster {
+    color: white;
+    box-shadow: 0 20px 48px #2e20361f;
+  }
+  @media (max-width: 760px) {
+    .chapter {
+      display: flex;
+      flex-direction: column;
+      gap: 26px;
+      width: min(92%, 480px);
+      padding: 54px 0;
+    }
+    .poster {
+      width: 100%;
+      order: -1;
+    }
+    .hero {
+      padding-top: 12px;
+    }
+    .hero .poster {
+      order: 1;
+    }
+    .copy {
+      width: 100%;
+      padding-inline: 6px;
+    }
+    .eyebrow {
+      font-size: 11px;
+    }
+    .start {
+      display: none;
+    }
+    h1,
+    h2 {
+      font-size: clamp(32px, 9vw, 46px);
+      margin: 16px 0;
+    }
+    .story {
+      font-size: 17px;
+      line-height: 1.66;
+    }
+    .chapter::before {
+      background: radial-gradient(
+        ellipse 65% 42% at 50% 40%,
+        color-mix(in srgb, var(--tint) 15%, transparent),
+        transparent
+      );
+    }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: view()) {
+      .chapter:not(.hero) .poster {
+        animation: appear linear both;
+        animation-timeline: view();
+        animation-range: entry 0% entry 32%;
+      }
+      @keyframes appear {
+        from {
+          transform: translateY(20px) scale(0.98);
+          opacity: 0.55;
+        }
+        to {
+          transform: none;
+          opacity: 1;
+        }
+      }
+    }
+  }
+</style>
