@@ -2,14 +2,11 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { getPublishedPosts } from '../../lib/blog';
 import { FUNPUT_CONSTANTS as links } from '../../lib/constants';
+import BlogCard from '../../components/BlogCard.astro';
+
 const posts = await getPublishedPosts();
-const formatDate = (date: Date) =>
-  date.toLocaleDateString('vi-VN', {
-    year: 'numeric',
-    month: 'long',
-    day: 'numeric',
-    timeZone: 'UTC',
-  });
+const pageSize = 10;
+const pageCount = Math.ceil(posts.length / pageSize);
 ---
 
 <BaseLayout
@@ -48,8 +45,12 @@ const formatDate = (date: Date) =>
     </header>
     <section class="posts-section" aria-labelledby="posts-title">
       <div class="section-label">
-        <h2 id="posts-title">Bài viết mới nhất</h2>
-        <span>{String(posts.length).padStart(2, '0')} BÀI VIẾT</span>
+        <h2 id="posts-title" tabindex="-1">
+          Bài viết <span>mới nhất</span>
+        </h2>
+        <span id="post-count" aria-live="polite" aria-atomic="true">
+          {posts.length} bài viết
+        </span>
       </div>
       {posts.length === 0 ? (
         <div class="empty-journal">
@@ -69,35 +70,28 @@ const formatDate = (date: Date) =>
           </div>
         </div>
       ) : (
-        <ol class="post-list">
-          {posts.map((post, index) => (
+        <ol class="post-list" data-page-size={pageSize}>
+          {posts.map((post) => (
             <li>
-              <article class:list={['post-entry', { featured: index === 0 }]}>
-                <div class="post-number">
-                  {String(index + 1).padStart(2, '0')}
-                  <span>{index === 0 ? 'MỚI NHẤT' : 'GHI CHÉP'}</span>
-                </div>
-                <div>
-                  <time datetime={post.data.pubDate.toISOString()}>
-                    {formatDate(post.data.pubDate)}
-                  </time>
-                  <h3>
-                    <a href={`/blog/${post.id}/`}>
-                      {post.data.title}
-                      <span aria-hidden="true">↗</span>
-                    </a>
-                  </h3>
-                  <p>{post.data.description}</p>
-                  <div class="post-tags">
-                    {post.data.tags.map((tag) => (
-                      <span>#{tag}</span>
-                    ))}
-                  </div>
-                </div>
-              </article>
+              <BlogCard post={post} />
             </li>
           ))}
         </ol>
+      )}
+      {pageCount > 1 && (
+        <nav class="pagination" aria-label="Phân trang bài viết" hidden>
+          <button type="button" aria-label="Trang trước" data-prev>
+            ←
+          </button>
+          {Array.from({ length: pageCount }, (_, i) => (
+            <button type="button" aria-label={`Trang ${i + 1}`} data-page={i + 1}>
+              {i + 1}
+            </button>
+          ))}
+          <button type="button" aria-label="Trang sau" data-next>
+            →
+          </button>
+        </nav>
       )}
     </section>
     <aside class="community-note">
@@ -114,7 +108,6 @@ const formatDate = (date: Date) =>
 </BaseLayout>
 <style>
   :global([data-theme='dark']) .site-wrap {
-    --post-index: var(--muted);
     --journal-border: var(--line);
     --journal-mark: var(--ink);
   }
@@ -195,6 +188,8 @@ const formatDate = (date: Date) =>
     transform: rotate(15deg);
   }
   .posts-section {
+    max-width: 940px;
+    margin-inline: auto;
     border-top: 1px solid var(--line);
     padding-block: 26px 60px;
   }
@@ -202,16 +197,24 @@ const formatDate = (date: Date) =>
     display: flex;
     justify-content: space-between;
     align-items: center;
-    gap: 20px;
+    flex-wrap: wrap;
+    gap: 8px;
   }
   .section-label h2 {
-    font-size: 13px;
-    font-weight: 500;
+    font: 800 clamp(24px, 4vw, 42px)/1.25 var(--font-display);
+    letter-spacing: -0.05em;
+  }
+  .section-label h2 span {
+    background: linear-gradient(125deg, #ff832f, #fa2478 35%, #ac0be4 65%, #166dff);
+    background-clip: text;
+    color: transparent;
+  }
+  :global([data-theme='dark']) .section-label h2 span {
+    background-image: linear-gradient(125deg, #ffac63, #ff69a5 35%, #cb83ff 65%, #5ac8ff);
   }
   .section-label > span {
-    font-size: 9px;
+    font-size: clamp(11px, 2vw, 14px);
     color: var(--muted);
-    letter-spacing: 1.5px;
   }
   .empty-journal {
     display: grid;
@@ -258,67 +261,39 @@ const formatDate = (date: Date) =>
     font-size: 12px;
   }
   .post-list {
-    margin-top: 30px;
-  }
-  .post-entry {
     display: grid;
-    grid-template-columns: 160px minmax(0, 1fr);
-    gap: 45px;
-    padding: 38px 28px;
-    border-bottom: 1px solid var(--line);
+    grid-template-columns: minmax(0, 1fr);
+    gap: 14px;
+    margin-top: 24px;
   }
-  .post-entry.featured {
-    background: var(--sage);
-    border-radius: 10px;
-    border: 0;
-  }
-  .post-number {
-    font-size: 48px;
-    color: var(--post-index, #849174);
-    letter-spacing: -2px;
-  }
-  .post-number span {
-    display: block;
-    font-size: 8px;
-    letter-spacing: 1.5px;
-    margin-top: 12px;
-  }
-  .post-entry time {
-    font-size: 11px;
-    color: var(--muted);
-  }
-  .post-entry h3 {
-    font-size: 30px;
-    letter-spacing: -1px;
-    font-weight: 600;
-    line-height: 1.4;
-    margin-top: 14px;
-    overflow-wrap: anywhere;
-  }
-  .post-entry h3 a {
+  .pagination:not([hidden]) {
     display: flex;
-    justify-content: space-between;
-    gap: 24px;
-  }
-  .post-entry h3 a:hover {
-    color: var(--link);
-  }
-  .post-entry h3 span {
-    color: var(--orange);
-  }
-  .post-entry p {
-    font-size: 13px;
-    color: var(--muted);
-    line-height: 1.9;
-    margin-top: 16px;
-  }
-  .post-tags {
-    display: flex;
+    justify-content: center;
+    gap: 8px;
     flex-wrap: wrap;
-    gap: 12px;
-    font-size: 10px;
-    color: var(--muted);
-    margin-top: 20px;
+    margin-top: 32px;
+  }
+  .pagination button {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: var(--card);
+    border: 1px solid var(--line);
+    cursor: pointer;
+    font-weight: 600;
+  }
+  .pagination button[aria-current] {
+    background: var(--action);
+    color: var(--on-action);
+  }
+  .pagination button:disabled {
+    opacity: 0.4;
+    cursor: default;
+  }
+  .pagination button:enabled:hover,
+  .pagination button:focus-visible {
+    outline: 2px solid var(--orange);
+    outline-offset: 2px;
   }
   .community-note {
     display: flex;
@@ -403,22 +378,65 @@ const formatDate = (date: Date) =>
     .community-note h2 {
       font-size: 25px;
     }
-    .post-entry {
-      grid-template-columns: minmax(0, 1fr);
-      padding: 28px 22px;
-      gap: 20px;
-    }
-    .post-number {
-      font-size: 28px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-    }
-    .post-number span {
-      margin-top: 0;
-    }
-    .post-entry h3 {
-      font-size: 25px;
-    }
   }
 </style>
+
+<script>
+  const nav = document.querySelector<HTMLElement>('.pagination');
+  if (nav) {
+    const list = document.querySelector<HTMLOListElement>('.post-list')!;
+    const posts = Array.from(list.children) as HTMLLIElement[];
+    const size = Number(list.dataset.pageSize);
+    const count = document.getElementById('post-count')!;
+    const title = document.getElementById('posts-title')!;
+    const prev = nav.querySelector<HTMLButtonElement>('[data-prev]')!;
+    const next = nav.querySelector<HTMLButtonElement>('[data-next]')!;
+    const pages = nav.querySelectorAll<HTMLButtonElement>('[data-page]');
+    let current = 1;
+
+    function renderPage() {
+      const url = new URL(location.href);
+      const value = url.searchParams.get('page');
+      const requested = Number(value);
+      current = Number.isInteger(requested) ? Math.min(pages.length, Math.max(1, requested)) : 1;
+      if (value !== null && (current === 1 || value !== String(current))) {
+        if (current === 1) url.searchParams.delete('page');
+        else url.searchParams.set('page', String(current));
+        history.replaceState(history.state, '', url);
+      }
+      const start = (current - 1) * size;
+      const end = Math.min(start + size, posts.length);
+      posts.forEach((post, i) => {
+        post.hidden = i < start || i >= end;
+      });
+      count.textContent = `${start + 1}–${end} / ${posts.length} bài viết`;
+      pages.forEach((button, i) => {
+        if (i + 1 === current) button.setAttribute('aria-current', 'page');
+        else button.removeAttribute('aria-current');
+      });
+      prev.disabled = current === 1;
+      next.disabled = current === pages.length;
+    }
+
+    function goTo(page: number) {
+      if (page === current) return;
+      const url = new URL(location.href);
+      if (page === 1) url.searchParams.delete('page');
+      else url.searchParams.set('page', String(page));
+      url.hash = '';
+      history.pushState(null, '', url);
+      renderPage();
+      title.focus({ preventScroll: true });
+      title.scrollIntoView({ behavior: 'instant' });
+    }
+
+    prev.onclick = () => goTo(current - 1);
+    next.onclick = () => goTo(current + 1);
+    pages.forEach((button, i) => {
+      button.onclick = () => goTo(i + 1);
+    });
+    window.addEventListener('popstate', renderPage);
+    renderPage();
+    nav.hidden = false;
+  }
+</script>
