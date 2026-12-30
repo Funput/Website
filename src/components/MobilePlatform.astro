@@ -1,4 +1,5 @@
 ---
+import SupportCard from './SupportCard.astro';
 import TypingPreview from './TypingPreview.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { storeQRCode } from '../lib/store-qr';
@@ -151,6 +152,7 @@ const qrCode = await storeQRCode(platform.ctaHref);
     </section>
     <PlatformLinks current={id} locale={locale} />
   </article>
+  <SupportCard locale={locale} />
 </BaseLayout>
 <style>
   .mobile-qr {

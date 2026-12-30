@@ -1,5 +1,6 @@
 export const FUNPUT_CONSTANTS = {
   SITE_URL: 'https://funput.app',
+  SPONSORS_URL: 'https://github.com/sponsors/Funput',
   GITHUB_URL: 'https://github.com/Funput/Funput',
   DOCS_URL: 'https://docs.funput.app/',
   INSTALL_DOCS_URL: 'https://docs.funput.app/docs/install/',

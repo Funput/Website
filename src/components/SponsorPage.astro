@@ -1,0 +1,422 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { FUNPUT_CONSTANTS as links } from '../lib/constants';
+import { sponsorPaths, type Locale } from '../lib/locales';
+import SponsorGraph from './SponsorGraph.astro';
+import SponsorRibbon from './SponsorRibbon.astro';
+
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const en = locale === 'en';
+const title = en ? 'Support Funput' : 'Ủng hộ Funput';
+const description = en
+  ? 'Support Funput, a free and open-source Vietnamese input method, through GitHub Sponsors or a bank transfer with VietQR.'
+  : 'Ủng hộ Funput, bộ gõ tiếng Việt miễn phí và mã nguồn mở, qua GitHub Sponsors hoặc chuyển khoản bằng VietQR.';
+const account = '6474110495';
+const qrImages = [
+  { theme: 'light', src: '/donate/qr.png' },
+  { theme: 'dark', src: '/donate/qr-dark.png' },
+];
+---
+
+<BaseLayout
+  {title}
+  {description}
+  {locale}
+  canonicalPath={sponsorPaths[locale]}
+  languageAlternates={sponsorPaths}
+>
+  <div class="sponsor">
+    <div class="hero">
+      <div class="copy">
+        <h1>{title}</h1>
+        <p class="intro">
+          {en
+            ? 'Funput is free and open source. Your support helps improve Vietnamese typing across all platforms.'
+            : 'Funput là bộ gõ tiếng Việt miễn phí và mã nguồn mở. Mỗi đóng góp đều giúp dự án tiếp tục phát triển.'}
+        </p>
+      </div>
+      <SponsorRibbon />
+    </div>
+    <div class="methods">
+      {(en ? ['github', 'bank'] : ['bank', 'github']).map((method) =>
+        method === 'bank' ? (
+          <section class="bank">
+            <h2>{en ? 'Bank transfer' : 'Chuyển khoản'}</h2>
+            <p>{en ? 'Scan with a Vietnamese banking app.' : 'Quét mã bằng ứng dụng ngân hàng.'}</p>
+            <div class="visual">
+              {qrImages.map(({ theme, src }) => (
+                <img
+                  class="qr"
+                  data-qr-theme={theme}
+                  src={src}
+                  width="1280"
+                  height="1152"
+                  alt={`VietQR · Techcombank · ${account}`}
+                />
+              ))}
+            </div>
+            <div class="actions">
+              <button hidden id="copy-account" data-account={account}>
+                {en ? 'Copy account number' : 'Sao chép số tài khoản'}
+              </button>
+              {qrImages.map(({ theme, src }) => (
+                <a href={src} data-qr-theme={theme} download="Funput-VietQR.png">
+                  <svg
+                    width="17"
+                    height="17"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4" />
+                  </svg>
+                  {en ? 'Save QR' : 'Tải mã QR'}
+                </a>
+              ))}
+            </div>
+            <small role="status"></small>
+          </section>
+        ) : (
+          <section class="github">
+            <h2>GitHub Sponsors</h2>
+            <p>
+              {en ? 'Give once or become a monthly sponsor.' : 'Ủng hộ một lần hoặc hằng tháng.'}
+            </p>
+            <div class="graph">
+              <SponsorGraph />
+            </div>
+            <a class="primary" href={links.SPONSORS_URL}>
+              <img src="/github.svg" alt="" width="20" height="20" />
+              {en ? 'Sponsor on GitHub' : 'Ủng hộ qua GitHub'} <span aria-hidden="true">↗</span>
+            </a>
+          </section>
+        ),
+      )}
+    </div>
+    <aside>
+      <h2>{en ? 'Other ways to help' : 'Cách khác để đồng hành'}</h2>
+      <div class="actions">
+        <a href={links.GITHUB_URL}>☆ {en ? 'Star on GitHub' : 'Tặng sao'}</a>
+        <a href={links.GITHUB_URL + '/issues/new'}>{en ? 'Report a bug' : 'Báo lỗi'} ↗</a>
+        <button hidden id="share" data-url={links.SITE_URL + (en ? '/en/' : '/')}>
+          {en ? 'Share Funput' : 'Chia sẻ Funput'} ↗
+        </button>
+      </div>
+      <small role="status"></small>
+    </aside>
+  </div>
+</BaseLayout>
+<script>
+  const en = document.documentElement.lang === 'en';
+  for (const button of document.querySelectorAll<HTMLButtonElement>('#copy-account, #share')) {
+    const message = button.parentElement!.nextElementSibling!;
+    button.hidden = false;
+    button.addEventListener('click', async () => {
+      const { account, url } = button.dataset;
+      const value = account || url!;
+      message.textContent = '';
+      if (url && navigator.share) {
+        try {
+          await navigator.share({ title: 'Funput', url });
+          return;
+        } catch (error) {
+          if (error instanceof DOMException && error.name === 'AbortError') return;
+        }
+      }
+      try {
+        await navigator.clipboard.writeText(value);
+        message.textContent = account
+          ? en
+            ? 'Account number copied'
+            : 'Đã sao chép số tài khoản'
+          : en
+            ? 'Link copied'
+            : 'Đã sao chép liên kết';
+      } catch {
+        message.textContent = (en ? 'Copy manually: ' : 'Sao chép thủ công: ') + value;
+      }
+    });
+  }
+</script>
+<style>
+  .sponsor {
+    overflow: clip;
+    padding: 0 24px;
+    color: var(--ink);
+  }
+  .hero,
+  .methods,
+  aside {
+    max-width: 1056px;
+    margin-inline: auto;
+  }
+  .hero {
+    display: grid;
+    grid-template-columns: 1.1fr 1fr;
+    align-items: center;
+    padding: 18px 0 26px;
+  }
+  .copy {
+    position: relative;
+    z-index: 1;
+  }
+  h1,
+  h2 {
+    font: 800 28px/1.15 var(--font-display);
+    letter-spacing: -0.045em;
+    text-wrap: balance;
+  }
+  h1 {
+    font-size: clamp(46px, 6vw, 80px);
+    letter-spacing: -0.065em;
+  }
+  p {
+    color: var(--body-copy);
+    line-height: 1.7;
+    text-wrap: pretty;
+    font-size: 15px;
+    margin-top: 9px;
+  }
+  .intro {
+    font-size: clamp(16px, 1.55vw, 18px);
+    max-width: 480px;
+    margin-top: 22px;
+  }
+  .methods {
+    position: relative;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    border-radius: 30px;
+    background: var(--card);
+    box-shadow:
+      0 2px 4px #39244a04,
+      0 18px 50px -24px #41263722;
+  }
+  section {
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    position: relative;
+    padding: 36px 14px 38px;
+  }
+  section + section:before {
+    content: '';
+    position: absolute;
+    inset: 18px auto 18px 0;
+    width: 1px;
+    background: repeating-linear-gradient(var(--line) 0 6px, transparent 6px 12px);
+  }
+  .methods:before,
+  .methods:after {
+    content: '';
+    position: absolute;
+    background: var(--paper);
+    border-radius: 50%;
+    width: 26px;
+    height: 26px;
+    left: calc(50% - 13px);
+    top: -13px;
+  }
+  .methods:after {
+    top: auto;
+    bottom: -13px;
+  }
+  .visual,
+  .graph {
+    min-height: 288px;
+    width: 100%;
+    display: grid;
+    place-items: center;
+    margin: 22px 0;
+  }
+  .qr {
+    width: min(100%, 320px);
+    height: auto;
+    border-radius: 22px;
+  }
+  :global([data-theme='light']) [data-qr-theme='dark'],
+  :global([data-theme='dark']) [data-qr-theme='light'] {
+    display: none;
+  }
+  .actions,
+  aside {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  a,
+  button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    min-height: 46px;
+    padding: 10px 18px;
+    border-radius: 14px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  button[hidden] {
+    display: none;
+  }
+  .primary,
+  #copy-account {
+    background: var(--action);
+    color: var(--on-action);
+  }
+  .primary {
+    padding-inline: 24px;
+  }
+  .primary img {
+    filter: invert(1);
+  }
+  :global([data-theme='dark']) .primary img {
+    filter: none;
+  }
+  .primary:hover,
+  #copy-account:hover {
+    background: var(--action-hover);
+  }
+  [download] {
+    background: var(--paper);
+  }
+  [download]:hover {
+    background: var(--line);
+  }
+  aside {
+    justify-content: space-between;
+    padding: 40px 8px 56px;
+    position: relative;
+  }
+  aside h2 {
+    font-size: 22px;
+  }
+  aside a,
+  aside button {
+    padding: 0 10px;
+    color: var(--body-copy);
+  }
+  aside a:hover,
+  aside button:hover {
+    color: var(--link);
+  }
+  small {
+    position: absolute;
+    font-size: 13px;
+    color: var(--link);
+    user-select: all;
+    bottom: 10px;
+  }
+  aside small {
+    right: 18px;
+    bottom: 32px;
+  }
+  @media (max-width: 880px) {
+    .bank .actions {
+      gap: 6px;
+    }
+    .bank a,
+    .bank button {
+      padding-inline: 12px;
+      font-size: 13px;
+    }
+  }
+  @media (max-width: 760px) {
+    .hero,
+    .methods,
+    aside {
+      max-width: 480px;
+    }
+    .hero {
+      display: flex;
+      flex-direction: column-reverse;
+      text-align: center;
+      padding: 8px 0 30px;
+    }
+    .hero :global(svg) {
+      max-width: 290px;
+    }
+    .intro {
+      margin: 14px auto 0;
+      text-wrap: balance;
+    }
+    .methods {
+      grid-template-columns: 1fr;
+    }
+    .methods:before,
+    .methods:after {
+      display: none;
+    }
+    section + section:before {
+      inset: 0 16px auto;
+      height: 1px;
+      width: auto;
+      background: repeating-linear-gradient(90deg, var(--line) 0 6px, transparent 6px 12px);
+    }
+    section + section:after {
+      content: '';
+      position: absolute;
+      inset: -13px 0 auto;
+      height: 26px;
+      background:
+        radial-gradient(circle at left, var(--paper) 12px, transparent 13px),
+        radial-gradient(circle at right, var(--paper) 12px, transparent 13px);
+    }
+    .visual,
+    .graph {
+      min-height: 0;
+      margin: 22px 0;
+    }
+    .graph :global(svg) {
+      max-width: 304px;
+    }
+    aside {
+      justify-content: center;
+      flex-direction: column;
+      padding: 42px 0 56px;
+    }
+    aside .actions {
+      gap: 0 4px;
+    }
+    aside small {
+      right: auto;
+    }
+  }
+  @media (max-width: 440px) {
+    .sponsor {
+      padding-inline: 16px;
+    }
+    h1 {
+      font-size: clamp(35px, 10.5vw, 44px);
+    }
+    h2 {
+      font-size: 25px;
+    }
+    .bank .actions {
+      display: grid;
+      gap: 10px;
+      width: min(266px, 100%);
+    }
+    .bank a,
+    .bank button {
+      font-size: 14px;
+    }
+    .visual {
+      margin-top: 14px;
+    }
+    section {
+      padding-top: 30px;
+    }
+  }
+</style>

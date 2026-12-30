@@ -1,0 +1,39 @@
+---
+const threads = Array.from({ length: 24 }, (_, i) => i / 23);
+---
+
+<svg viewBox="0 0 530 300" fill="none" aria-hidden="true">
+  <defs>
+    <linearGradient id="tail" x2="1" y2="0">
+      <stop stop-color="#ff4681" stop-opacity="0" />
+      <stop offset=".3" stop-color="#ff6296" />
+      <stop offset=".5" stop-color="#ee22a1" />
+      <stop offset=".68" stop-color="#833aff" />
+      <stop offset="1" stop-color="#009bff" stop-opacity="0" />
+    </linearGradient>
+  </defs>
+  <g stroke="url(#tail)" opacity=".55" stroke-width=".85">
+    {threads.map((t) => (
+      <path
+        d={`M-80 ${230 + t * 60} C120 ${310 - t * 180} 235 ${90 + 270 * t} 414 ${166 - 38 * t} S655 ${15 + 155 * t} 802 ${45 + 80 * t}`}
+      />
+    ))}
+  </g>
+  <image href="/brand/sponsor-heart.svg" x="110" y="10" width="280" height="280" />
+</svg>
+<style>
+  svg {
+    width: 100%;
+    overflow: visible;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    svg {
+      animation: float 6s ease-in-out infinite alternate;
+    }
+    @keyframes float {
+      to {
+        translate: 0 -7px;
+      }
+    }
+  }
+</style>
