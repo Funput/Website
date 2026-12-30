@@ -1,4 +1,5 @@
 ---
+import SupportCard from '../components/SupportCard.astro';
 import BaseLayout from './BaseLayout.astro';
 import { articleJsonLd } from '../lib/seo';
 interface Props {
@@ -37,6 +38,9 @@ const {
       <time datetime={publishedTime}>{dateLabel}</time>
     </div>
     <slot />
+    <div class="support-card">
+      <SupportCard locale="vi" compact />
+    </div>
     <div class="folio">
       <a href="/blog/">← Tất cả bài viết</a>
       <a href="#top">Lên đầu trang ↑</a>
@@ -136,6 +140,11 @@ const {
     margin: auto;
     width: min(90%, 1160px);
     padding: 24px 0;
+  }
+  .support-card {
+    margin: auto;
+    width: min(90%, 1160px);
+    padding-bottom: 24px;
   }
   .folio a:hover {
     color: white;
