@@ -95,6 +95,40 @@ The site uses a paper, orange, and sage palette with Vietnamese typography. Shar
 
 - `HomeExperience.astro`: landing page and interactive tone marks.
 - `ReadingLayout.astro`: blog articles and the privacy policy, with a heading-based table of contents.
-- `src/pages/blog/index.astro`: journal listing and empty state. Draft posts stay unpublished.
+- `src/components/blog/BlogIndex.astro`: journal listing and empty state. Draft posts stay unpublished.
 
 Manage the background preview with `pnpm astro dev status`, `pnpm astro dev logs`, and `pnpm astro dev stop`.
+
+## Publishing bilingual blog posts
+
+Run `pnpm blog:new` for prompts, or supply a stable key, Vietnamese slug, English slug and format in that order.
+
+```sh
+pnpm blog:new typing-guide huong-dan-go typing-guide mdx
+```
+
+This creates two drafts under `src/content/blog/{vi,en}/`. Use lowercase ASCII letters, digits and single hyphens. Choose `md` for prose or `mdx` for components. Keep the same `translationKey` and UTC publication date in both files. Filenames determine the public URL and feed ID, so keep them stable after publication.
+
+### Prepare the pair
+
+1. Edit drafts independently. Publish both in the same PR by setting both `draft` flags to `false`. Keep `src/content/blog-legacy.json` empty. The example draft `welcome` needs an English partner before publication.
+2. Write each title, description, body, tags and optional SEO title in the target language. Link to articles and documentation in that language. Check section anchors separately because translated headings can have different IDs.
+3. In MDX, share components using relative imports such as `../../../components/blog/WindowsShot.astro`. Add UI strings to both languages in `src/lib/blog-copy.ts` and select them with `blogCopy(Astro.currentLocale)`. Pass localized feedback to browser code via data attributes. Preserve practice text, answers and commands.
+4. Translate alt text, captions and controls. Reuse existing screenshots until the apps have English interfaces.
+5. Add each absolute article URL once under its language heading in `public/llms.txt`. Follow the existing `- [Title](URL): Summary` format. Use an English description of the Vietnamese resource under **Blog in Vietnamese**. Under **Blog in English**, copy the English frontmatter title and description exactly.
+
+### Check before opening a PR
+
+```sh
+pnpm format:check
+pnpm blog:check
+pnpm blog:test
+pnpm check
+pnpm build
+node --experimental-strip-types --test scripts/blog-demos.test.mjs
+pnpm seo:check
+```
+
+The zero, one and eleven English article builds use disposable migration fixtures. The demo and SEO checks after the production build cover the actual articles. Vietnamese remains the default. The apps use `/blog/feed.json` for Vietnamese and the English edition has its own feed at `/en/blog/feed.json`.
+
+Run `pnpm preview` locally. Check both language directions on mobile and desktop in light and dark mode. Open each new article from the list and verify that the switcher opens its translation. On the list, switch languages on page 2, reload and try Back and Forward. Page 1 should have no page parameter. Check keyboard focus, demo feedback and the list with JavaScript disabled.

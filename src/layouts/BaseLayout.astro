@@ -9,6 +9,7 @@ import { GA_MEASUREMENT_ID, UMAMI_SCRIPT_URL, UMAMI_WEBSITE_ID } from '../lib/an
 import { pageJsonLd } from '../lib/seo';
 import type { SeoInput } from '../lib/seo';
 
+import { hasEnglishBlog, blogPaths } from '../lib/blog';
 interface Props extends SeoInput {
   jsonLd?: Record<string, unknown> | null;
 }
@@ -49,7 +50,14 @@ const {
     </script>
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="generator" content={Astro.generator} />
-    <link rel="alternate" type="application/feed+json" title="Funput Blog" href="/blog/feed.json" />
+    {(locale === 'vi' || (await hasEnglishBlog())) && (
+      <link
+        rel="alternate"
+        type="application/feed+json"
+        title="Funput Blog"
+        href={blogPaths[locale] + 'feed.json'}
+      />
+    )}
     <SeoHead
       title={title}
       description={description}

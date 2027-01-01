@@ -1,0 +1,115 @@
+---
+translationKey: kien-truc-funput
+title: 'Inside Funput: One typing engine, five platforms'
+seoTitle: 'Funput architecture: One Vietnamese engine, five platforms'
+description: 'Follow a keystroke through Funput’s shared Rust engine, native keyboards and desktop input methods, and see how direct typing works on Linux.'
+pubDate: 2026-10-18
+draft: false
+tags:
+  - funput-stories
+  - engineering
+  - linux
+---
+
+import ArchitectureDiagram from '../../../components/blog/ArchitectureDiagram.astro';
+
+Type `a`, then `s`, and “á” appears. Making that familiar gesture work in a messaging app on your phone, a desktop browser or a document on Linux takes two things. Funput has to **understand what you mean to write** and **put the result where you’re typing**.
+
+That’s the easiest way to understand **Funput’s architecture**. The platforms share Vietnamese language processing. Each operating system gets its own way of working with keyboards and text fields. You don’t need programming experience to read this diagram. Start with your own device.
+
+## Where to start on the diagram
+
+Across the top are the five places you’ll find Funput — **iPhone and iPad, Mac, Linux, Android and Windows**. Follow any branch down and the arrows lead to two shared blocks, `funput-engine` and `funput-core`.
+
+<ArchitectureDiagram />
+
+Imagine a team whose members receive input in different ways but consult the same Vietnamese rulebook. On a phone, they work through a touchscreen. On a computer, they use the operating system’s input facilities. Rules like **Telex uses `s` for an acute accent** and **VNI uses `1`** only need to be written once.
+
+| Part of the diagram           | What it does                                        | What you notice                                              |
+| ----------------------------- | --------------------------------------------------- | ------------------------------------------------------------ |
+| Platforms at the top          | Receive keys and work with the active app           | A keyboard, settings and text behavior suited to your device |
+| Bridges in the middle         | Connect platform-specific code to shared processing | Everything comes bundled with the app                        |
+| Engine and core at the bottom | Track the current word and apply Vietnamese rules   | Telex, VNI and tone placement share the same foundation      |
+
+## Follow a single keystroke
+
+Suppose you’ve selected Telex and want to type “á”.
+
+1. **You press `a`.** The part of Funput built for your device receives the key and passes it to the shared engine.
+2. **You press `s`.** The engine knows the current word contains `a`. Applying Telex rules gives “á”.
+3. **Funput updates the field.** The platform code returns the result to the active app using operations supported by that OS and text field.
+
+Here `s` acts as a tone key instead of adding an “s” after “a”. With VNI, `1` plays the same role.
+
+You see an accented letter. Inside, Funput separates **deciding which character belongs there** from **getting it into the app**. That separation lets the same typing rules work on different devices.
+
+## Two shared components, two jobs
+
+The names at the bottom of the diagram sound technical, but each component handles something familiar.
+
+### The engine tracks what you’re writing
+
+`funput-engine` keeps track of the keys you just pressed in the current word, the selected method and when a space or punctuation ends the word.
+
+That context lets Funput handle Backspace, restore the original keystrokes when appropriate or expand a saved shortcut. All three depend on **what you just did**, beyond the last key alone.
+
+### The core knows how to form Vietnamese letters
+
+`funput-core` answers a question. Given the letters already there and the key you just pressed, what should Telex or VNI produce?
+
+For example, Telex uses `aa` for “â” and `dd` for “đ”. VNI uses `a6` and `d9`. The core also contains tone placement rules. Look up individual combinations in the [Telex, VNI and Advanced Telex charts](/en/blog/telex-vni-advanced-telex/).
+
+Both shared components are written in the **Rust** programming language. For you, the important part is that all platforms draw on the same Vietnamese rules.
+
+## Why each device still needs its own code
+
+An iPhone keyboard can’t insert text exactly the way a Windows input method does. The operating system determines how Funput receives keys, which text it can edit and how it communicates with a field.
+
+That’s why each branch at the top has its own responsibilities.
+
+- **iPhone and iPad.** Add Funput to the iOS or iPadOS keyboard list.
+- **Android.** Funput provides a keyboard through Android’s input method system.
+- **macOS.** Funput integrates as an input source for Mac apps.
+- **Windows.** Funput receives keyboard events and updates text in the active application.
+- **Linux.** Funput works through Fcitx5 or IBus, which connect input methods to Linux desktop apps.
+
+In the diagram, **Shell** means the platform-specific layer. **IME** stands for input method editor, the mechanism through which Funput participates in text entry. These terms help explain why phone and desktop interfaces and features can differ, even if you never need the terms yourself.
+
+The bridges are **internal connections**. iOS, macOS and Linux use `funput-ffi`. Android uses `funput-jni`. Windows connects directly to the Rust code. These components ship with the corresponding edition and require no separate service signup.
+
+## What changes with direct typing on Linux?
+
+The new part of the Linux branch is **direct typing**, which inserts text straight into the field.
+
+With underlined composition, the input method holds the unfinished word in a temporary area. It’s visible in the field, but the app still needs a commit to add it to the document. With direct typing, each key updates the document. When you add a tone, Funput edits the text it just inserted.
+
+| Input behavior                    | What you’ll usually see                                                  |
+| --------------------------------- | ------------------------------------------------------------------------ |
+| Temporary composition, or preedit | The word in progress may be underlined or shown separately               |
+| Direct typing                     | Letters appear in the document immediately and change as you add accents |
+
+**Funput on Linux now favors direct typing and automatically chooses what works for each app.** With direct typing, the word is already in the document when you switch windows. There’s no pending composition to commit.
+
+Some apps provide too little information around the cursor or can’t apply all the required edits. Funput then falls back to underlined composition. You might see this in terminals, WPS Office or specialized fields. Sometimes the first word after changing fields is underlined. **Funput handles the choice automatically.**
+
+An underline alone doesn’t indicate a bug. If text repeats, disappears or changes incorrectly, record the app, typing method and keys so you can [report a concrete example](/en/blog/troubleshoot-vietnamese-input/).
+
+Two labels are easy to confuse. **Direct typing** on Linux describes how text reaches a field. **Direct Rust Link** on Windows describes how internal components connect.
+
+## What this design means for you
+
+**Keep familiar habits across devices.** Moving from Windows to Mac or Linux leaves the same basic Telex or VNI rules in place. Most of the learning is how to enable Funput and select a keyboard or input source on the new system.
+
+**Improvements can be shared.** A fix to a shared tone rule can reach all platforms through their respective updates. Each still needs integration, testing and a release before the change reaches installed devices.
+
+**Each platform can adapt.** Linux choosing between direct typing and preedit is one example. A common core leaves room for different interfaces and feature sets.
+
+**Accents are processed on your device.** The arrows show communication inside Funput. There’s no round trip to a server to add a tone. Our [privacy policy](/en/privacy/) explains how the typing path is designed to keep your text off Funput’s servers. Downloading updates or opening news is separate from processing keys.
+
+## Do you need to learn the whole diagram?
+
+Just choose the edition for your device, enable Funput and select your usual method. The diagram explains why there are several editions, how they all understand Telex and VNI and why some fields need special handling.
+
+For more detail, see the [diagram in the Funput repository](https://github.com/Funput/Funput/blob/main/assets/design/architecture.png) and the [introduction to input on Linux](https://github.com/Funput/Funput/blob/main/platforms/linux/README.md). This article describes the source code at the time of writing. Installed versions may receive changes in different releases.
+
+Ready to type? Choose **[Windows](/en/windows/), [macOS](/en/macos/), [Linux](/en/linux/), [iPhone and iPad](/en/ios/)** or **[Android](/en/android/)**. Sharing the work underneath helps the words on screen feel familiar.

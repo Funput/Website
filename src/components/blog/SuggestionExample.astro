@@ -1,4 +1,5 @@
 ---
+import { blogCopy } from '../../lib/blog-copy';
 interface Props {
   /** `english` is the bundled lexicon on a fresh install. `next` is a learned pair after Space. */
   variant?: 'english' | 'next';
@@ -6,20 +7,18 @@ interface Props {
 
 const { variant = 'english' } = Astro.props;
 const isNext = variant === 'next';
+const copy = blogCopy(Astro.currentLocale).suggestion;
 ---
 
 {isNext ? (
-  <figure
-    class="suggestion-example"
-    aria-label="Sau từ xin và dấu cách, thanh gợi ý có thể hiện chào"
-  >
+  <figure class="suggestion-example" aria-label={copy.nextLabel}>
     <div class="example-heading">
-      <span>SAU MỘT CẶP BẠN HAY VIẾT</span>
+      <span>{copy.nextTitle}</span>
       <span aria-hidden="true">✳</span>
     </div>
     <div class="example-flow">
       <div class="example-input">
-        <span class="example-label">BẠN VỪA GÕ</span>
+        <span class="example-label">{copy.previous}</span>
         <div class="example-keys">
           <kbd>xin</kbd>
           <span>+</span>
@@ -30,24 +29,21 @@ const isNext = variant === 'next';
         →
       </span>
       <div class="example-output">
-        <span class="example-label">THANH CÓ THỂ HIỆN</span>
+        <span class="example-label">{copy.predicted}</span>
         <span class="chip accept">chào</span>
       </div>
     </div>
-    <figcaption>
-      Máy mới chưa có chữ này. Funput hiện chào khi bạn đã viết “xin chào” hơn một lần, và cặp đó rõ
-      hơn các từ khác.
-    </figcaption>
+    <figcaption>{copy.nextCaption}</figcaption>
   </figure>
 ) : (
-  <figure class="suggestion-example" aria-label="Gõ wor, thanh gợi ý hiện work, world và words">
+  <figure class="suggestion-example" aria-label={copy.label}>
     <div class="example-heading">
-      <span>TỪ NGÀY CÀI ĐẦU</span>
+      <span>{copy.title}</span>
       <span aria-hidden="true">✳</span>
     </div>
     <div class="example-flow">
       <div class="example-input">
-        <span class="example-label">BẠN GÕ</span>
+        <span class="example-label">{copy.input}</span>
         <div class="example-keys">
           <kbd>w</kbd>
           <kbd>o</kbd>
@@ -58,7 +54,7 @@ const isNext = variant === 'next';
         →
       </span>
       <div class="example-output">
-        <span class="example-label">THANH GỢI Ý</span>
+        <span class="example-label">{copy.bar}</span>
         <div class="chip-row">
           <span class="chip accept">work</span>
           <span class="chip">world</span>
@@ -66,9 +62,7 @@ const isNext = variant === 'next';
         </div>
       </div>
     </div>
-    <figcaption>
-      Hai chữ Latin là đủ để hỏi từ điển tiếng Anh đi kèm. Chạm từ nào cũng được; work đứng đầu.
-    </figcaption>
+    <figcaption>{copy.caption}</figcaption>
   </figure>
 )}
 

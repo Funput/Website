@@ -1,0 +1,159 @@
+---
+translationKey: khong-go-duoc-tieng-viet-ubuntu
+title: 'Fix Vietnamese typing in Chrome and VS Code on Ubuntu'
+seoTitle: 'Fix Vietnamese typing in Chrome and VS Code on Ubuntu'
+description: 'Is Vietnamese working in Text Editor but failing in Chrome, Chromium or VS Code? Check extensions, Edit Context, Snap packages and input support on Wayland and X11.'
+pubDate: 2026-11-22
+draft: false
+tags:
+  - linux
+  - ubuntu
+  - troubleshooting
+---
+
+import UbuntuTypingCheck from '../../../components/blog/UbuntuTypingCheck.astro';
+
+Open **Text Editor** on Ubuntu, type `xin chaof` with Telex or `xin chao2` with VNI and press Space. If Text Editor shows **xin chào** but Chrome, Chromium or VS Code shows raw keys, drops accents or repeats letters, start with the affected app.
+
+- **Chrome or Chromium only:** [isolate extensions, then try Wayland IME or XWayland](#fix-chrome-or-chromium).
+- **VS Code only:** [update, disable Edit Context, change packages or switch Ozone platforms](#fix-vs-code).
+- **Text Editor fails too:** [reselect the Vietnamese input source](#if-text-editor-also-fails).
+- Before launching an app from Terminal, [identify the right executable](#identify-the-launch-command).
+
+This guide focuses on Ubuntu when Text Editor works. On Windows, macOS or mobile, see [Vietnamese input troubleshooting](/en/blog/troubleshoot-vietnamese-input/).
+
+## Identify the launch command
+
+Open Terminal and run:
+
+```bash
+echo "$XDG_SESSION_TYPE"
+command -v google-chrome google-chrome-stable chromium code
+snap list code chromium 2>/dev/null
+```
+
+- `wayland` or `x11` tells you the session type.
+- Use the executable reported by `command -v` below. Google Chrome installed from a `.deb` typically uses `google-chrome` or `google-chrome-stable`. Chromium on Ubuntu is usually a Snap. VS Code from Ubuntu Software often is too. Look for `code` in `snap list code`.
+- For Microsoft’s `.deb` version of VS Code, prefer `/usr/bin/code` to avoid launching the Snap by mistake.
+
+## Fix Chrome or Chromium
+
+### Only one website fails
+
+Click your Chrome profile icon, choose **Guest** and retry the same field. If it works, return to your regular profile, open `chrome://extensions` and disable text-related extensions such as spell checkers one by one. Reload after each change to isolate the cause. If Guest fails too but other sites work, open the site in Firefox or write in Text Editor and paste your text to keep working. [Google’s Guest mode guide](https://support.google.com/chrome/answer/6130773?hl=vi).
+
+### Accents disappear on multiple sites, including the test field
+
+Quit the browser completely with **⋮ → Exit** or close every Chromium window. Try the following in order. After each launch, reselect Vietnamese input and type in the [test field](#test-again).
+
+**1. Try native Wayland with IME support.** Use this only if `echo "$XDG_SESSION_TYPE"` returns `wayland`. Substitute the executable you identified for `google-chrome`.
+
+```bash
+google-chrome --ozone-platform=wayland --enable-wayland-ime
+```
+
+The flag enables input method support when Chromium or Electron runs directly on Wayland. [Fcitx5 on Chromium and Electron under Wayland](https://fcitx-im.org/wiki/Using_Fcitx_5_on_Wayland).
+
+**2. If accents still disappear, use XWayland.** This often works more reliably on **GNOME with Fcitx5** and matches the Fcitx5 recommendation for Chrome on GNOME.
+
+```bash
+google-chrome --ozone-platform=x11
+```
+
+This launches the window through **XWayland**, the X11 compatibility layer in a Wayland session. If typing works, reuse the command as needed. To return to normal, quit the browser and launch it from the app menu.
+
+**3. If you’re already on `x11` or XWayland still shows raw keys**, [set the input method for one launch](#set-the-input-method-for-one-launch).
+
+## Fix VS Code
+
+### Update VS Code first
+
+Newer releases address some editor IME issues. Open **Help → Check for Updates** or update your `.deb` package using [Microsoft’s Linux instructions](https://code.visualstudio.com/docs/setup/linux). Retry the phrase in a **Plain Text** file.
+
+### Search works but editing a file fails
+
+Try disabling **Edit Context**, which controls how the editor receives input from an IME. Some Linux users report that disabling it resolved their issue. Others also needed to switch from Snap to `.deb`. [VS Code issue on Edit Context and Linux IMEs](https://github.com/microsoft/vscode/issues/261145).
+
+1. Press `Ctrl+,` for **Settings**. Under **User**, search for `@id:editor.editContext` and clear **Editor: Edit Context**. If already off, continue to Snap or Ozone below.
+2. Open the Command Palette with `Ctrl+Shift+P`, run **Developer: Reload Window** and retry the sample in a **Plain Text** file.
+3. If nothing changes, leave it off while testing other steps or restore the default. If only the integrated terminal fails, use Ubuntu’s Terminal app to keep working.
+
+### All fields show raw keys in the Snap edition
+
+Check `snap list code` if unsure. On Ubuntu the Snap edition often has more trouble connecting to input methods, particularly Fcitx5. Quit VS Code, download the Microsoft `.deb` for your architecture and install it following Microsoft’s instructions. Run `/usr/bin/code` to open that edition and try again. You can keep the Snap during testing. [Microsoft’s installation guide](https://code.visualstudio.com/docs/setup/linux) · [Ngó Sen’s Fcitx5 compatibility notes](https://github.com/ngosen/ngosen#vs-code-trên-ubuntu)
+
+### The .deb edition still loses accents everywhere
+
+Quit VS Code completely. Try these steps in order, replacing `/usr/bin/code` if `command -v code` reports a different path for your installation.
+
+**1. Try native Wayland with IME support** if your session is `wayland`.
+
+```bash
+/usr/bin/code --ozone-platform=wayland --enable-wayland-ime
+```
+
+[Electron’s Ozone and Wayland IME flags](https://github.com/electron/electron/blob/main/docs/api/command-line-switches.md) · [Fcitx5 on Electron under Wayland](https://fcitx-im.org/wiki/Using_Fcitx_5_on_Wayland)
+
+**2. If it still fails, try XWayland.**
+
+```bash
+/usr/bin/code --ozone-platform=x11
+```
+
+**3. If your session is `x11` or both launches still show raw keys**, [set the input method explicitly](#set-the-input-method-for-one-launch).
+
+Reuse whichever command works. To revert, quit VS Code and launch it from the app menu.
+
+## Set the input method for one launch
+
+Use this when Text Editor works but `--ozone-platform=x11` or a native X11 session still gives raw keys. Set the input method for **one launch** of the affected app. Pick the line for IBus or Fcitx5. For VS Code installed from a `.deb`, replace `google-chrome` with `/usr/bin/code`. Quit the app before each attempt.
+
+```bash
+# Fcitx5
+GTK_IM_MODULE=fcitx XMODIFIERS=@im=fcitx google-chrome --ozone-platform=x11
+
+# IBus
+GTK_IM_MODULE=ibus XMODIFIERS=@im=ibus google-chrome --ozone-platform=x11
+```
+
+These variables affect only that launch. **Avoid setting `GTK_IM_MODULE` globally** on Wayland if other GTK apps work correctly. Modern GTK normally uses the compositor’s text-input protocol on Wayland. Forcing a global module can interfere with other apps. [Fcitx5 integration guide](https://fcitx-im.org/wiki/Setup_Fcitx_5) · [When Wayland needs GTK_IM_MODULE](https://fcitx-im.org/wiki/Using_Fcitx_5_on_Wayland)
+
+If GTK modules for X11/XWayland are missing, install `fcitx5-frontend-gtk3` and `fcitx5-frontend-gtk4` for Fcitx5 or `ibus-gtk3` and `ibus-gtk4` for IBus. Retry the chosen command. [Ubuntu’s Fcitx5 GTK packages](https://packages.ubuntu.com/search?keywords=fcitx5-frontend-gtk) · [Ubuntu’s IBus GTK packages](https://packages.ubuntu.com/ibus)
+
+## If Text Editor also fails
+
+Fix Ubuntu’s input source first, then return to Chrome or VS Code.
+
+1. Identify **IBus** or **Fcitx5**. Ubuntu GNOME usually defaults to IBus.
+2. For **IBus on GNOME**, open **Settings → Keyboard → Input Sources**, add your input method’s Vietnamese source and select it.
+3. For **Fcitx5**, open **Fcitx 5 Configuration**, add the Vietnamese input method and activate it in Text Editor.
+4. Check Vietnamese mode and choose Telex or VNI in the input method’s settings.
+5. Retry `xin chaof` or `xin chao2` in Text Editor.
+
+For Funput, follow the [IBus](https://docs.funput.app/en/docs/install/linux/ibus) or [Fcitx5](https://docs.funput.app/en/docs/install/linux/fcitx5) instructions. If the source is right but accents still fail, see [Linux troubleshooting](https://docs.funput.app/en/docs/install/linux/troubleshooting).
+
+## Test again
+
+In Chrome or Chromium, use the field below. In VS Code, try the same phrase in a **Plain Text** file, then return to the original field. Some letters may be underlined during composition. Press Space and check that **xin chào** appears in full with the right accent.
+
+<UbuntuTypingCheck />
+
+Still failing? Record your Ubuntu version, input framework, Chrome or VS Code version, package type (`snap` or `.deb`), session (`wayland` or `x11`) and results before and after each step. Include these details when [reporting a Funput issue](https://github.com/Funput/Funput/issues). You can also [install Funput for Linux](/en/linux/) for Telex and VNI or read [why consider a modern Linux input method](/en/blog/modern-vietnamese-input-for-linux/).
+
+## Frequently asked questions
+
+### Can I type Vietnamese in the VS Code Snap?
+
+Sometimes. On Ubuntu, the Snap is often the culprit when every VS Code field shows raw keys but Text Editor works. Try Microsoft’s `.deb` before concluding your input method is broken.
+
+### Which steps differ between Wayland and X11?
+
+Check `echo "$XDG_SESSION_TYPE"`. On Wayland, try `--ozone-platform=wayland --enable-wayland-ime` first. If unstable, use `--ozone-platform=x11` for XWayland. On X11, skip Wayland flags and go straight to setting `GTK_IM_MODULE` / `XMODIFIERS` for a single launch.
+
+### Must I switch from UniKey or Bamboo to Funput to fix Chrome?
+
+No. These steps address the connection between your app and your current input method. If Text Editor works, troubleshoot Chrome or VS Code first. Funput is an option if you want to switch or need Telex, VNI and newer Linux documentation.
+
+### Should I put `GTK_IM_MODULE` in `/etc/environment`?
+
+Avoid a global setting on Wayland when other GTK apps are working. Set the variable just for the Chrome or VS Code launch through X11/XWayland as shown above. For system-wide problems while configuring Fcitx5 or IBus on X11, follow the [Linux session guide](https://docs.funput.app/en/docs/install/linux/session-setup) instead of copying variables from an old post.

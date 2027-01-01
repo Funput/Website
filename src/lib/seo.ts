@@ -81,7 +81,9 @@ export function pageJsonLd(input: SeoInput) {
     '@graph': [
       ...identity(),
       {
-        '@type': input.canonicalPath === '/blog' ? 'CollectionPage' : 'WebPage',
+        '@type': /^\/(en\/)?blog\/?$/.test(input.canonicalPath ?? '')
+          ? 'CollectionPage'
+          : 'WebPage',
         '@id': `${seo.url}#webpage`,
         url: seo.url,
         name: seo.title,
@@ -238,7 +240,7 @@ export function articleJsonLd(input: SeoInput & { publishedTime: string }) {
         headline: input.title,
         description: seo.description,
         image: [seo.ogImage],
-        inLanguage: 'vi',
+        inLanguage: seo.locale,
         mainEntityOfPage: { '@id': `${seo.url}#webpage` },
         datePublished: input.publishedTime,
         dateModified: input.modifiedTime ?? input.publishedTime,
@@ -253,8 +255,18 @@ export function articleJsonLd(input: SeoInput & { publishedTime: string }) {
       {
         '@type': 'BreadcrumbList',
         itemListElement: [
-          { '@type': 'ListItem', position: 1, name: 'Funput', item: canonicalUrl() },
-          { '@type': 'ListItem', position: 2, name: 'Blog', item: canonicalUrl('/blog') },
+          {
+            '@type': 'ListItem',
+            position: 1,
+            name: 'Funput',
+            item: canonicalUrl(localizedLandingPath(seo.locale)),
+          },
+          {
+            '@type': 'ListItem',
+            position: 2,
+            name: 'Blog',
+            item: canonicalUrl(seo.locale === 'en' ? '/en/blog' : '/blog'),
+          },
           { '@type': 'ListItem', position: 3, name: input.title, item: seo.url },
         ],
       },

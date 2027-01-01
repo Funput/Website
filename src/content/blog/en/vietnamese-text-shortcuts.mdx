@@ -1,0 +1,142 @@
+---
+translationKey: go-tat-tieng-viet-funput
+title: 'Vietnamese text shortcuts: Build your own snippet library in Funput'
+seoTitle: 'How to create Vietnamese text shortcuts with Funput'
+description: 'Turn abbreviations into full Vietnamese replies on Windows, macOS and Linux. Learn how capitalization works and import shortcuts from UniKey on Windows.'
+pubDate: 2026-10-17T08:00:00Z
+draft: false
+tags:
+  - shortcuts
+  - guides
+  - productivity
+---
+
+import ShortcutExample from '../../../components/blog/ShortcutExample.astro';
+
+“Cảm ơn bạn!” “Mình đã nhận được thông tin.” “Trân trọng,”. A thank-you, an acknowledgment, a sign-off. We type these every day. **Text shortcuts** replace a short sequence with a saved phrase, leaving you time for the parts of an email or document that take thought.
+
+On **Windows, macOS and Linux**, build your own list under **Gõ tắt**. We’ll create your first shortcut, explore capitalization and put together a starter list.
+
+<ShortcutExample />
+
+## How do shortcuts differ from Telex and VNI?
+
+Text expansion **replaces a sequence you define with a complete word or phrase**. Save `cm` as “Cảm ơn bạn!”, then type `cm` and press Space to insert it.
+
+Telex and VNI use letters or numbers to add Vietnamese accents. For example, Telex turns `chaof` into “chào”. A shortcut can turn `xch` into the entire greeting “Xin chào bạn!”
+
+| Goal                                         | Feature            |
+| -------------------------------------------- | ------------------ |
+| Type accented Vietnamese using familiar keys | Telex or VNI       |
+| Insert a recurring phrase                    | Text shortcuts     |
+| Repair old text with an encoding mismatch    | Encoding converter |
+
+Use shortcuts alongside Telex or VNI. For tone keys, see the [Telex, VNI and Advanced Telex charts](/en/blog/telex-vni-advanced-telex/).
+
+## Create your first shortcut
+
+Activate Funput and try a Vietnamese sentence in a notes app. If you need to install it, choose [Windows](/en/windows/), [macOS](/en/macos/) or [Linux](/en/linux/).
+
+### 1. Open Text shortcuts
+
+On Windows, open settings from the Funput tray icon. On macOS, open Funput Settings from the input menu. On Linux, launch the Funput settings app. Select **Gõ tắt** and check **Bật gõ tắt** (Enable text shortcuts).
+
+### 2. Add a trigger and its replacement
+
+Click **Add** (Thêm) and fill in both fields.
+
+- **Shortcut:** `cm`
+- **Replacement:** `Cảm ơn bạn!`
+
+Finish both fields before adding another entry. Keep this trigger lowercase so it’s easy to test and remember.
+
+### 3. Test with Space
+
+Open Notepad, TextEdit or another basic editor. Type `cm` and press **Space**. Expect “Cảm ơn bạn!” followed by a space.
+
+Type the keys yourself. Pasting `cm` from the clipboard skips those keystrokes. Once it works in a note, try your regular email or document editor.
+
+> **Get one entry working first.** Test `cm` before expanding your list. That way you can verify setup without searching through dozens of entries.
+
+## A starter list for work and email
+
+Choose phrases **you actually use** and triggers unlikely to appear in ordinary writing. These are ideas to add yourself. They don’t come preinstalled.
+
+| Shortcut | Replacement                              | Use                                   |
+| -------- | ---------------------------------------- | ------------------------------------- |
+| `cm`     | Cảm ơn bạn!                              | Thank someone at the end of a message |
+| `xch`    | Xin chào bạn!                            | Open a conversation                   |
+| `xnt`    | Mình đã nhận được thông tin.             | Acknowledge receipt                   |
+| `xph`    | Mình sẽ phản hồi sau khi kiểm tra.       | Ask for time to check                 |
+| `xtl`    | Bạn xem giúp mình tài liệu đính kèm nhé. | Send an attachment                    |
+| `xtt`    | Trân trọng,                              | Sign off                              |
+
+Try starting work-related triggers with `x`, then add letters that remind you of the phrase. Check how often you need to type the trigger literally.
+
+For example, `kg` is memorable for “không” but inconvenient if you often enter weights in kilograms. Give products and technical terms distinct shortcuts so you can still type their names literally.
+
+## Control capitalization
+
+**Automatic case detection** (Tự nhận diện hoa/thường) lets one entry match different capitalizations. It can also change the case of the replacement.
+
+Save `vn` as “việt nam” and enable the option.
+
+| Type and press Space | Funput inserts |
+| -------------------- | -------------- |
+| `vn`                 | việt nam       |
+| `Vn`                 | Việt nam       |
+| `VN`                 | VIỆT NAM       |
+
+With `Vn`, Funput capitalizes only the first letter and never lowercases existing capitals. Save `tp` → `TP. HCM` and `Tp` still produces `TP. HCM`. For proper names, save the capitals you need, as in `vn` → `Việt Nam`.
+
+For exact spelling like “Cảm ơn bạn!”, “Funput” or a brand name, save the desired case and type the trigger in lowercase. Or **turn off automatic case detection**. Only an exact match will expand, with the replacement exactly as saved.
+
+## Using shortcuts in English mode
+
+Turning off Vietnamese can leave shortcuts active. Funput has a separate option for expansion in English mode.
+
+On Windows, look for **Gõ tắt cả khi ở chế độ tiếng Anh**. On macOS, look for **Gõ tắt khi tắt tiếng Việt**. Check this setting if you regularly enter code, variable names or technical strings that must stay literal.
+
+To pause all expansion, switch off **Enable text shortcuts**. Your list stays saved for when you turn it back on.
+
+## Missing or unexpected expansions
+
+Test one small example before changing several settings.
+
+| Symptom                                 | Check                                                            |
+| --------------------------------------- | ---------------------------------------------------------------- |
+| `cm` stays unchanged after Space        | Is Funput active, expansion enabled and the `cm` entry complete? |
+| `cm` expands but `CM` doesn’t           | Automatic case detection                                         |
+| Unexpected initial capital or all caps  | Trigger capitalization (`Vn` versus `VN`) and case detection     |
+| Expansion continues with Vietnamese off | Expansion in English mode                                        |
+| One app behaves differently             | Try the same trigger in a notes app                              |
+
+If an ordinary word expands unexpectedly, choose a less common trigger. Temporarily disable expansion to confirm that the list is responsible.
+
+For lost accents, duplicate letters or missing Vietnamese input, see our [input troubleshooting guide](/en/blog/troubleshoot-vietnamese-input/). Those issues can extend beyond shortcuts.
+
+## Frequently asked questions
+
+### Do shortcuts work with VNI?
+
+Yes. Keep your usual VNI or Telex method and add shortcuts for your work.
+
+### Do I need a special key combination?
+
+For these examples, type the trigger and press Space. Punctuation that ends a word can also trigger expansion. Space is easiest to test first.
+
+### Can I import UniKey shortcuts?
+
+On Windows, open **Data** (Dữ liệu) and choose **Import shortcuts from UniKey**. Test several entries with Space and verify capitalization before relying on them. See [Funput for Windows documentation](https://docs.funput.app/en/docs/install/windows).
+
+### Does my list sync across computers?
+
+This guide sets up each machine separately. Don’t assume automatic sync. Windows and macOS can export and import settings, including shortcuts. Back up your current configuration before importing another and check the entries afterward.
+
+## Start with three phrases
+
+Choose a greeting, an acknowledgment and a thank-you. Add each to Funput, try it in a note and put it to work. After a few days, keep what helps and change triggers that collide with everyday text.
+
+**Spend less time retyping familiar phrases and more time saying what matters.**
+
+Start with Funput for [Windows](/en/windows/), [macOS](/en/macos/) or [Linux](/en/linux/). To compare interfaces, see the [Windows](https://docs.funput.app/en/docs/install/windows) and [macOS](https://docs.funput.app/en/docs/install/macos) setup docs.

@@ -1,0 +1,147 @@
+---
+translationKey: cach-go-vni
+title: 'Learn to type Vietnamese with VNI in 10 exercises'
+seoTitle: 'How to type Vietnamese with VNI: 10 beginner exercises'
+description: 'Learn what each number key does in VNI, then practice Vietnamese letters, tone marks and full sentences in ten interactive exercises.'
+pubDate: 2026-12-01T01:00:00Z
+draft: false
+tags:
+  - guides
+  - vni
+---
+
+import VniExercise from '../../../components/blog/VniExercise.astro';
+import VniKeyGuide from '../../../components/blog/VniKeyGuide.astro';
+
+With **VNI**, you use number keys to form Vietnamese letters and add tone marks. Type `a1` for **á** or `a6` for **â**. Need both the circumflex and the acute accent? Type `a61` for **ấ**.
+
+<VniKeyGuide />
+
+## VNI keys from 0 to 9
+
+<div class="vni-key-table">
+
+| Key | Function             | Example                      |
+| --- | -------------------- | ---------------------------- |
+| `1` | Acute accent (sắc)   | `a1` → á                     |
+| `2` | Grave accent (huyền) | `a2` → à                     |
+| `3` | Hook above (hỏi)     | `a3` → ả                     |
+| `4` | Tilde (ngã)          | `a4` → ã                     |
+| `5` | Dot below (nặng)     | `a5` → ạ                     |
+| `6` | Circumflex           | `a6` → â, `e6` → ê, `o6` → ô |
+| `7` | Horn                 | `o7` → ơ, `u7` → ư           |
+| `8` | Breve                | `a8` → ă                     |
+| `9` | Letter đ             | `d9` → đ                     |
+| `0` | Remove the tone mark | `a10` → a, `a610` → â        |
+
+</div>
+
+Start with the base letter. Use a number to form â, ă, ê, ô, ơ, ư or đ if needed, then add the tone. Pressing `0` removes the tone from the current syllable while keeping the letter you formed.
+
+Open each exercise, enter the VNI keystrokes and press **Check** (Kiểm tra). You can practice right here with a regular keyboard.
+
+## Add a tone
+
+Keys `1` through `5` give you sắc, huyền, hỏi, ngã and nặng, respectively. Try adding the tone after you type the syllable.
+
+<VniExercise
+  number={1}
+  title="Acute accent"
+  target="má"
+  hint="Type ma, then press 1 for the acute accent."
+  answers={['ma1']}
+/>
+
+<VniExercise
+  number={2}
+  title="Grave accent"
+  target="bà"
+  hint="Press 2 for the grave accent."
+  answers={['ba2']}
+/>
+
+<VniExercise
+  number={3}
+  title="Hook above and tilde"
+  target="củ cũ"
+  hint="Use 3 on the first syllable and 4 on the second."
+  answers={['cu3 cu4']}
+/>
+
+<VniExercise
+  number={4}
+  title="Dot below"
+  target="mẹ"
+  hint="Type me, then press 5 to add a dot below."
+  answers={['me5']}
+/>
+
+## Form Vietnamese letters
+
+Keys `6` through `9` form letters such as **ô**, **ơ**, **ă** and **đ**. Combine them with the tone keys you just learned.
+
+<VniExercise
+  number={5}
+  title="Circumflex"
+  target="tôi"
+  hint="Press 6 to turn o into ô."
+  answers={['to6i', 'toi6']}
+/>
+
+<VniExercise
+  number={6}
+  title="Horn and grave accent"
+  target="cờ"
+  hint="Use 7 to form ơ and 2 for the grave accent."
+  answers={['co72', 'co27']}
+/>
+
+<VniExercise
+  number={7}
+  title="Breve"
+  target="ăn"
+  hint="Press 8 to turn a into ă."
+  answers={['a8n', 'an8']}
+/>
+
+<VniExercise
+  number={8}
+  title="The letter đ"
+  target="đi"
+  hint="Type d and press 9 to make đ."
+  answers={['d9i', 'di9']}
+/>
+
+## Practice words and sentences
+
+You can press a tone key immediately after the vowel or after the final consonant. Space the syllables as you normally would in a sentence.
+
+<VniExercise
+  number={9}
+  title="A circumflex and an acute accent"
+  target="tiếng"
+  hint="Use 6 for ê and 1 for the acute accent."
+  answers={['tie6ng1', 'tie61ng', 'tieng61', 'tieng16', 'tie1ng6']}
+/>
+
+<VniExercise
+  number={10}
+  title="A complete sentence"
+  target="Tôi yêu tiếng Việt."
+  hint="Form ô, ê, ế and ệ in order. Remember the final period."
+  answers={[
+    'To6i ye6u tie6ng1 Vie6t5.',
+    'To6i ye6u tie61ng Vie65t.',
+    'To6i ye6u tie6ng1 Vie65t.',
+    'To6i ye6u tie61ng Vie6t5.',
+    'Toi6 yeu6 tie6ng1 Vie65t.',
+  ]}
+/>
+
+## What if the numbers stay on screen?
+
+- **In these exercises**, enter both letters and numbers. For **má**, the exercise needs to receive `ma1`. If your keyboard already changes that to **má**, switch to English mode and try again.
+- **In a notes app**, turn on Vietnamese in Funput and select **VNI** in typing settings. Type `ma1` and press Space. If you still see `ma1`, [check your input method and mode](/en/blog/troubleshoot-vietnamese-input/).
+- **On a phone**, tap a text field and select the Funput keyboard. VNI brings up the number row. [Android setup](/en/blog/set-up-vietnamese-keyboard-android/) · [iPhone and iPad setup](/en/blog/enable-funput-keyboard-iphone-ipad/)
+
+Curious how the same word looks when typed with letters or numbers? [Compare Telex and VNI key charts](/en/blog/telex-vni-advanced-telex/).

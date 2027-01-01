@@ -32,6 +32,9 @@ Funput runs on:
 - [Funput for Linux](https://funput.app/linux/): Vietnamese input method for Fcitx5 and IBus; Ubuntu, Debian, Fedora, openSUSE and Arch on x86-64.
 - [Funput for iOS](https://funput.app/ios/): Vietnamese keyboard for iPhone and iPad; App Store ID 6788829996.
 - [Funput for Android](https://funput.app/android/): Vietnamese keyboard for phones and tablets; Google Play package app.funput.funput.
+
+## Blog in Vietnamese
+
 - [Funput 2026 Recap](https://funput.app/blog/funput-2026-recap/): Vietnamese year in review covering releases, platform support, community contributions and privacy.
 - [Happy New Year 2027](https://funput.app/blog/chao-nam-moi-2027/): A thank-you note to the Funput community and details of the 50-code Tuế Nguyệt giveaway for iOS users.
 - [Introducing Funput](https://funput.app/blog/funput-la-gi/): Vietnamese introduction to Funput, Telex/VNI, supported devices and official downloads.
@@ -58,6 +61,38 @@ Funput runs on:
 - [Troubleshoot Vietnamese typing](https://funput.app/blog/khong-go-duoc-tieng-viet/): Diagnose keyboard selection, Telex/VNI mismatches and app-specific input problems across Windows, macOS, Linux, iOS and Android.
 - [Fix Vietnamese typing in Chrome and VS Code on Ubuntu](https://funput.app/blog/khong-go-duoc-tieng-viet-ubuntu/): Per-app fixes for Chrome, Chromium and VS Code on Wayland or X11: Wayland IME, XWayland, Edit Context, Snap vs `.deb`, and per-launch IM modules. Retest with Telex or VNI.
 - [Fix Vietnamese typing on KDE Plasma Wayland](https://funput.app/blog/khong-go-duoc-tieng-viet-kde-plasma-wayland/): Select Fcitx 5 in Virtual Keyboard, add Funput, and test in Kate to distinguish session and app-specific input problems.
+
+## Blog in English
+
+- [Funput Blog](https://funput.app/en/blog/): News and guides in English.
+- [Funput 2026 Recap: A year of typing Vietnamese together](https://funput.app/en/blog/funput-2026-recap/): From our first lines of code to nearly 100 releases, here’s what your messages, bug reports and everyday keystrokes taught us in 2026.
+- [Hello, 2027! Thanks for spending the year with Funput](https://funput.app/en/blog/happy-new-year-2027/): A New Year’s wish from Funput and 50 free Tuế Nguyệt calendar download codes for our iOS community.
+- [Meet Funput, a Vietnamese keyboard for all your devices](https://funput.app/en/blog/what-is-funput/): Get to know Funput, a free, open-source Vietnamese input method. Compare Telex and VNI, check device requirements and download the right version.
+- [Telex, VNI or Advanced Telex? Find your way to type Vietnamese](https://funput.app/en/blog/telex-vni-advanced-telex/): Compare the keys for Vietnamese letters and tones, try sample phrases and learn how Funput’s Telex+ handles w and square brackets.
+- [Learn to type Vietnamese with VNI in 10 exercises](https://funput.app/en/blog/type-vietnamese-with-vni/): Learn what each number key does in VNI, then practice Vietnamese letters, tone marks and full sentences in ten interactive exercises.
+- [Why Telex adds accents to English words and how to type in both languages](https://funput.app/en/blog/typing-vietnamese-and-english/): Keep English words intact in Vietnamese sentences with Funput’s English auto-restore. Learn why text and test behave differently and how to recover either word.
+- [How to enable the Funput keyboard on iPhone and iPad](https://funput.app/en/blog/enable-funput-keyboard-iphone-ipad/): Add Funput to iOS or iPadOS, understand Allow Full Access, switch keyboards with the globe key and type your first Vietnamese sentence.
+- [A fresh look for Funput on Windows](https://funput.app/en/blog/new-funput-interface-windows/): Explore the new Windows interface, from your first Telex or VNI keystrokes to per-app language switching, text shortcuts and conversion previews.
+- [How to install Funput on Windows 10 and 11](https://funput.app/en/blog/install-funput-windows-10-11/): Install Funput from the Microsoft Store or use the portable edition. Set up Telex, Telex+ or VNI, manage updates and type your first Vietnamese sentence.
+- [Vietnamese typing on Mac: Install Funput step by step](https://funput.app/en/blog/vietnamese-input-for-mac/): Choose the right macOS installer, add Funput to Input Sources and test Telex or VNI. Troubleshoot Chrome and VS Code, update Funput or remove it cleanly.
+- [How to type Vietnamese without an underline on Mac](https://funput.app/en/blog/type-vietnamese-without-underlines-mac/): Compare Funput’s direct input with macOS Telex in TextEdit, then use Backspace to change a Vietnamese tone after pressing Space.
+- [Inside Funput: One typing engine, five platforms](https://funput.app/en/blog/inside-funput/): Follow a keystroke through Funput’s shared Rust engine, native keyboards and desktop input methods, and see how direct typing works on Linux.
+- [Vietnamese text shortcuts: Build your own snippet library in Funput](https://funput.app/en/blog/vietnamese-text-shortcuts/): Turn abbreviations into full Vietnamese replies on Windows, macOS and Linux. Learn how capitalization works and import shortcuts from UniKey on Windows.
+- [Missed a key on your phone? Funput can fix it at the end of the word](https://funput.app/en/blog/vietnamese-typing-autocorrect/): How Funput corrects a neighboring key on iPhone, iPad and Android, when it leaves a word alone and how to undo a correction.
+- [Word suggestions on mobile: How Funput learns the way you write](https://funput.app/en/blog/vietnamese-word-suggestions/): See where Funput gets English completions and Vietnamese next-word suggestions, how to enable them and how to clear learned words on iPhone, iPad and Android.
+- [Hòa or hoà? Traditional and modern Vietnamese tone placement](https://funput.app/en/blog/vietnamese-tone-mark-placement/): Which vowel gets the tone mark in oa, oe and uy? Compare the two conventions and choose a consistent style in Funput on desktop and mobile.
+- [Switch from Windows to Linux and keep typing Vietnamese your way](https://funput.app/en/blog/switch-windows-to-linux-vietnamese-input/): Keep Telex or VNI as you move to Linux. Choose Fcitx5 or IBus, configure your desktop session and test everyday Vietnamese writing before the switch.
+- [Why choose Funput for Vietnamese typing on a modern Linux desktop?](https://funput.app/en/blog/modern-vietnamese-input-for-linux/): Evaluate Funput’s Fcitx5 and IBus integration, GTK4 settings, package updates and compatibility with the Linux apps you use every day.
+- [How to set up Vietnamese typing on Ubuntu](https://funput.app/en/blog/install-vietnamese-input-ubuntu/): Install Funput on Ubuntu with Fcitx5 or IBus, configure GNOME on Wayland or X11 and check Telex or VNI in Text Editor and your browser.
+- [Choosing a Vietnamese input method that fits the way you type](https://funput.app/en/blog/choose-vietnamese-input-method/): Check device support, compare Telex and VNI and test everyday editing, language switching and mobile keyboard comfort before choosing an input method.
+- [Set up a Vietnamese keyboard on Android with Funput](https://funput.app/en/blog/set-up-vietnamese-keyboard-android/): Install Funput on your Android phone or tablet, enable the keyboard, choose Telex or VNI and adjust key size, gestures and suggestions.
+- [Unicode, TCVN3 and VNI-Windows: Fixing garbled Vietnamese text](https://funput.app/en/blog/unicode-tcvn3-vni-windows/): Tell a font problem from an encoding mismatch and convert older Vietnamese documents to Unicode with Funput on Windows, macOS or Linux.
+- [Can’t type Vietnamese? Start with these checks](https://funput.app/en/blog/troubleshoot-vietnamese-input/): Troubleshoot missing accents, repeated letters and app-specific problems in Funput on Windows, macOS, Linux, iPhone, iPad and Android.
+- [Fix Vietnamese typing in Chrome and VS Code on Ubuntu](https://funput.app/en/blog/fix-vietnamese-input-ubuntu-chrome-vscode/): Is Vietnamese working in Text Editor but failing in Chrome, Chromium or VS Code? Check extensions, Edit Context, Snap packages and input support on Wayland and X11.
+- [Can’t type Vietnamese on KDE Plasma Wayland?](https://funput.app/en/blog/fix-vietnamese-input-kde-plasma-wayland/): Check your Plasma session, select Fcitx 5 as the virtual keyboard and test Funput in Kate to isolate input problems on KDE Wayland.
+
+## Sitemap
+
 - [Sitemap](https://funput.app/sitemap-index.xml): Index of public website pages.
 
 ## Support Funput

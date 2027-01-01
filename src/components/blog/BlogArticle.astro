@@ -1,0 +1,59 @@
+---
+import { render } from 'astro:content';
+import NewYearCard from '../../components/blog/NewYearCard.astro';
+import UbuntuCover from '../../components/blog/UbuntuCover.astro';
+import RecapLayout from '../../layouts/RecapLayout.astro';
+import WindowsShot from '../../components/blog/WindowsShot.astro';
+import ReadingLayout from '../../layouts/ReadingLayout.astro';
+import { postPath, type BlogPost } from '../../lib/blog';
+import type { LanguageAlternates } from '../../lib/locales';
+interface Props {
+  post: BlogPost;
+  languageAlternates?: LanguageAlternates;
+}
+const { post, languageAlternates } = Astro.props;
+const { locale } = post;
+const en = locale === 'en';
+const Layout = post.data.translationKey === 'funput-2026-recap' ? RecapLayout : ReadingLayout;
+const { Content, headings } = await render(post);
+const formatDate = (date: Date) =>
+  date.toLocaleDateString(en ? 'en-US' : 'vi-VN', {
+    year: 'numeric',
+    month: 'long',
+    day: 'numeric',
+    timeZone: 'UTC',
+  });
+---
+
+<Layout
+  locale={locale}
+  languageAlternates={languageAlternates}
+  title={post.data.title}
+  seoTitle={post.data.seoTitle ?? `${post.data.title} | Funput Blog`}
+  description={post.data.description}
+  articleImage={post.data.articleImage}
+  canonicalPath={postPath(post)}
+  category={en ? 'NOTES FROM FUNPUT' : 'GHI CHÉP TỪ FUNPUT'}
+  headings={headings}
+  dateLabel={formatDate(post.data.pubDate)}
+  dateTime={post.data.pubDate.toISOString()}
+  updatedLabel={post.data.updatedDate ? formatDate(post.data.updatedDate) : undefined}
+  updatedTime={post.data.updatedDate?.toISOString()}
+  tags={post.data.tags}
+  article
+>
+  {post.data.translationKey === 'chao-nam-moi-2027' && <NewYearCard slot="cover" />}
+  {post.data.translationKey === 'cai-bo-go-tieng-viet-ubuntu' && <UbuntuCover slot="cover" />}
+  {post.data.translationKey === 'giao-dien-moi-funput-windows' && (
+    <WindowsShot
+      slot="cover"
+      name="xin-chao"
+      alt={
+        en
+          ? 'Funput for Windows showing a Vietnamese greeting and Telex keys at sunset'
+          : 'Funput trên Windows chào bạn bằng dòng chữ Xin chào và dãy phím Telex trên nền hoàng hôn'
+      }
+    />
+  )}
+  <Content />
+</Layout>

@@ -2,7 +2,11 @@
 import SupportCard from '../components/SupportCard.astro';
 import BaseLayout from './BaseLayout.astro';
 import { articleJsonLd } from '../lib/seo';
+import type { Locale, LanguageAlternates } from '../lib/locales';
 interface Props {
+  locale: Locale;
+  languageAlternates?: LanguageAlternates;
+  updatedTime?: string;
   title: string;
   seoTitle: string;
   description: string;
@@ -19,39 +23,53 @@ const {
   articleImage: ogImage,
   dateTime: publishedTime,
   dateLabel,
+  locale,
+  languageAlternates,
+  updatedTime,
 } = Astro.props;
+const en = locale === 'en';
 ---
 
 <BaseLayout
+  locale={locale}
+  languageAlternates={languageAlternates}
   title={seoTitle}
   description={description}
   canonicalPath={canonicalPath}
   ogImage={ogImage}
   ogType="article"
   publishedTime={publishedTime}
-  modifiedTime={publishedTime}
-  jsonLd={articleJsonLd({ title, description, canonicalPath, ogImage, publishedTime })}
+  modifiedTime={updatedTime ?? publishedTime}
+  jsonLd={articleJsonLd({
+    locale,
+    modifiedTime: updatedTime,
+    title,
+    description,
+    canonicalPath,
+    ogImage,
+    publishedTime,
+  })}
 >
   <article class="recap">
     <div class="folio">
-      <a href="/blog/">← Blog Funput</a>
+      <a href={en ? '/en/blog/' : '/blog/'}>← {en ? 'Funput Blog' : 'Blog Funput'}</a>
       <time datetime={publishedTime}>{dateLabel}</time>
     </div>
     <slot />
     <div class="support-card">
-      <SupportCard locale="vi" compact />
+      <SupportCard locale={locale} compact />
     </div>
     <div class="folio">
-      <a href="/blog/">← Tất cả bài viết</a>
-      <a href="#top">Lên đầu trang ↑</a>
+      <a href={en ? '/en/blog/' : '/blog/'}>← {en ? 'All posts' : 'Tất cả bài viết'}</a>
+      <a href="#top">{en ? 'Back to top' : 'Lên đầu trang'} ↑</a>
     </div>
   </article>
-  <dialog aria-label="Xem ảnh tổng kết" id="photo">
+  <dialog aria-label={en ? 'Recap image' : 'Xem ảnh tổng kết'} id="photo">
     <form method="dialog">
-      <button aria-label="Đóng ảnh">×</button>
+      <button aria-label={en ? 'Close image' : 'Đóng ảnh'}>×</button>
     </form>
     <div class="view">
-      <button type="button" class="zoom" aria-label="Phóng to" aria-pressed="false">
+      <button type="button" class="zoom" aria-label={en ? 'Zoom' : 'Phóng to'} aria-pressed="false">
         <img alt="" width="1600" height="2000" />
       </button>
     </div>

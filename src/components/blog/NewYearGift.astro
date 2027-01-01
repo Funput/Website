@@ -3,20 +3,27 @@ import { FUNPUT_CONSTANTS } from '../../lib/constants';
 interface Props {
   steps?: boolean;
 }
+const en = Astro.currentLocale === 'en';
 const instructions = [
   [
-    'Chụp màn hình',
-    'Mở Funput trên iOS hoặc phần cài đặt bàn phím Funput rồi chụp màn hình.',
+    en ? 'Take a screenshot' : 'Chụp màn hình',
+    en
+      ? 'Open Funput on iOS or its keyboard settings and take a screenshot.'
+      : 'Mở Funput trên iOS hoặc phần cài đặt bàn phím Funput rồi chụp màn hình.',
     'M3 7h4l2-3h6l2 3h4v13H3z M16 13a4 4 0 1 1-8 0 4 4 0 1 1 8 0',
   ],
   [
-    'Gửi ảnh',
-    'Gửi ảnh qua tin nhắn riêng cho Fanpage Funput trên Facebook.',
+    en ? 'Send it privately' : 'Gửi ảnh',
+    en
+      ? 'Send your screenshot in a private message to the Funput Facebook page.'
+      : 'Gửi ảnh qua tin nhắn riêng cho Fanpage Funput trên Facebook.',
     'M21 3 3 10l8 3 3 8zM11 13 21 3',
   ],
   [
-    'Nhận mã',
-    'Sau khi xác nhận ảnh hợp lệ, Funput sẽ gửi mã và hướng dẫn đổi mã ngay trong cuộc trò chuyện.',
+    en ? 'Get your code' : 'Nhận mã',
+    en
+      ? 'Once we verify your screenshot, we’ll send the code and redemption instructions in the same chat.'
+      : 'Sau khi xác nhận ảnh hợp lệ, Funput sẽ gửi mã và hướng dẫn đổi mã ngay trong cuộc trò chuyện.',
     'M3 6h18v4a2 2 0 0 0 0 4v4H3v-4a2 2 0 0 0 0-4zM9 12l2 2 4-4',
   ],
 ];
@@ -49,16 +56,17 @@ const instructions = [
       ))}
     </ol>
     <a href={FUNPUT_CONSTANTS.FACEBOOK_URL}>
-      Nhắn tin nhận quà <span aria-hidden="true">↗</span>
+      {en ? 'Message us to claim your gift' : 'Nhắn tin nhận quà'} <span aria-hidden="true">↗</span>
     </a>
   </div>
 ) : (
   <div class="voucher" aria-hidden="true">
     <div class="stub">
-      <b>50</b>mã quà tặng
+      <b>50</b>
+      {en ? 'gift codes' : 'mã quà tặng'}
     </div>
     <div class="name">
-      Tuế Nguyệt<small>Âm lịch Việt Nam</small>
+      Tuế Nguyệt<small>{en ? 'Vietnamese lunar calendar' : 'Âm lịch Việt Nam'}</small>
     </div>
     <svg viewBox="0 0 220 240" fill="none">
       <defs>

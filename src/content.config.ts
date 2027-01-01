@@ -3,8 +3,9 @@ import { glob } from 'astro/loaders';
 import { z } from 'astro/zod';
 
 const blog = defineCollection({
-  loader: glob({ base: './src/content/blog', pattern: '**/*.{md,mdx}' }),
+  loader: glob({ base: './src/content/blog', pattern: '{vi,en}/*.{md,mdx}' }),
   schema: z.object({
+    translationKey: z.string().regex(/^[a-z0-9]+(-[a-z0-9]+)*$/),
     title: z.string(),
     seoTitle: z.string().optional(),
     description: z.string(),
