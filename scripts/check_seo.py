@@ -1,5 +1,6 @@
 """Validate the generated site, not just the source templates. No dependencies."""
 import json
+import subprocess
 from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import unquote, urlsplit
@@ -22,6 +23,7 @@ class Page(HTMLParser):
         self.canonicals = []
         self.alternates = {}
         self.links = []
+        self.feeds = []
         self.language_links = set()
         self.ids = set()
         self.h1 = 0
@@ -36,6 +38,8 @@ class Page(HTMLParser):
         attrs = dict(attrs)
         if "id" in attrs:
             self.ids.add(attrs["id"])
+        if tag == "link" and attrs.get("type") == "application/feed+json":
+            self.feeds.append(attrs["href"])
         if tag == "html":
             self.lang = attrs.get("lang")
         if tag == "h1":
@@ -79,7 +83,40 @@ for path in DIST.rglob("*.html"):
     route = "/" + relative.removesuffix("index.html") if relative.endswith("index.html") else "/" + relative
     pages[route] = Page(path)
 
+# Use source keys rather than assuming translated slugs match or trusting the generated HTML.
+posts = json.loads(subprocess.check_output(
+    ["node", "--input-type=module", "-e",
+     "import {readPosts} from './scripts/blog.mjs'; console.log(JSON.stringify(readPosts('src/content/blog')))"],
+    cwd=ROOT,
+))
+pairs = {route: f"/en{route}" for route in LOCALIZED_ROUTES}
+blog_routes = {}
+for locale, home in (("vi", "/blog/"), ("en", "/en/blog/")):
+    articles = {p["key"]: home + p["slug"] + "/" for p in posts if p["locale"] == locale and not p["draft"]}
+    blog_routes[locale] = articles
+    expected = set(articles.values())
+    if articles or locale == "vi":
+        expected.add(home)
+    assert {route for route in pages if route.startswith(home)} == expected, home
+    feed_path = DIST / home.strip("/") / "feed.json"
+    assert feed_path.exists() == bool(expected), home
+    if expected:
+        feed = json.loads(feed_path.read_text())
+        assert feed["language"] == locale and feed["feed_url"] == SITE + home + "feed.json"
+        assert feed["home_page_url"] == SITE + home
+        assert pages[home].feeds == [home + "feed.json"]
+        assert len(feed["items"]) == len(articles)
+        assert {(item["id"], item["url"]) for item in feed["items"]} == {
+            (url.split("/")[-2], SITE + url) for url in articles.values()
+        }
+        assert any(node["@type"] == "CollectionPage" for node in pages[home].schemas)
+if blog_routes["en"]:
+    pairs["/blog/"] = "/en/blog/"
+    pairs.update({blog_routes["vi"][key]: url for key, url in blog_routes["en"].items()})
+ENGLISH_ROUTES = set(pairs.values())
 assert {route for route in pages if route.startswith("/en/")} == ENGLISH_ROUTES
+assert ("/en/blog/" if blog_routes["en"] else "/blog/") in pages["/en/"].links
+assert pages["/en/"].feeds == (["/en/blog/feed.json"] if blog_routes["en"] else [])
 
 index = ET.parse(DIST / "sitemap-index.xml")
 ns = {"s": "http://www.sitemaps.org/schemas/sitemap/0.9"}
@@ -98,7 +135,7 @@ for route, page in pages.items():
     assert page.titles[0] not in titles, f"Duplicate title across pages: {route}"
     titles.add(page.titles[0])
     assert page.meta.get("description"), f"Missing description: {route}"
-    if route not in LOCALIZED_ROUTES and route not in ENGLISH_ROUTES:
+    if route not in pairs and route not in ENGLISH_ROUTES:
         assert not page.alternates, f"Unexpected language alternates: {route}"
     if route == "/404.html":
         assert "noindex" in page.meta["robots"]
@@ -120,7 +157,7 @@ for route, page in pages.items():
     assert webpage["@id"] == f"{expected}#webpage" and webpage["url"] == expected, route
     assert webpage["inLanguage"] == language, route
     assert webpage["description"] == page.meta["description"], route
-    if route in LOCALIZED_ROUTES or route in ENGLISH_ROUTES:
+    if (route in LOCALIZED_ROUTES or route in ENGLISH_ROUTES) and "/blog/" not in route:
         assert webpage["name"] == page.titles[0], route
     privacy = "/en/privacy/" if language == "en" else "/privacy/"
     assert privacy in page.links, f"Missing localized privacy link: {route}"
@@ -147,14 +184,14 @@ for route, page in pages.items():
             assert unquote(url.fragment) in pages[target].ids, f"Broken anchor: {route} -> {href}"
 
 # The language switch and search alternates must point to the matching page in each language.
-for vi_route in LOCALIZED_ROUTES:
-    en_route = f"/en{vi_route}"
+for vi_route, en_route in pairs.items():
     vi_page, en_page = pages[vi_route], pages[en_route]
     alternates = {"vi": SITE + vi_route, "en": SITE + en_route, "x-default": SITE + vi_route}
     assert vi_page.alternates == en_page.alternates == alternates, vi_route
     assert vi_page.meta["og:locale:alternate"] == "en_US", vi_route
     assert en_page.meta["og:locale:alternate"] == "vi_VN", en_route
-    assert vi_page.meta["description"] != en_page.meta["description"], en_route
+    if vi_route in LOCALIZED_ROUTES:
+        assert vi_page.meta["description"] != en_page.meta["description"], en_route
     assert ("en", en_route) in vi_page.language_links, vi_route
     assert ("vi", vi_route) in en_page.language_links, en_route
 
@@ -169,13 +206,17 @@ for route in ("/sponsor/", "/en/sponsor/"):
 
 # Published articles must be discoverable and have complete article metadata.
 for route, page in pages.items():
-    if route.startswith("/blog/") and route != "/blog/":
+    home = "/en/blog/" if route.startswith("/en/") else "/blog/"
+    if route.startswith(home) and route != home:
         article = next(node for node in page.schemas if node["@type"] == "BlogPosting")
         assert article["mainEntityOfPage"]["@id"] == SITE + route + "#webpage"
         assert article["datePublished"] == page.meta["article:published_time"]
         assert article["headline"] and article["author"]["name"] == "Funput"
         assert page.meta["og:type"] == "article"
-        assert route in pages["/blog/"].links
+        assert article["inLanguage"] == page.lang
+        breadcrumb = next(node for node in page.schemas if node["@type"] == "BreadcrumbList")
+        assert breadcrumb["itemListElement"][1]["item"] == SITE + home
+        assert route in pages[home].links
         assert f"{SITE}{route}" in llms, f"Blog post missing from llms.txt: {route}"
 
 assert sitemap_urls == {SITE + route for route in pages if route != "/404.html"}
@@ -244,5 +285,5 @@ for home in ("/", "/en/"):
     assert pages[f"{home}ios/"].meta["apple-itunes-app"] == "app-id=6788829996"
 assert "https://docs.funput.app/en/docs/install/linux/" in pages["/en/linux/"].links
 assert not any(node["@type"] == "FAQPage" for page in pages.values() for node in page.schemas)
-assert not any("welcome" in url or "design-verification" in url for url in sitemap_urls)
+assert not any("design-verification" in url for url in sitemap_urls)
 print(f"SEO OK: {len(pages)} HTML pages, {len(sitemap_urls)} sitemap URLs; canonical, language alternates, metadata, JSON-LD, internal links, app stores and robots verified.")

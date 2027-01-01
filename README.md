@@ -95,6 +95,24 @@ The site uses a paper, orange, and sage palette with Vietnamese typography. Shar
 
 - `HomeExperience.astro`: landing page and interactive tone marks.
 - `ReadingLayout.astro`: blog articles and the privacy policy, with a heading-based table of contents.
-- `src/pages/blog/index.astro`: journal listing and empty state. Draft posts stay unpublished.
+- `src/components/blog/BlogIndex.astro`: journal listing and empty state. Draft posts stay unpublished.
 
 Manage the background preview with `pnpm astro dev status`, `pnpm astro dev logs`, and `pnpm astro dev stop`.
+
+## Publishing bilingual blog posts
+
+Run `pnpm blog:new` for prompts, or supply a stable key, Vietnamese slug, English slug and format in that order.
+
+```sh
+pnpm blog:new typing-guide huong-dan-go typing-guide mdx
+```
+
+This creates two drafts under `src/content/blog/{vi,en}/`. Use lowercase ASCII letters, digits and single hyphens. Choose `md` for prose or `mdx` for components. Keep the same `translationKey` and UTC publication date in both files. Filenames determine the public URL and feed ID, so keep them stable after publication.
+
+1. Write each title, description, body and tags in the target language. Localize image descriptions, internal links and optional SEO titles. Use relative imports such as `../../../components/blog/WindowsShot.astro` in MDX.
+2. Drafts can be edited independently. When both articles are ready, set both draft flags to false and add both absolute URLs to `public/llms.txt`.
+3. Run `pnpm blog:check`, `pnpm blog:test`, `pnpm check`, `pnpm build` and `pnpm seo:check`. Check language switching and pagination in the preview. The test builds use a temporary copy, including scenarios with zero, one and eleven English articles.
+
+For an existing Vietnamese article, create only its English counterpart using the original key and publication date. Keep the key in `src/content/blog-legacy.json` until the translation is published, then remove it in the same PR. Never add exceptions. PR checks compare this list with the target commit. The original draft `welcome` requires a translation before publication.
+
+The first published English article activates `/en/blog/` and `/en/blog/feed.json`. Until then the English navigation links to the Vietnamese blog. The existing `/blog/feed.json` stays Vietnamese for app compatibility.

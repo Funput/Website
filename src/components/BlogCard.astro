@@ -1,19 +1,24 @@
 ---
-import type { BlogPost } from '../lib/blog';
+import { postPath, type BlogPost } from '../lib/blog';
 
 interface Props {
   post: BlogPost;
 }
 
 const { post } = Astro.props;
+const en = post.locale === 'en';
 const { title, description, tags, pubDate } = post.data;
 const date = pubDate.toISOString().slice(0, 10);
 const year = title.match(/\b20(\d{2})\b/)?.[1];
 
 // Prefer the most specific topic, regardless of frontmatter tag order.
 const topics: Record<string, [string, string, string]> = {
-  'cong-dong': ['Cộng đồng', year ?? '✦', post.id.startsWith('chao-') ? 'rose' : 'peach'],
-  'kien-truc': ['Kỹ thuật', 'ƒ', 'violet'],
+  'cong-dong': [
+    en ? 'Community' : 'Cộng đồng',
+    year ?? '✦',
+    post.data.translationKey.startsWith('chao-') ? 'rose' : 'peach',
+  ],
+  'kien-truc': [en ? 'Engineering' : 'Kỹ thuật', 'ƒ', 'violet'],
   'kde-plasma': ['KDE', 'K', 'violet'],
   ubuntu: ['Ubuntu', '❯_', 'blue'],
   macos: ['macOS', '⌘', 'violet'],
@@ -21,27 +26,40 @@ const topics: Record<string, [string, string, string]> = {
   android: ['Android', 'A', 'mint'],
   windows: ['Windows', 'W', 'blue'],
   linux: ['Linux', 'L', 'peach'],
-  'go-tieng-anh': ['Mẹo gõ', 'En', 'mint'],
-  'go-tat': ['Gõ tắt', '/', 'rose'],
-  'chinh-ta': ['Chính tả', 'à', 'peach'],
-  'goi-y': ['Gợi ý', 'T', 'blue'],
-  'tu-sua': ['Tự sửa', '↶', 'rose'],
-  unicode: ['Bảng mã', 'U', 'violet'],
-  telex: ['Kiểu gõ', 'T', 'blue'],
+  'go-tieng-anh': [en ? 'Typing tips' : 'Mẹo gõ', 'En', 'mint'],
+  'go-tat': [en ? 'Shortcuts' : 'Gõ tắt', '/', 'rose'],
+  'chinh-ta': [en ? 'Spelling' : 'Chính tả', 'à', 'peach'],
+  'goi-y': [en ? 'Suggestions' : 'Gợi ý', 'T', 'blue'],
+  'tu-sua': [en ? 'Autocorrect' : 'Tự sửa', '↶', 'rose'],
+  unicode: [en ? 'Encoding' : 'Bảng mã', 'U', 'violet'],
+  telex: [en ? 'Input methods' : 'Kiểu gõ', 'T', 'blue'],
   vni: ['VNI', 'ắ', 'mint'],
-  'xu-ly-loi': ['Trợ giúp', '?', 'peach'],
-  'huong-dan': ['Hướng dẫn', '✓', 'mint'],
+  'xu-ly-loi': [en ? 'Help' : 'Trợ giúp', '?', 'peach'],
+  'huong-dan': [en ? 'Guides' : 'Hướng dẫn', '✓', 'mint'],
 };
-const tag = Object.keys(topics).find((key) => tags.includes(key));
+const englishTags: Record<string, string> = {
+  'cong-dong': 'community',
+  'kien-truc': 'engineering',
+  'go-tieng-anh': 'typing-tips',
+  'go-tat': 'shortcuts',
+  'chinh-ta': 'spelling',
+  'goi-y': 'suggestions',
+  'tu-sua': 'autocorrect',
+  'xu-ly-loi': 'troubleshooting',
+  'huong-dan': 'guides',
+};
+const tag = Object.keys(topics).find(
+  (key) => tags.includes(key) || (en && tags.includes(englishTags[key])),
+);
 const [topic, keycap, color] = tag ? topics[tag] : ['Funput', 'F', 'violet'];
 const reverse = color === 'blue' || color === 'violet';
-const gradientId = 'ribbon-' + post.id;
+const gradientId = 'ribbon-' + post.slug;
 ---
 
 <a
-  href={`/blog/${post.id}/`}
+  href={postPath(post)}
   class:list={['card', color, { reverse }]}
-  aria-labelledby={`title-${post.id}`}
+  aria-labelledby={`title-${post.slug}`}
 >
   <div class="art" aria-hidden="true">
     <svg viewBox="0 0 200 160" preserveAspectRatio="none">
@@ -77,10 +95,10 @@ const gradientId = 'ribbon-' + post.id;
           <rect x="3" y="5" width="18" height="16" rx="4" />
           <path d="M7 3v4m10-4v4M3 10h18" />
         </svg>
-        {date.split('-').reverse().join('/')}
+        {en ? date : date.split('-').reverse().join('/')}
       </time>
     </div>
-    <h3 id={`title-${post.id}`}>{title}</h3>
+    <h3 id={`title-${post.slug}`}>{title}</h3>
     <p>{description}</p>
   </div>
 </a>

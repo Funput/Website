@@ -1,0 +1,14 @@
+---
+import BlogArticle from '../../../components/blog/BlogArticle.astro';
+import BlogIndex from '../../../components/blog/BlogIndex.astro';
+import { articlePaths } from '../../../lib/blog';
+
+export async function getStaticPaths() {
+  const articles = await articlePaths('en');
+  return articles.length
+    ? [{ params: { slug: undefined }, props: { post: undefined } }, ...articles]
+    : [];
+}
+---
+
+{Astro.props.post ? <BlogArticle {...Astro.props} /> : <BlogIndex locale="en" />}

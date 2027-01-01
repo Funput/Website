@@ -16,6 +16,8 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
 
       - name: Install pnpm
         uses: pnpm/action-setup@v4
@@ -33,6 +35,14 @@ jobs:
 
       - name: Format check
         run: pnpm format:check
+
+      - name: Check translation pairs against the target branch
+        env:
+          BLOG_BASE_SHA: ${{ github.event.pull_request.base.sha }}
+        run: pnpm blog:check
+
+      - name: Test bilingual publishing and static routes
+        run: pnpm blog:test
 
       - name: Type check
         run: pnpm check

@@ -9,7 +9,10 @@
   },
   "scripts": {
     "dev": "astro dev",
-    "build": "astro build",
+    "blog:new": "node scripts/blog-new.mjs",
+    "blog:check": "node scripts/blog-check.mjs",
+    "blog:test": "node --test scripts/blog.test.mjs && node scripts/blog-build-test.mjs",
+    "build": "pnpm blog:check && astro build",
     "preview": "astro preview",
     "check": "astro check",
     "format": "prettier --write .",
@@ -35,7 +38,8 @@
     "prettier-plugin-astro": "^1.1.0",
     "prettier-plugin-tailwindcss": "^0.8.1",
     "qrcode": "^1.5.4",
-    "typescript": "~6.0.3"
+    "typescript": "~6.0.3",
+    "yaml": "2.9.1"
   },
   "allowScripts": {
     "esbuild": true
