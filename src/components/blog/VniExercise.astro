@@ -1,4 +1,5 @@
 ---
+import { blogCopy } from '../../lib/blog-copy';
 interface Props {
   number: number;
   title: string;
@@ -10,9 +11,16 @@ interface Props {
 const { number, title, target, hint, answers } = Astro.props;
 const inputId = `vni-exercise-${number}-input`;
 const hintId = `vni-exercise-${number}-hint`;
+const copy = blogCopy(Astro.currentLocale).vniExercise;
 ---
 
-<vni-exercise class="exercise-shell" data-answers={JSON.stringify(answers)} data-target={target}>
+<vni-exercise
+  class="exercise-shell"
+  data-answers={JSON.stringify(answers)}
+  data-correct={copy.correct(target)}
+  data-retry={copy.retry}
+  data-empty={copy.empty}
+>
   <details class="exercise-card">
     <summary class="exercise-summary">
       <span class="exercise-number" aria-hidden="true">
@@ -20,7 +28,9 @@ const hintId = `vni-exercise-${number}-hint`;
       </span>
       <span class="exercise-prompt">
         <span class="exercise-title">
-          <span class="sr-only">Bài {number}. </span>
+          <span class="sr-only">
+            {copy.exercise} {number}.{' '}
+          </span>
           {title}
         </span>
         <span class="exercise-target">{target}</span>
@@ -29,11 +39,14 @@ const hintId = `vni-exercise-${number}-hint`;
     </summary>
     <div class="exercise-body">
       <p id={hintId} class="exercise-hint">
-        <strong>Gợi ý</strong> {hint}
+        <strong>{copy.hint}</strong> {hint}
       </p>
       <form class="exercise-form" hidden>
         <label for={inputId}>
-          Chuỗi phím VNI <span class="sr-only">cho bài {number}</span>
+          {copy.keys}{' '}
+          <span class="sr-only">
+            {copy.forExercise} {number}
+          </span>
         </label>
         <div class="exercise-controls">
           <input
@@ -46,12 +59,12 @@ const hintId = `vni-exercise-${number}-hint`;
             enterkeyhint="done"
             aria-describedby={hintId}
           />
-          <button type="submit">Kiểm tra</button>
+          <button type="submit">{copy.check}</button>
         </div>
         <p class="exercise-status" role="status" aria-atomic="true"></p>
       </form>
       <details class="exercise-answer">
-        <summary>Xem đáp án</summary>
+        <summary>{copy.answer}</summary>
         <p>
           <kbd>{answers[0]}</kbd> <span aria-hidden="true">→</span> <strong>{target}</strong>
         </p>
@@ -83,12 +96,10 @@ const hintId = `vni-exercise-${number}-hint`;
 
         if (correct) {
           input.removeAttribute('aria-invalid');
-          status.textContent = `Đúng rồi! Bạn đã gõ được “${this.dataset.target}”.`;
+          status.textContent = this.dataset.correct ?? '';
         } else {
           input.setAttribute('aria-invalid', 'true');
-          status.textContent = attempt
-            ? 'Chưa đúng. Xem gợi ý rồi thử lại.'
-            : 'Nhập chuỗi phím VNI để kiểm tra.';
+          status.textContent = attempt ? (this.dataset.retry ?? '') : (this.dataset.empty ?? '');
         }
       });
 

@@ -1,27 +1,31 @@
+---
+import { blogCopy } from '../../lib/blog-copy';
+const copy = blogCopy(Astro.currentLocale).restore;
+---
+
 <figure class="restore-example">
   <div class="typed-keys">
-    <span>Bạn gõ</span>
-    <div class="key-row" aria-label="t, e, x, t, dấu cách">
+    <span>{copy.input}</span>
+    <div class="key-row" aria-label={copy.keys}>
       <kbd>t</kbd>
       <kbd>e</kbd>
       <kbd class="tone-key">x</kbd>
       <kbd>t</kbd>
-      <kbd class="space">Dấu cách</kbd>
+      <kbd class="space">{copy.space}</kbd>
     </div>
   </div>
   <div class="restore-results">
     <div class="result original">
-      <span>Tắt tự khôi phục</span>
+      <span>{copy.off}</span>
       <samp>tẽt</samp>
     </div>
     <div class="result restored">
-      <span>Bật tự khôi phục</span>
+      <span>{copy.on}</span>
       <samp>text</samp>
     </div>
   </div>
   <figcaption>
-    Phím <kbd>x</kbd> đặt dấu ngã trong Telex. Khi tự khôi phục được bật, Funput trả từ này về đúng
-    chuỗi phím đã gõ.
+    {copy.key} <kbd>x</kbd> {copy.caption}
   </figcaption>
 </figure>
 

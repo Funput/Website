@@ -1,4 +1,5 @@
 ---
+import { blogCopy } from '../../lib/blog-copy';
 interface Props {
   /** `keys` shows a slipped key becoming a word. `bar` shows the three suggestion-bar actions. */
   variant?: 'keys' | 'bar';
@@ -6,46 +7,44 @@ interface Props {
 
 const { variant = 'keys' } = Astro.props;
 const isBar = variant === 'bar';
+const copy = blogCopy(Astro.currentLocale).typo;
 ---
 
 {isBar ? (
-  <figure class="typo-example" aria-label="Ba thao tác trên thanh gợi ý của Funput">
+  <figure class="typo-example" aria-label={copy.barLabel}>
     <div class="example-heading">
-      <span>TRÊN THANH GỢI Ý</span>
+      <span>{copy.barTitle}</span>
       <span aria-hidden="true">✳</span>
     </div>
     <div class="chip-row">
       <div>
-        <span class="example-label">GIỮ NGUYÊN</span>
+        <span class="example-label">{copy.keep}</span>
         <span class="chip">“tpoi”</span>
       </div>
       <div>
-        <span class="example-label">SỬA THÀNH</span>
+        <span class="example-label">{copy.replace}</span>
         <span class="chip accept">tôi</span>
       </div>
       <div>
-        <span class="example-label">HOÀN TÁC</span>
+        <span class="example-label">{copy.undo}</span>
         <span class="chip undo">↩ tpoi</span>
       </div>
     </div>
-    <figcaption>
-      Giữ nguyên và Sửa thành hiện khi từ chưa chốt. Hoàn tác hiện sau khi Funput đã sửa, cho tới
-      phím tiếp theo.
-    </figcaption>
+    <figcaption>{copy.barCaption}</figcaption>
   </figure>
 ) : (
-  <figure class="typo-example" aria-label="Gõ tpoi rồi nhấn dấu cách, Funput sửa thành tôi">
+  <figure class="typo-example" aria-label={copy.label}>
     <div class="example-heading">
-      <span>TRƯỢT MỘT PHÍM, RA ĐÚNG TỪ</span>
+      <span>{copy.title}</span>
       <span aria-hidden="true">✳</span>
     </div>
     <div class="example-flow">
       <div class="example-input">
-        <span class="example-label">BẠN GÕ</span>
+        <span class="example-label">{copy.input}</span>
         <div class="example-keys">
           <kbd>t</kbd>
           <kbd class="slip">
-            p<span class="sr-only">, phím chạm lệch</span>
+            p<span class="sr-only">{copy.mistake}</span>
           </kbd>
           <kbd>o</kbd>
           <kbd>i</kbd>
@@ -57,13 +56,11 @@ const isBar = variant === 'bar';
         →
       </span>
       <div class="example-output">
-        <span class="example-label">FUNPUT SỬA</span>
+        <span class="example-label">{copy.output}</span>
         <p>tôi</p>
       </div>
     </div>
-    <figcaption>
-      Phím p nằm cạnh o. tpoi không phải âm tiết tiếng Việt, nên dấu cách đổi thành tôi.
-    </figcaption>
+    <figcaption>{copy.caption}</figcaption>
   </figure>
 )}
 

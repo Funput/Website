@@ -1,11 +1,16 @@
-<figure class="shortcut-example" aria-label="Ví dụ gõ tắt sau khi đã tạo mục cm trong Funput">
+---
+import { blogCopy } from '../../lib/blog-copy';
+const copy = blogCopy(Astro.currentLocale).shortcut;
+---
+
+<figure class="shortcut-example" aria-label={copy.label}>
   <div class="example-heading">
-    <span>ÍT PHÍM HƠN, ĐỦ Ý HƠN</span>
+    <span>{copy.title}</span>
     <span aria-hidden="true">✳</span>
   </div>
   <div class="example-flow">
     <div class="example-input">
-      <span class="example-label">BẠN GÕ</span>
+      <span class="example-label">{copy.input}</span>
       <div class="example-keys">
         <kbd>c</kbd>
         <kbd>m</kbd>
@@ -17,13 +22,11 @@
       →
     </span>
     <div class="example-output">
-      <span class="example-label">FUNPUT ĐIỀN</span>
+      <span class="example-label">{copy.output}</span>
       <p>Cảm ơn bạn!</p>
     </div>
   </div>
-  <figcaption>
-    Tạo một lần trong bảng gõ tắt. Dùng lại khi viết email, nhắn tin hay soạn tài liệu.
-  </figcaption>
+  <figcaption>{copy.caption}</figcaption>
 </figure>
 
 <style>

@@ -1,4 +1,5 @@
 ---
+import { blogCopy } from '../../lib/blog-copy';
 interface Props {
   name: 'xin-chao' | 'kieu-go' | 'go-thu' | 'tong-quan' | 'go-tat' | 'chuyen-ma' | 'bang-nhanh';
   alt: string;
@@ -8,10 +9,11 @@ const path = `/blog/giao-dien-moi-funput-windows/${name}`;
 const cover = name === 'xin-chao';
 const panel = name === 'bang-nhanh';
 const welcome = cover || name === 'kieu-go' || name === 'go-thu';
+const copy = blogCopy(Astro.currentLocale).windows;
 ---
 
 <figure class:list={['windows-shot', { cover, panel }]}>
-  <a href={`${path}.webp`} aria-label={`Xem ảnh lớn — ${alt}`}>
+  <a href={`${path}.webp`} aria-label={copy.open(alt)}>
     <img
       src={`${path}.webp`}
       srcset={panel ? undefined : `${path}-720.webp 720w, ${path}.webp 1600w`}

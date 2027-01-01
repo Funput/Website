@@ -1,20 +1,22 @@
 ---
+import { blogCopy } from '../../lib/blog-copy';
 const methods = [
   { id: 'telex', label: 'Telex', key: 'f' },
   { id: 'vni', label: 'VNI', key: '2' },
 ];
+const copy = blogCopy(Astro.currentLocale).typing;
 ---
 
-<ubuntu-typing-check class="typing-check">
+<ubuntu-typing-check class="typing-check" data-success={copy.match}>
   <div class="check-header">
     <div>
-      <p class="check-title">Thử gõ ngay</p>
+      <p class="check-title">{copy.title}</p>
       <p class="check-note" id="ubuntu-typing-note">
-        Gõ trực tiếp bằng bộ gõ đang dùng, rồi nhấn dấu cách.
+        {copy.note}
       </p>
     </div>
     <fieldset class="method-picker">
-      <legend class="sr-only">Kiểu gõ của câu mẫu</legend>
+      <legend class="sr-only">{copy.method}</legend>
       {methods.map(({ id, label }) => (
         <label>
           <input
@@ -32,7 +34,7 @@ const methods = [
 
   <div class="check-sample">
     <div>
-      <span class="check-label">Phím cần gõ</span>
+      <span class="check-label">{copy.keys}</span>
       {methods.map(({ id, key }) => (
         <span class="sample-keys" data-method={id}>
           <kbd>xin</kbd>
@@ -44,7 +46,7 @@ const methods = [
       →
     </span>
     <div>
-      <span class="check-label">Chữ cần thấy</span>
+      <span class="check-label">{copy.result}</span>
       <span class="sample-result">
         xin ch<span class="accent-letter">à</span>o
       </span>
@@ -52,7 +54,7 @@ const methods = [
   </div>
 
   <div class="check-input">
-    <label for="ubuntu-typing-input">Ô thử gõ của bạn</label>
+    <label for="ubuntu-typing-input">{copy.input}</label>
     <input
       id="ubuntu-typing-input"
       type="text"
@@ -75,7 +77,7 @@ const methods = [
       const checkSample = () => {
         const matches = input.value.trim().normalize('NFC').toLocaleLowerCase('vi') === 'xin chào';
         this.toggleAttribute('data-match', matches);
-        const message = matches ? 'Có dấu rồi!' : '';
+        const message = matches ? (this.dataset.success ?? '') : '';
         if (status.textContent !== message) status.textContent = message;
       };
 

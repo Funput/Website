@@ -1,7 +1,12 @@
-<figure class="vni-guide" aria-label="Ví dụ gõ từ đá bằng VNI">
+---
+import { blogCopy } from '../../lib/blog-copy';
+const copy = blogCopy(Astro.currentLocale).vniGuide;
+---
+
+<figure class="vni-guide" aria-label={copy.label}>
   <div class="guide-example">
     <div>
-      <span class="guide-label">Phím bạn gõ</span>
+      <span class="guide-label">{copy.keys}</span>
       <div class="guide-keys">
         <kbd>d</kbd>
         <kbd class="number-key">9</kbd>
@@ -13,16 +18,16 @@
       →
     </span>
     <div class="guide-result">
-      <span class="guide-label">Chữ hiện ra</span>
+      <span class="guide-label">{copy.result}</span>
       <span class="guide-word">đá</span>
     </div>
   </div>
   <figcaption class="guide-caption">
     <span>
-      <kbd>9</kbd> tạo chữ <strong>đ</strong>
+      <kbd>9</kbd> {copy.letter} <strong>đ</strong>
     </span>
     <span>
-      <kbd>1</kbd> đặt dấu sắc
+      <kbd>1</kbd> {copy.tone}
     </span>
   </figcaption>
 </figure>
