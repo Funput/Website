@@ -1,13 +1,15 @@
 ---
+import { blogCopy } from '../../lib/blog-copy';
 interface Props {
   session: 'wayland' | 'x11';
 }
 const { session } = Astro.props;
+const copy = blogCopy(Astro.currentLocale).ubuntuSession;
 ---
 
 <details name="ubuntu-session">
   <summary>
-    <span>{session === 'wayland' ? 'GNOME trên Wayland' : 'X11'}</span>
+    <span>{session === 'wayland' ? copy.wayland : 'X11'}</span>
     <span class="output">{session === 'wayland' ? 'wayland\nubuntu:GNOME' : 'x11'}</span>
   </summary>
   <div>

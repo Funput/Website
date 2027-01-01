@@ -1,4 +1,5 @@
 ---
+import { blogCopy } from '../../lib/blog-copy';
 interface Props {
   n: number;
   label: string;
@@ -19,6 +20,7 @@ const [tint, lightInk] = [
   ['#99baff', '#3d50a6'],
   ['#ff99ca', '#a32b65'],
 ][n - 1];
+const copy = blogCopy(Astro.currentLocale).recap;
 ---
 
 <section
@@ -40,7 +42,7 @@ const [tint, lightInk] = [
     </div>
     {n === 1 && (
       <a class="start" href="#anh-2">
-        Đọc tiếp <span>↓</span>
+        {copy.next} <span>↓</span>
       </a>
     )}
   </div>
@@ -48,7 +50,7 @@ const [tint, lightInk] = [
     type="button"
     class="poster"
     data-zoom={path + '-1600.webp'}
-    aria-label={'Phóng to ảnh ' + n + '. ' + alt}
+    aria-label={copy.zoom(n, alt)}
   >
     <img
       src={path + '-1080.webp'}

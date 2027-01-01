@@ -1,9 +1,9 @@
-<svg
-  viewBox="0 0 660 428"
-  role="img"
-  aria-label="Gõ c h a o rồi nhấn f trong Telex để thêm dấu huyền vào chữ chào."
-  class="ubuntu-cover"
->
+---
+import { blogCopy } from '../../lib/blog-copy';
+const copy = blogCopy(Astro.currentLocale).ubuntuCover;
+---
+
+<svg viewBox="0 0 660 428" role="img" aria-label={copy.label} class="ubuntu-cover">
   <defs>
     <linearGradient id="ubuntu-paper" x1="0" y1="1" x2=".94" y2=".06">
       <stop stop-color="#351537" />
