@@ -1,0 +1,132 @@
+---
+translationKey: tu-sua-loi-go-nham-phim
+title: 'Missed a key on your phone? Funput can fix it at the end of the word'
+seoTitle: 'Vietnamese keyboard autocorrect on iPhone and Android'
+description: 'How Funput corrects a neighboring key on iPhone, iPad and Android, when it leaves a word alone and how to undo a correction.'
+pubDate: 2026-10-20
+updatedDate: 2026-10-30
+draft: false
+tags:
+  - autocorrect
+  - mobile
+  - guides
+---
+
+import TypoCorrectionExample from '../../../components/blog/TypoCorrectionExample.astro';
+
+Your finger slips on the glass and `tôi` comes out as `tpoi`. You press Space. The text field reads **tôi**.
+
+That’s Funput’s **mistyped key correction**, on by default for **iPhone, iPad and Android**. On a touchscreen, Funput can use where your finger landed to swap a single neighboring key when the result doesn’t form a Vietnamese syllable.
+
+<TypoCorrectionExample />
+
+## When does autocorrect kick in?
+
+Funput waits for a space, punctuation or Enter. If the keys you pressed don’t form a Vietnamese syllable but changing **one neighboring key** produces a familiar word, Funput can substitute it.
+
+Neighbors are keys you might hit by accident. Think `p` beside `o`, `h` beside `g` or `y` beside `t`. Keep your usual method. All three work, as shown in the [Telex, VNI and Advanced Telex charts](/en/blog/telex-vni-advanced-telex/).
+
+Type directly on the Funput keyboard. The point where your finger landed helps Funput choose the intended key. Pasting text loses that information.
+
+| You type    | Method | Correction | Missed key  |
+| ----------- | ------ | ---------- | ----------- |
+| `tpoi`      | Telex  | tôi        | `p` for `o` |
+| `khpong`    | Telex  | không      | `p` for `o` |
+| `dduwowfnh` | Telex  | đường      | `h` for `g` |
+| `vieeyj`    | Telex  | việt       | `y` for `t` |
+| `minhg`     | Telex  | mình       | `g` for `f` |
+| `d9u7o7nh2` | VNI    | đường      | `h` for `g` |
+
+For the shortest test, type `tpoi`, press Space and check the field.
+
+Funput preserves an initial capital. An all-caps word like `NHAD` stays untouched.
+
+## Preview the correction
+
+Before you press Space, the suggestion bar shows what you typed and what Funput proposes. Choose one or let Space accept a confident match.
+
+<TypoCorrectionExample variant="bar" />
+
+| Action                                      | Result                                |
+| ------------------------------------------- | ------------------------------------- |
+| Press Space                                 | Accepts a high-confidence suggestion  |
+| Tap **Correct to**                          | Inserts that word followed by a space |
+| Tap **Keep original**, the text in quotes   | Keeps what you typed                  |
+| Tap **Undo** or immediately press Backspace | Restores your exact keystrokes        |
+| Type another key                            | Ends the one-tap undo window          |
+
+Choosing **Keep original** also saves the word on your device alongside your other learned words.
+
+When two candidates are close, Funput offers both and waits for you. For instance, `nhad` might mean **nhà** or **nhá** depending on whether your finger landed closer to `f` or `s`.
+
+> **Try it in Notes first.** Type `tpoi`, press Space and look for **tôi**. A blank field makes it easy to see whether correction works on your device.
+
+If the bar is hidden, the choices disappear but Space can still accept a confident match. Press Backspace immediately to get the original back.
+
+Ordinary text fields in Messages, Notes, Zalo and Messenger generally allow autocorrection, so it works where you write every day.
+
+## Turn correction on or off
+
+Open Funput and look under **Smart** (Thông minh) for **Tự sửa lỗi gõ nhầm phím**. The description explains that Funput corrects slips onto neighboring keys when you finish a word.
+
+The switch has the same name on iPhone, iPad and Android and starts out enabled. Turn it off for codes or unfamiliar names when you want every key to stand. Your typing method, shortcuts and other settings stay unchanged.
+
+Missing the switch? Update Funput. If you can’t find the keyboard, see how to [enable Funput on iPhone and iPad](/en/blog/enable-funput-keyboard-iphone-ipad/) or [install it on Android](/en/blog/set-up-vietnamese-keyboard-android/).
+
+## When does Funput leave a word alone?
+
+| Situation                                   | Example                            | Behavior                      |
+| ------------------------------------------- | ---------------------------------- | ----------------------------- |
+| Valid Vietnamese word                       | `bans` gives bán, `banj` gives bạn | Keeps both valid words        |
+| Two close candidates                        | `nhad` could be nhà or nhá         | Offers both for you to choose |
+| Password, email, URL or one-time code field | Sign-in form                       | Skips correction              |
+| App disables correction                     | Certain technical fields           | Skips correction              |
+| All caps                                    | `NHAD`                             | Skips correction              |
+
+**Spell checking** detects invalid Vietnamese words. **Mistyped key correction** substitutes a nearby key at the end of a word. They’re separate switches under **Smart**.
+
+On Windows, Mac and Linux, this release leaves physical keyboard slips alone. Transposed or repeated letters are more typical there. Telex and VNI still handle accents as described in our [Windows](/en/blog/install-funput-windows-10-11/), [Mac](/en/blog/vietnamese-input-for-mac/) and [Linux](/en/blog/modern-vietnamese-input-for-linux/) guides.
+
+If your fingers hit the right keys but accents never appear, check the typing method and selected keyboard. See [Troubleshoot Vietnamese input](/en/blog/troubleshoot-vietnamese-input/).
+
+## A 30-second test
+
+1. Open Notes, Messages or your usual writing app.
+2. Choose the Funput keyboard.
+3. Type `tpoi` and press Space.
+4. Look for **tôi**.
+5. Press Backspace immediately to see `tpoi` again.
+
+Repeat with `khpong` to get **không**. If both work, you’re ready for your next conversation.
+
+## Frequently asked questions
+
+### Does it work with both Telex and VNI?
+
+Yes. Telex, Advanced Telex and VNI share this behavior. Finish the word and Funput checks the tap.
+
+### Does it need the internet?
+
+No. Correction runs on your device. Our [privacy policy](/en/privacy/) explains how Funput’s input system is designed to keep your text off our servers.
+
+### Why didn’t a word change?
+
+It may already be valid Vietnamese, entirely uppercase or in a field that blocks autocorrect. If the options are too close, choose one on the bar. Check that the correction switch is on under **Smart**.
+
+### Does iPad have this feature?
+
+Yes. It uses the same keyboard as iPhone. See our [iPhone and iPad setup guide](/en/blog/enable-funput-keyboard-iphone-ipad/).
+
+### What about Windows and Mac?
+
+This release brings correction to iPhone, iPad and Android. Desktop versions still apply accents according to your selected method. Download Funput for [Windows](/en/windows/), [macOS](/en/macos/) or [Linux](/en/linux/).
+
+## Update Funput and try a word
+
+With the latest version, deliberately miss a key in Notes and press Space. If the suggestion is wrong, keep the original or press Backspace immediately. Your word is still there.
+
+**One missed key doesn’t have to interrupt your sentence.**
+
+For more on the bar above the keyboard, read [Word suggestions on mobile](/en/blog/vietnamese-word-suggestions/).
+
+Get [Funput for iPhone and iPad](/en/ios/) or [Funput for Android](/en/android/).

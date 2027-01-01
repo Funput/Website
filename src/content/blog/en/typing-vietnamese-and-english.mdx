@@ -1,0 +1,83 @@
+---
+translationKey: go-xen-tieng-viet-va-tieng-anh
+title: 'Why Telex adds accents to English words and how to type in both languages'
+seoTitle: 'Telex adding accents to English words? Fix it with Funput'
+description: 'Keep English words intact in Vietnamese sentences with Funput’s English auto-restore. Learn why text and test behave differently and how to recover either word.'
+pubDate: 2026-11-15
+draft: false
+tags:
+  - telex
+  - typing-tips
+  - guides
+---
+
+import EnglishRestoreExample from '../../../components/blog/EnglishRestoreExample.astro';
+
+You meant to write “Mình gửi text cho bạn nhé”, but Telex turned `text` into `tẽt`. Enable **English auto-restore** in Funput to bring `text` back. If `test` still comes out as `tét`, toggle the current word on desktop or switch to English on your phone.
+
+<EnglishRestoreExample />
+
+## Why English words pick up Vietnamese tones
+
+Telex uses letters for tones. For example, `s` adds an acute accent and `x` adds a tilde. In `tex`, Telex may read `x` as a tilde over `e`, leaving `tẽ` on screen. Likewise, `mas` becomes `má`, exactly what you want when writing Vietnamese. [See the Telex key chart and examples](/en/blog/telex-vni-advanced-telex/).
+
+Funput remembers the keys for the word in progress. In `tẽt`, the tilde is incompatible with a syllable ending in `t`, so Funput can restore `text`. By contrast, `má` is a valid syllable. Type `mas` and press Space and Funput keeps **má**. That lets you mix accented Vietnamese and some English words in one sentence.
+
+## Enable English auto-restore
+
+Open Funput and look for the switch for your device.
+
+| Device          | Where to look                                                    |
+| --------------- | ---------------------------------------------------------------- |
+| Windows         | **Settings → Typing → Auto-restore English**                     |
+| macOS           | **Settings → Typing → Auto-restore English words**               |
+| Linux           | **Typing → Smart typing → Auto-restore English**                 |
+| Android         | **Keyboard → Smart → While typing → Auto-restore English words** |
+| iPhone and iPad | **Keyboard → Smart → While typing → Smart word restore**         |
+
+On **Windows, macOS and Linux**, the early restoration option is **Instant restore** (Khôi phục tức thì). On **iPhone and iPad**, look for **Early restore** (Khôi phục sớm) under **While typing**. **Android** includes this behavior in the main **Auto-restore English words** switch.
+
+With early restoration enabled, you might see `tẽ` after `x`. The final `t` immediately brings back `text`. Leave the main switch on but disable early restoration and you may see `tẽt` until you press Space or enter punctuation.
+
+Make sure Funput is active in your test field. See setup for [Windows](/en/blog/install-funput-windows-10-11/), [macOS](/en/blog/vietnamese-input-for-mac/), [Linux](/en/linux/), [Android](/en/blog/set-up-vietnamese-keyboard-android/) or [iPhone and iPad](/en/blog/enable-funput-keyboard-iphone-ipad/).
+
+## Try a bilingual sentence
+
+Open a blank note, choose **Telex** and enable Vietnamese in Funput. Type these examples one key at a time.
+
+| Keystrokes                        | With English auto-restore  |
+| --------------------------------- | -------------------------- |
+| `Minhf guwri text cho banj nhes.` | Mình gửi text cho bạn nhé. |
+| `Minhf sex guwri file sau.`       | Mình sẽ gửi file sau.      |
+| `Hayx ddojc text nayf.`           | Hãy đọc text này.          |
+
+In the second sentence, `sẽ` and `gửi` retain their accents while `file` stays intact. In the third, pause after `tex`, then type `t` and Space. Compare what you see mid-word with the finished text.
+
+## When to restore a word yourself
+
+Compare `text` with `test`. In `test`, the `s` adds an acute accent and `tét` is a valid Vietnamese syllable. Space may leave `tét` in place even when you meant `test`.
+
+- **On desktop, while composing the word**, open **Settings → Shortcuts**. Set the word toggle labeled **Lật từ vừa gõ** on Windows, **Phím lật từ vừa gõ** on macOS or **Phím lật từ** on Linux. Press it **before Space** to turn `tét` back into `test`.
+- **On Android, iPhone and iPad**, delete the changed word, swipe horizontally across the space bar to switch to **English** and retype it. If swiping doesn’t work on iOS or iPadOS, check **Keyboard → Vietnamese typing → Switch languages on the space bar**.
+- **For an entire English paragraph on desktop**, use the **Vietnamese/English** shortcut under **Settings → Shortcuts**. Switch back when you’re done.
+
+## If English still picks up accents
+
+| Symptom                                                       | What to check                                                                            |
+| ------------------------------------------------------------- | ---------------------------------------------------------------------------------------- |
+| `text` comes back after Space but shows as `tẽt` while typing | Enable **Instant restore** on desktop or **Early restore** on iPhone and iPad.           |
+| `text` stays `tẽt` even after Space                           | Check the main auto-restore switch and confirm Funput is active. Try a blank note.       |
+| `text` works but `test` becomes `tét`                         | Toggle the current word on desktop or retype in **English** on the touchscreen.          |
+| Both `mas` and `text` stay unchanged when you want Vietnamese | Confirm **Vietnamese** mode and **Telex**. Type `mas` and press Space to check for `má`. |
+
+If Notes works but another app fails, repeat the exact keystrokes there. See [Vietnamese input troubleshooting](/en/blog/troubleshoot-vietnamese-input/) for the next steps.
+
+## Frequently asked questions
+
+### Can Funput restore English in pasted text?
+
+Auto-restore works from the keys you press for the current word. If you pasted `tẽt` or spotted it after finishing, edit the text directly.
+
+### Would VNI make English easier?
+
+VNI uses numbers for tones, leaving `s` and `x` as ordinary letters. Start with the [Telex and VNI key charts](/en/blog/telex-vni-advanced-telex/).
