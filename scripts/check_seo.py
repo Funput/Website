@@ -1,5 +1,7 @@
 """Validate the generated site, not just the source templates. No dependencies."""
+from datetime import datetime, timezone
 import json
+import re
 import subprocess
 from html.parser import HTMLParser
 from pathlib import Path
@@ -89,10 +91,19 @@ posts = json.loads(subprocess.check_output(
      "import {readPosts} from './scripts/blog.mjs'; console.log(JSON.stringify(readPosts('src/content/blog')))"],
     cwd=ROOT,
 ))
+def iso_date(milliseconds):
+    value = datetime.fromtimestamp(milliseconds / 1000, timezone.utc)
+    return value.isoformat(timespec="milliseconds").replace("+00:00", "Z")
+
+
 pairs = {route: f"/en{route}" for route in LOCALIZED_ROUTES}
 blog_routes = {}
 for locale, home in (("vi", "/blog/"), ("en", "/en/blog/")):
-    articles = {p["key"]: home + p["slug"] + "/" for p in posts if p["locale"] == locale and not p["draft"]}
+    published = sorted(
+        (p for p in posts if p["locale"] == locale and not p["draft"]),
+        key=lambda p: (-p["date"], p["key"]),
+    )
+    articles = {p["key"]: home + p["slug"] + "/" for p in published}
     blog_routes[locale] = articles
     expected = set(articles.values())
     if articles or locale == "vi":
@@ -106,9 +117,18 @@ for locale, home in (("vi", "/blog/"), ("en", "/en/blog/")):
         assert feed["home_page_url"] == SITE + home
         assert pages[home].feeds == [home + "feed.json"]
         assert len(feed["items"]) == len(articles)
-        assert {(item["id"], item["url"]) for item in feed["items"]} == {
-            (url.split("/")[-2], SITE + url) for url in articles.values()
-        }
+        for post, item in zip(published, feed["items"]):
+            route = articles[post["key"]]
+            assert item["id"] == post["slug"] and item["url"] == SITE + route, f"Feed order or ID: {route}"
+            assert item["title"] == post["title"] and item["summary"] == post["description"], route
+            assert item["tags"] == post["tags"], route
+            assert item["date_published"] == iso_date(post["date"]), route
+            if "updated" in post:
+                assert item["date_modified"] == iso_date(post["updated"]), route
+            else:
+                assert "date_modified" not in item, route
+        cards = [href for href in pages[home].links if href in expected and href != home]
+        assert cards == list(articles.values()), f"Blog list order: {home}"
         assert any(node["@type"] == "CollectionPage" for node in pages[home].schemas)
 if blog_routes["en"]:
     pairs["/blog/"] = "/en/blog/"
@@ -180,6 +200,10 @@ for route, page in pages.items():
             continue
         target = target if target in pages else target.rstrip("/") + "/"
         assert target in pages, f"Broken internal link: {route} -> {href}"
+        if route.startswith(("/blog/", "/en/blog/")) and target.startswith(("/blog/", "/en/blog/")):
+            assert pages[target].lang == language or (pages[target].lang, href) in page.language_links, (
+                f"Wrong blog language: {route} -> {href}"
+            )
         if url.fragment:
             assert unquote(url.fragment) in pages[target].ids, f"Broken anchor: {route} -> {href}"
 
@@ -204,6 +228,28 @@ llms = (DIST / "llms.txt").read_text()
 for route in ("/sponsor/", "/en/sponsor/"):
     assert f"]({SITE}{route})" in llms, f"Sponsor page missing from llms.txt: {route}"
 
+# Check the full set, including stale links and duplicates. The index is not an article.
+blog_sections = {"vi": "## Blog in Vietnamese", "en": "## Blog in English"}
+listed = set()
+section = None
+english_entries = {
+    SITE + blog_routes["en"][post["key"]]: post
+    for post in posts if post["locale"] == "en" and not post["draft"]
+}
+for line in llms.splitlines():
+    if line.startswith("## "):
+        section = line.strip()
+    for url in re.findall(r"https://funput[.]app/(?:en/)?blog/[^)\s]*", line):
+        locale = "en" if url.startswith(SITE + "/en/") else "vi"
+        assert section == blog_sections[locale], f"Wrong llms.txt section: {url}"
+        assert url not in listed, f"Duplicate llms.txt entry: {url}"
+        assert re.fullmatch(r"- \[.+\]\(" + re.escape(url) + r"\): \S.*", line), f"Incomplete llms.txt entry: {url}"
+        assert url[len(SITE):] in pages, f"Stale llms.txt entry: {url}"
+        if url in english_entries:
+            post = english_entries[url]
+            assert line == f"- [{post['title']}]({url}): {post['description']}", f"Stale llms.txt copy: {url}"
+        listed.add(url)
+
 # Published articles must be discoverable and have complete article metadata.
 for route, page in pages.items():
     home = "/en/blog/" if route.startswith("/en/") else "/blog/"
@@ -213,11 +259,12 @@ for route, page in pages.items():
         assert article["datePublished"] == page.meta["article:published_time"]
         assert article["headline"] and article["author"]["name"] == "Funput"
         assert page.meta["og:type"] == "article"
+        assert page.meta["og:description"] == page.meta["description"], route
         assert article["inLanguage"] == page.lang
         breadcrumb = next(node for node in page.schemas if node["@type"] == "BreadcrumbList")
         assert breadcrumb["itemListElement"][1]["item"] == SITE + home
         assert route in pages[home].links
-        assert f"{SITE}{route}" in llms, f"Blog post missing from llms.txt: {route}"
+        assert SITE + route in listed, f"Blog post missing from llms.txt: {route}"
 
 assert sitemap_urls == {SITE + route for route in pages if route != "/404.html"}
 robots = (DIST / "robots.txt").read_text()

@@ -42,7 +42,11 @@ export function readPosts(root) {
           locale,
           slug,
           key: data.translationKey,
+          title: data.title,
+          description: data.description,
+          tags: data.tags ?? [],
           date: Date.parse(data.pubDate),
+          updated: data.updatedDate == null ? undefined : Date.parse(data.updatedDate),
           draft: data.draft ?? false,
         };
       } catch (error) {
@@ -50,7 +54,7 @@ export function readPosts(root) {
       }
     });
 }
-export function validate(posts, legacy, allowed = legacy) {
+export function validate(posts, legacy, allowed = []) {
   const pairs = new Map();
   const paths = new Set();
   for (const post of posts) {
@@ -62,6 +66,7 @@ export function validate(posts, legacy, allowed = legacy) {
     pair[post.locale] = post;
     pairs.set(post.key, pair);
   }
+  if (!Array.isArray(legacy)) throw Error('Expected a legacy exception list');
   const exceptions = new Set(legacy);
   if (exceptions.size !== legacy.length) throw Error('Duplicate legacy exception');
   for (const key of legacy) {

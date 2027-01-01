@@ -413,6 +413,9 @@ const pageCount = Math.ceil(posts.length / pageSize);
     const prev = nav.querySelector<HTMLButtonElement>('[data-prev]')!;
     const next = nav.querySelector<HTMLButtonElement>('[data-next]')!;
     const pages = nav.querySelectorAll<HTMLButtonElement>('[data-page]');
+    const languageLinks = document.querySelectorAll<HTMLAnchorElement>(
+      '.language-switcher a[hreflang]',
+    );
     let current = 1;
 
     function renderPage() {
@@ -424,6 +427,10 @@ const pageCount = Math.ceil(posts.length / pageSize);
         if (current === 1) url.searchParams.delete('page');
         else url.searchParams.set('page', String(current));
         history.replaceState(history.state, '', url);
+      }
+      // Keep desktop and mobile links in sync, including after Back/Forward.
+      for (const link of languageLinks) {
+        link.href = link.pathname + (current > 1 ? `?page=${current}` : '');
       }
       const start = (current - 1) * size;
       const end = Math.min(start + size, posts.length);

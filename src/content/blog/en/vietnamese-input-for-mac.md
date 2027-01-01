@@ -167,7 +167,7 @@ For issues across platforms, such as two input methods processing keys or a sing
 2. Delete `Funput.app` from Input Methods and the launcher from Applications using the paths for your installation.
 3. **Sign out and back in**, or restart the Mac, to clear the input source completely.
 
-Before uninstalling or moving to another Mac, find **Data** under **Tools** in Settings and click **Export configuration** to keep your preferences and shortcuts. See the [macOS removal instructions](https://docs.funput.app/en/docs/install/macos#uninstall) for a complete path list.
+Before uninstalling or moving to another Mac, find **Data** under **Tools** in Settings and click **Export configuration** to keep your preferences and shortcuts. See the [macOS removal instructions](https://docs.funput.app/en/docs/install/macos#uninstalling) for the full list of files and folders to remove.
 
 ## Frequently asked questions
 

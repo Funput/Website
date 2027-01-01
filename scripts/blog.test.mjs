@@ -61,9 +61,15 @@ test('publish pairs with independent slugs and a shared date', () => {
   assert.throws(() => validate([vi, en, { ...en, key: 'other' }], []), /duplicate slug/);
   assert.throws(() => validate([vi, { ...en, date: 2 }], []), /pubDate/);
 });
-test('allow only remaining original untranslated Vietnamese posts', () => {
+test('production cannot restore an exception after migration', () => {
+  assert.throws(() => validate([vi], ['guide']), /legacy/);
+  assert.throws(() => validate([vi, en], {}), /legacy/);
+  assert.throws(() => validate([vi, { ...en, key: 'different' }], []), /publish both/);
+  validate([{ ...en, draft: true }], []);
+});
+test('only the migration fixtures may opt in to legacy posts', () => {
   validate([vi, { ...en, draft: true }], ['guide'], ['guide']);
   assert.throws(() => validate([vi], ['guide'], []), /legacy/);
-  assert.throws(() => validate([vi, en], ['guide']), /legacy/);
-  assert.throws(() => validate([{ ...vi, slug: 'changed' }], ['guide']), /legacy/);
+  assert.throws(() => validate([vi, en], ['guide'], ['guide']), /legacy/);
+  assert.throws(() => validate([{ ...vi, slug: 'changed' }], ['guide'], ['guide']), /legacy/);
 });
