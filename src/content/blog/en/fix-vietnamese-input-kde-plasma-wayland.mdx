@@ -1,0 +1,62 @@
+---
+translationKey: khong-go-duoc-tieng-viet-kde-plasma-wayland
+title: 'Can’t type Vietnamese on KDE Plasma Wayland?'
+seoTitle: 'Fix Vietnamese input on KDE Plasma Wayland with Funput'
+description: 'Check your Plasma session, select Fcitx 5 as the virtual keyboard and test Funput in Kate to isolate input problems on KDE Wayland.'
+pubDate: 2026-11-28
+draft: false
+tags:
+  - linux
+  - kde-plasma
+  - wayland
+  - troubleshooting
+---
+
+import KdeWaylandChecklist from '../../../components/blog/KdeWaylandChecklist.astro';
+
+Open **Kate** on Kubuntu. If Funput already appears in the system tray, select it. Type `xin chaof` with Telex or `xin chao2` with VNI and press **Space**. You should see **xin chào**. If the accents are missing, follow the path that matches your symptoms.
+
+<KdeWaylandChecklist />
+
+## Check your KDE Plasma session
+
+Run these commands in **Konsole** to identify your session type and desktop.
+
+```bash
+echo "$XDG_SESSION_TYPE"
+echo "$XDG_CURRENT_DESKTOP"
+```
+
+If the first line says `wayland` and the second includes `KDE` or `Plasma`, this guide applies. Kubuntu, Fedora KDE and KDE neon can all run Plasma, so check your own results. If the first line says `x11`, follow the X11 instructions in [Fcitx5 setup by session type](https://docs.funput.app/en/docs/install/linux/fcitx5#step-3-wire-session).
+
+## Funput is missing from the list
+
+1. **Check the package.** On Kubuntu, `funput` works with Fcitx5 and `funput-ibus` works with IBus. For missing packages, follow the official [Funput installation guide for Fcitx5](https://docs.funput.app/en/docs/install/linux/fcitx5).
+2. **Select Fcitx 5 in Plasma.** Open **System Settings**, search for **Virtual Keyboard**, select **Fcitx 5** and apply. Save your work, sign out and sign back in so KDE can connect the input method to the new session.
+3. **Add Funput to Fcitx5.** Open **Fcitx 5 Configuration**, choose **Add Input Method** or **+**, clear **Only Show Current Language** if necessary and find **Funput** under **Vietnamese**. Add it, then select it from the Fcitx5 icon near the clock.
+
+If the configuration window is missing on Kubuntu, check for `fcitx5-config-qt`. If you can open it but Funput is missing, launch **Funput** from the app menu to see which setup step you missed. [Troubleshoot the Fcitx5 list](https://docs.funput.app/en/docs/install/linux/troubleshooting#not-listed).
+
+## Funput is selected but accents are missing
+
+**Check Vietnamese mode first.** With Funput selected, its icon is colorful in Vietnamese mode and white when disabled. Use the shortcut set under **Funput → Phím tắt** (Shortcuts). The default is <kbd>Ctrl</kbd> + <kbd>{'`'}</kbd>. Repeat the Kate test using your selected method.
+
+**Check the session if Kate still fails.** If Kate runs natively on Wayland, confirm **Fcitx 5** under **Virtual Keyboard**. If you previously set `GTK_IM_MODULE` or `QT_IM_MODULE` for the entire session, follow the instructions for removing those settings before signing back in. [KDE Wayland configuration](https://docs.funput.app/en/docs/install/linux/session-setup#undo-im-config-kde) · [Fcitx5 documentation for Plasma](https://fcitx-im.org/wiki/Using_Fcitx_5_on_Wayland#KDE_Plasma)
+
+**Reload by signing back in.** Save your work, sign out and sign in again. On KDE Wayland, `fcitx5 -r` or **Restart** in the tray can break the connection KDE gave the input method. [Reload Fcitx5 on KDE Wayland](https://docs.funput.app/en/docs/install/linux/session-setup#kde-no-restart).
+
+If every app still fails, use the diagnostic command below to inspect session variables and check whether Fcitx5 loaded Funput.
+
+```bash
+fcitx5-diagnose
+```
+
+Include your Funput version, distribution, Plasma version and the sample typing result in a report. Review the diagnostics and share only the relevant parts. [Report a Funput issue](https://github.com/Funput/Funput/issues).
+
+## Only one app is affected
+
+If Kate displays **xin chào**, try the same phrase in the affected app. For **XWayland**, check `XMODIFIERS=@im=fcitx`. If you use `~/.config/environment.d/fcitx5.conf`, edit only that line and preserve the other settings. Some Qt or GTK apps on XWayland also need an input module set at launch for that app alone. [KDE Plasma Wayland setup](https://fcitx-im.org/wiki/Using_Fcitx_5_on_Wayland#KDE_Plasma) · [Per-app configuration](https://docs.funput.app/en/docs/install/linux/session-setup#undo-im-config-kde)
+
+For Chrome or VS Code, the Ubuntu guide includes app-specific checks such as Chrome’s Guest profile and **Edit Context** in VS Code. [Troubleshoot Chrome and VS Code](/en/blog/fix-vietnamese-input-ubuntu-chrome-vscode/).
+
+_This diagram and procedure draw on the Funput and Fcitx5 documentation. Paths in System Settings vary by Plasma version._

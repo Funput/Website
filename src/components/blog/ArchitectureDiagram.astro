@@ -1,36 +1,52 @@
 ---
 import { Image } from 'astro:assets';
 import architecture from '../../assets/blog/funput-architecture.png';
+const en = Astro.currentLocale === 'en';
 ---
 
 <figure class="architecture-diagram">
   <Image
     src={architecture}
-    alt="Sơ đồ kiến trúc Funput: iOS, macOS và Linux nối qua funput-ffi; Android qua funput-jni; Windows nối trực tiếp. Năm nền tảng dùng chung funput-engine và funput-core; Linux dùng Fcitx5 hoặc IBus với direct typing."
+    alt={
+      en
+        ? 'iOS, macOS and Linux connect via funput-ffi, Android via funput-jni and Windows directly. All five share funput-engine and funput-core. Linux supports direct typing with Fcitx5 or IBus.'
+        : 'Sơ đồ kiến trúc Funput: iOS, macOS và Linux nối qua funput-ffi; Android qua funput-jni; Windows nối trực tiếp. Năm nền tảng dùng chung funput-engine và funput-core; Linux dùng Fcitx5 hoặc IBus với direct typing.'
+    }
     widths={[480, 768, 1024, 1672]}
     sizes="(max-width: 760px) calc(100vw - 48px), (max-width: 1050px) calc(100vw - 300px), (max-width: 1174px) calc(100vw - 414px), 760px"
     format="webp"
     loading="lazy"
   />
   <figcaption>
-    Đọc từ trên xuống: nơi nhận phím trên từng thiết bị → phần kết nối → bộ xử lý chung → quy tắc
-    tiếng Việt. Ảnh từ kho mã nguồn Funput, phiên bản có Linux direct typing.
+    {en
+      ? 'Read from the top down, from device input through the bridges to the shared engine and Vietnamese rules. This diagram from the Funput repository includes Linux direct typing.'
+      : 'Đọc từ trên xuống: nơi nhận phím trên từng thiết bị → phần kết nối → bộ xử lý chung → quy tắc\n    tiếng Việt. Ảnh từ kho mã nguồn Funput, phiên bản có Linux direct typing.'}
   </figcaption>
   <details>
     <summary>
-      Phóng to sơ đồ <span aria-hidden="true">↗</span>
+      {en ? 'Enlarge diagram' : 'Phóng to sơ đồ'} <span aria-hidden="true">↗</span>
     </summary>
-    <p class="zoom-hint">Vuốt ngang hoặc dùng phím mũi tên trong khung ảnh để xem từng phần.</p>
+    <p class="zoom-hint">
+      {en
+        ? 'Swipe horizontally or use the arrow keys inside the image to explore the diagram.'
+        : 'Vuốt ngang hoặc dùng phím mũi tên trong khung ảnh để xem từng phần.'}
+    </p>
     <div
       class="diagram-scroll"
       tabindex="0"
       role="region"
-      aria-label="Sơ đồ phóng to, có thể cuộn ngang"
+      aria-label={
+        en ? 'Enlarged diagram, scroll horizontally' : 'Sơ đồ phóng to, có thể cuộn ngang'
+      }
     >
       <Image
         class="diagram-large"
         src={architecture}
-        alt="Bản lớn của sơ đồ kiến trúc Funput ở trên."
+        alt={
+          en
+            ? 'Enlarged version of the Funput architecture diagram above.'
+            : 'Bản lớn của sơ đồ kiến trúc Funput ở trên.'
+        }
         format="webp"
         loading="lazy"
       />
