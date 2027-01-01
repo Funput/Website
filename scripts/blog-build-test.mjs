@@ -12,11 +12,13 @@ import {
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 import { stringify } from 'yaml';
-import { readPosts } from './blog.mjs';
+import { readPosts, validate } from './blog.mjs';
 
 const dir = mkdtempSync(join(tmpdir(), 'funput-blog-'));
-function build() {
-  execFileSync(process.execPath, ['scripts/blog-check.mjs'], { cwd: dir, stdio: 'inherit' });
+function build(remaining) {
+  // Only this disposable site models the historical one-language exceptions.
+  const keys = remaining.map((post) => post.key);
+  validate(readPosts(join(dir, 'src/content/blog')), keys, keys);
   execFileSync(process.execPath, ['node_modules/astro/bin/astro.mjs', 'build'], {
     cwd: dir,
     stdio: 'inherit',
@@ -39,7 +41,6 @@ try {
   const english = join(root, 'en');
   rmSync(english, { recursive: true, force: true });
   mkdirSync(english);
-  const legacy = join(dir, 'src/content/blog-legacy.json');
   // The zero-translation scenario mirrors the initial migration with stable Vietnamese IDs.
   for (const post of posts) {
     if (post.slug !== post.key) {
@@ -51,17 +52,25 @@ try {
       post.key = post.slug;
     }
   }
-  const saveLegacy = () => writeFileSync(legacy, JSON.stringify(posts.map((p) => p.key)));
-  saveLegacy();
   // An English draft must not activate navigation or publish a feed.
   execFileSync(
     process.execPath,
     ['scripts/blog-new.mjs', 'draft-test', 'ban-nhap-test', 'draft-test', 'mdx'],
     { cwd: dir },
   );
-  build();
   const llms = join(dir, 'public/llms.txt');
-  let links = readFileSync(llms, 'utf8');
+  const original = readFileSync(llms, 'utf8');
+  const links = [];
+  function saveLinks() {
+    writeFileSync(
+      llms,
+      original.replace(/^## Blog in English[\s\S]*?(?=^## )/m, () =>
+        ['## Blog in English', '', ...links, '', ''].join('\n'),
+      ),
+    );
+  }
+  saveLinks();
+  build(posts);
   for (let i = 1; i <= 11; i++) {
     const post = posts.shift();
     const slug = 'example-' + i;
@@ -75,10 +84,11 @@ try {
       join(english, slug + '.md'),
       '---\n' + stringify(data) + '---\n\n## Example\n\nFunput.\n',
     );
-    links += '\nhttps://funput.app/en/blog/' + slug + '/';
-    writeFileSync(llms, links);
-    saveLegacy();
-    if (i === 1 || i === 11) build();
+    links.push(`- [${data.title}](https://funput.app/en/blog/${slug}/): ${data.description}`);
+    if (i === 1 || i === 11) {
+      saveLinks();
+      build(posts);
+    }
   }
 } finally {
   rmSync(dir, { recursive: true, force: true });

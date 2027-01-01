@@ -12,7 +12,11 @@ export async function getPublishedPosts(locale: Locale): Promise<BlogPost[]> {
   );
   return posts
     .map((post) => ({ ...post, locale, slug: post.id.slice(locale.length + 1) }))
-    .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
+    .sort(
+      (a, b) =>
+        b.data.pubDate.valueOf() - a.data.pubDate.valueOf() ||
+        a.data.translationKey.localeCompare(b.data.translationKey, 'en'),
+    );
 }
 
 export function postPath(post: BlogPost) {

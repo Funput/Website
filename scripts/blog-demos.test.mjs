@@ -26,13 +26,15 @@ for (const locale of ['vi', 'en']) {
       copy.vniExercise.check,
       copy.vniExercise.answer,
     );
-    const exercises = vni.match(/<vni-exercise\b[^>]*>/g) ?? [];
+    const exercises = vni.match(/<vni-exercise\b[\s\S]*?<\/vni-exercise>/g) ?? [];
     assert.equal(exercises.length, 10);
     for (const exercise of exercises) {
+      const target = exercise.match(/class="exercise-target"[^>]*>([^<]+)</)?.[1];
+      assert.ok(target, 'Missing exercise target');
+      assert.ok(exercise.includes(`data-correct="${copy.vniExercise.correct(target)}"`));
       assert.ok(exercise.includes(`data-retry="${copy.vniExercise.retry}"`));
       assert.ok(exercise.includes(`data-empty="${copy.vniExercise.empty}"`));
     }
-    assert.ok(vni.includes(`data-correct="${copy.vniExercise.correct('má')}"`));
 
     const success = `data-success="${copy.typing.match}"`;
     const ubuntu = page(
