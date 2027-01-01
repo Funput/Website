@@ -39,8 +39,14 @@ const {
   article = false,
 } = Astro.props;
 const en = locale === 'en';
-const backPath = article ? '/blog/' : localizedLandingPath(locale);
-const backLabel = article ? 'Tất cả bài viết' : en ? 'Back to home' : 'Về trang chủ';
+const backPath = article ? (en ? '/en/blog/' : '/blog/') : localizedLandingPath(locale);
+const backLabel = article
+  ? en
+    ? 'All posts'
+    : 'Tất cả bài viết'
+  : en
+    ? 'Back to home'
+    : 'Về trang chủ';
 const contents = headings.filter((heading) => heading.depth === 2);
 ---
 
@@ -57,6 +63,7 @@ const contents = headings.filter((heading) => heading.depth === 2);
   jsonLd={
     article && dateTime
       ? articleJsonLd({
+          locale,
           title,
           description,
           ogImage: articleImage,
@@ -78,7 +85,11 @@ const contents = headings.filter((heading) => heading.depth === 2);
         <p class="page-lead">{description}</p>
         <div class="article-meta">
           <time datetime={dateTime}>{dateLabel}</time>
-          {updatedLabel && <span>Cập nhật: {updatedLabel}</span>}
+          {updatedLabel && (
+            <span>
+              {en ? 'Updated:' : 'Cập nhật:'} {updatedLabel}
+            </span>
+          )}
           {tags.map((tag) => (
             <span>#{tag}</span>
           ))}
@@ -101,7 +112,9 @@ const contents = headings.filter((heading) => heading.depth === 2);
           )}
           <div class="sidebar-note">
             {article
-              ? 'Một bộ gõ. Nhiều điều muốn kể.'
+              ? en
+                ? 'One keyboard. Many stories.'
+                : 'Một bộ gõ. Nhiều điều muốn kể.'
               : en
                 ? 'Questions about your privacy?'
                 : 'Minh bạch từ mã nguồn đến cách xử lý dữ liệu.'}
@@ -112,7 +125,9 @@ const contents = headings.filter((heading) => heading.depth === 2);
               }
             >
               {article
-                ? 'Cùng xây dựng Funput ↗'
+                ? en
+                  ? 'Contribute to Funput ↗'
+                  : 'Cùng xây dựng Funput ↗'
                 : en
                   ? 'Contact Funput ↗'
                   : 'Trao đổi với Funput ↗'}

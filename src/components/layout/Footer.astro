@@ -10,12 +10,15 @@ import {
 } from '../../lib/locales';
 import { PLATFORMS } from '../../lib/platforms';
 
+import { hasEnglishBlog, blogPaths } from '../../lib/blog';
 interface Props {
   locale?: Locale;
 }
 
 const { locale = 'vi' } = Astro.props;
 const english = locale === 'en';
+const fallback = english && !(await hasEnglishBlog());
+const blogHome = blogPaths[fallback ? 'vi' : locale];
 const toTop = english ? 'Back to top' : 'Về đầu trang';
 const groups = [
   {
@@ -23,7 +26,7 @@ const groups = [
     links: [
       [english ? 'Documentation' : 'Tài liệu', localizedDocsHome(locale)],
       [english ? 'Installation guide' : 'Hướng dẫn cài đặt', localizedInstallDocs(locale)],
-      [english ? 'Blog (Vietnamese)' : 'Blog', '/blog/'],
+      [fallback ? 'Blog (Vietnamese)' : 'Blog', blogHome],
       [english ? 'Releases' : 'Các bản phát hành', links.RELEASES_URL],
     ],
   },

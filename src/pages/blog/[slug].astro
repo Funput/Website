@@ -1,0 +1,9 @@
+---
+import BlogArticle from '../../components/blog/BlogArticle.astro';
+import { articlePaths } from '../../lib/blog';
+export function getStaticPaths() {
+  return articlePaths('vi');
+}
+---
+
+<BlogArticle {...Astro.props} />
